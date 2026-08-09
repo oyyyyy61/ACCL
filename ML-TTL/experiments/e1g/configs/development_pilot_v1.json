@@ -1,0 +1,91 @@
+{
+  "schema_version": "ml_ttl_e1g_feature_value_workflow_config_v1",
+  "experiment_id": "e1g_controlled_multi_agent_feature_value",
+  "run_id": "e1g_20260730_controlled_multi_agent_search_development_v1",
+  "mode": "development_pilot",
+  "corpus": {
+    "root": "data/e0c/search_corpus_main_v2",
+    "manifest_path": "data/e0c/search_corpus_main_v2/CORPUS_MANIFEST.json",
+    "manifest_sha256": "d6cc96ea451cafafbd9ef6ac837cfa69ef32ace63fbf135100882c38adb9cb56",
+    "lines_per_file": 512,
+    "profile_files": {"small": 1, "medium": 32, "large": 256}
+  },
+  "collection": {
+    "executable": "rg",
+    "rg_threads": 1,
+    "timeout_seconds": 20.0,
+    "agents_per_workflow": 3,
+    "workflow_types": ["join", "screen", "race"],
+    "team_profiles": {
+      "light": ["small", "small", "medium"],
+      "balanced": ["small", "medium", "large"],
+      "heavy": ["medium", "large", "large"]
+    },
+    "context_profiles": {
+      "short": [512, 512, 1024],
+      "mixed": [512, 1024, 2048],
+      "long": [1024, 2048, 2048]
+    },
+    "query_patterns": {
+      "common": "SHARED_NEEDLE_E0C",
+      "sparse": "line=0000",
+      "absent": "NO_MATCH_E1G"
+    },
+    "replicates_per_cell": 5,
+    "order_seed": 2026073001
+  },
+  "benefit_curve_ms": {
+    "512": 39.229278,
+    "1024": 88.360409,
+    "2048": 185.35494
+  },
+  "cross_fitting": {
+    "folds": 5,
+    "seed": 2026073002,
+    "assignment": "factorial_stratified_workflow_folds"
+  },
+  "model": {
+    "horizons_ms": [5.0, 10.0, 20.0, 40.0, 80.0, 160.0],
+    "prior_strength": 8.0,
+    "min_validation_brier_reduction_fraction": 0.005,
+    "candidate_feature_sets": [
+      ["workflow_type"],
+      ["workflow_type", "query_class"],
+      ["workflow_type", "scope_profile"],
+      ["workflow_type", "query_class", "scope_profile"],
+      ["workflow_type", "query_class", "scope_profile", "team_profile"]
+    ]
+  },
+  "utility": {
+    "capacity_blocks": 255,
+    "minimum_pressure_ratio": 0.25,
+    "pressure_multiplier": 0.35,
+    "probability_only_benefit_ms": 88.360409,
+    "probability_only_cost_rate": 0.35
+  },
+  "statistics": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 2026073003,
+    "shuffle_repetitions": 99,
+    "shuffle_seed": 2026074000
+  },
+  "gates": {
+    "large_small_tool_wall_ratio_ge": 1.5,
+    "terminal_rate_ge": 0.30,
+    "terminal_rate_le": 0.36,
+    "brier_reduction_vs_pooled_ge": 0.10,
+    "brier_reduction_vs_hierarchical_ge": 0.03,
+    "utility_gain_vs_hierarchical_ms_ge": 2.0,
+    "utility_gain_ci_lower_gt_ms": 0.0,
+    "oracle_regret_reduction_fraction_ge": 0.15,
+    "nonnegative_folds_ge": 4,
+    "shuffle_upper_tail_p_le": 0.10
+  },
+  "claim_boundary": [
+    "E1g is a development-only controlled workflow pilot with scientific_decision=false.",
+    "Search execution times come from real concurrent local rg processes; workflow topology and continuation outcomes are controlled constructs.",
+    "The conditional model is a small hierarchical empirical model selected by grouped validation, not a final production ML architecture.",
+    "Benefit values use E1d anchors, while the holding-cost coefficient remains a sensitivity parameter rather than a measured online GPU shadow price.",
+    "The run uses no LLM generation, GPU KV allocation, Docker, network search, throughput load, or end-to-end task-quality evaluation."
+  ]
+}

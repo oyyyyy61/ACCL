@@ -1,0 +1,233 @@
+{
+  "schema_version": "ml_ttl_e0b_config_v1",
+  "experiment_id": "e0b_attribute_clarity_scan_main",
+  "run_id": "e0b_20260728_main_retry1",
+  "mode": "main",
+  "question": "How clear must a decision-time task attribute be for conditional survival TTL selection to improve paper utility over per-tool ECDF?",
+  "prior_evidence": {
+    "experiment": "e0a",
+    "signal_gain_ms_per_event": 35.7,
+    "shuffled_attribute_gain_ms_per_event": -0.039
+  },
+  "data_generation": {
+    "tool_name": "database_query",
+    "latent_regime": {
+      "type": "balanced_binary",
+      "labels": [
+        "fast",
+        "slow"
+      ],
+      "slow_fraction": 0.5
+    },
+    "observed_attribute": {
+      "name": "large_payload",
+      "noise_model": "symmetric_label_flip",
+      "decision_time_available": true
+    },
+    "duration_distribution": {
+      "family": "lognormal",
+      "overall_arithmetic_mean_ms": 150.0,
+      "mean_parameterization": {
+        "fast_mean_ms": "2 * overall_arithmetic_mean_ms / (1 + distribution_ratio)",
+        "slow_mean_ms": "distribution_ratio * fast_mean_ms"
+      },
+      "base_cv": 0.5
+    }
+  },
+  "primary_grid": {
+    "attribute_noise": [
+      0.0,
+      0.1,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "distribution_ratio": [
+      1.0,
+      1.5,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "fixed_duration_cv": 0.5,
+    "fixed_train_samples": 2000,
+    "fixed_benefit_ms": 200.0
+  },
+  "anchor": {
+    "attribute_noise": 0.25,
+    "distribution_ratio": 4.0,
+    "duration_cv": 0.5,
+    "train_samples": 2000,
+    "benefit_ms": 200.0
+  },
+  "one_factor_sweeps": {
+    "duration_cv": [
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "train_samples": [
+      20,
+      50,
+      100,
+      500,
+      2000
+    ],
+    "benefit_ms": [
+      50.0,
+      100.0,
+      200.0,
+      400.0
+    ]
+  },
+  "sampling": {
+    "seed_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "train_samples": 2000,
+    "validation_samples": 500,
+    "test_samples": 10000,
+    "split_rng_streams": "independent",
+    "paired_methods": true,
+    "common_random_numbers_within_cell": true
+  },
+  "methods": {
+    "baseline": {
+      "name": "paper_per_tool_ecdf",
+      "visible_features": [
+        "tool_name"
+      ]
+    },
+    "conditional": {
+      "name": "validated_depth_one_empirical_survival_tree",
+      "visible_features": [
+        "tool_name",
+        "large_payload"
+      ],
+      "min_validation_gain_ms": 2.0
+    },
+    "oracles": [
+      "observed_attribute_oracle",
+      "latent_regime_oracle"
+    ]
+  },
+  "fixed_design": {
+    "utility": "benefit_ms * I(duration_ms <= ttl_ms) - ttl_ms",
+    "candidate_ttls": {
+      "source": "shared_training_durations",
+      "include_zero": true,
+      "max_ttl_ms": 1000.0
+    },
+    "tie_break": "shortest_ttl",
+    "same_train_validation_test_events": true,
+    "same_candidate_ttls": true,
+    "same_utility": true,
+    "no_censoring": true,
+    "no_distribution_drift": true
+  },
+  "metrics": {
+    "primary": "ml_gain_ms_per_event",
+    "reported": [
+      "ecdf_utility_ms_per_event",
+      "ml_utility_ms_per_event",
+      "ml_gain_ms_per_event",
+      "observed_attribute_oracle_utility_ms_per_event",
+      "latent_regime_oracle_utility_ms_per_event",
+      "observed_oracle_headroom_ms_per_event",
+      "headroom_capture_fraction",
+      "ecdf_regret_ms_per_event",
+      "ml_regret_ms_per_event",
+      "ecdf_brier",
+      "ml_brier",
+      "ecdf_hit_rate",
+      "ml_hit_rate",
+      "ecdf_ttl_ms",
+      "ml_fast_ttl_ms",
+      "ml_slow_ttl_ms",
+      "positive_gain_seed_fraction",
+      "adjacent_monotonicity_fraction"
+    ],
+    "brier_horizons_ms": [
+      25.0,
+      50.0,
+      75.0,
+      100.0,
+      150.0,
+      200.0,
+      400.0,
+      800.0
+    ],
+    "headroom_fraction_min_denominator_ms": 5.0
+  },
+  "statistics": {
+    "confidence_level": 0.95,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260728,
+    "bootstrap_scheme": "paired_seed_nonparametric",
+    "multiple_comparison_correction": "none_for_preregistered_gates"
+  },
+  "gates": {
+    "scientific_decision": true,
+    "negative_controls": {
+      "ratio_one_abs_gain_lt_ms": 2.0,
+      "ratio_one_ci_must_contain_zero": true,
+      "noise_half_abs_gain_lt_ms": 2.0,
+      "noise_half_ci_must_contain_zero": true
+    },
+    "target_cell": {
+      "attribute_noise": 0.25,
+      "distribution_ratio": 4.0,
+      "gain_ci_lower_gt_ms": 10.0,
+      "headroom_capture_fraction_ge": 0.4,
+      "positive_gain_seed_fraction_ge": 0.9
+    },
+    "attribute_clarity": {
+      "ratio": 4.0,
+      "maximum_passing_noise_ge": 0.25
+    },
+    "cold_start": {
+      "train_samples": 100,
+      "gain_ci_lower_gt_ms": 0.0,
+      "headroom_capture_fraction_ge": 0.2
+    },
+    "duration_variability": {
+      "duration_cv": 1.0,
+      "gain_ci_lower_gt_ms": 0.0
+    },
+    "response_surface": {
+      "adjacent_monotonicity_fraction_ge": 0.8,
+      "adjacent_tolerance_ms": 2.0,
+      "brier_and_utility_directions_must_agree": true
+    },
+    "all_required": true
+  },
+  "claim_boundary": [
+    "A pass estimates a controlled synthetic threshold for decision-time attribute clarity.",
+    "A pass does not establish predictive value in real agent traces.",
+    "A pass does not establish KV-cache residency, scheduler, throughput, or JCT gains.",
+    "The experiment covers one balanced binary attribute, lognormal durations, no censoring, and the paper utility only.",
+    "Capacity competition, natural prefix retention, native CPU offload, and exposed resume cost remain outside E0b."
+  ]
+}

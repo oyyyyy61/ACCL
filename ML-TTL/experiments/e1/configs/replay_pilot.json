@@ -1,0 +1,93 @@
+{
+  "schema_version": "ml_ttl_e1_predictability_config_v1",
+  "experiment_id": "e1_swebench_replay_negative_control",
+  "run_id": "e1_20260728_swebench_replay_pilot",
+  "mode": "negative_control",
+  "data": {
+    "adapter": "continuum_replay",
+    "source_id": "continuum_swebench_replay",
+    "result_paths": [
+      "../offload/experiments/results/continuum_swebench_v1/pressure_seed0.json",
+      "../offload/experiments/results/continuum_swebench_v1/pressure_seed1.json"
+    ],
+    "metadata_path": "../Agentrix/benchmark/data/swebench_verified.jsonl"
+  },
+  "split": {
+    "group_field": "repo",
+    "ratios": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "order": "swebench_created_at",
+    "allow_group_overlap": false
+  },
+  "methods": {
+    "baseline": {
+      "name": "paper_per_tool_global_fixed_ecdf",
+      "history_threshold": 100,
+      "default_mean_ms": 1000
+    },
+    "conditional": {
+      "name": "validated_depth_one_hierarchical_survival_tree",
+      "features": [
+        "problem_chars",
+        "problem_lines",
+        "problem_code_fences",
+        "turn_index",
+        "prior_gap_count",
+        "prior_gap_last_ms",
+        "prior_gap_mean_ms",
+        "prompt_tokens"
+      ],
+      "max_numeric_thresholds": 3,
+      "max_categories": 5,
+      "min_branch_samples": 20,
+      "branch_prior_strength": 40,
+      "tool_prior_strength": 20,
+      "min_validation_ibs_reduction_fraction": 0.01
+    }
+  },
+  "metrics": {
+    "primary": "integrated_brier_score",
+    "horizons_ms": [
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      400
+    ],
+    "secondary": [
+      "horizon_nll",
+      "calibration_error",
+      "candidate_class_headroom"
+    ]
+  },
+  "statistics": {
+    "bootstrap_scheme": "program_cluster_nonparametric",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20260728,
+    "shuffle_seed": 20260729
+  },
+  "readiness": {
+    "min_reuse_events": 1000,
+    "min_programs": 100,
+    "min_repos": 5,
+    "required_duration_origin": "measured_server_inter_request"
+  },
+  "gates": {
+    "scientific_decision": false,
+    "max_abs_control_ibs_reduction_fraction": 0.05,
+    "min_ibs_reduction_fraction": 0.05,
+    "min_headroom_fraction": 0.05,
+    "max_calibration_relative_degradation": 0.1
+  },
+  "claim_boundary": [
+    "SWE-Bench task text and attributes are real.",
+    "Tool stages and gaps are generated independently of task attributes.",
+    "This run validates extraction, leakage controls, splitting, and metrics.",
+    "This run cannot establish predictive value on real tool execution gaps."
+  ]
+}

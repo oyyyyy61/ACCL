@@ -1,0 +1,389 @@
+{
+  "schema_version": "ml_ttl_e1c_pilot_selection_manifest_v2",
+  "selection_id": "e1c_20260728_pilot_selection_v2",
+  "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+  "allowed_fields": [
+    "source_index",
+    "instance_id",
+    "repo",
+    "problem_statement"
+  ],
+  "projection": {
+    "record_order": "source_index_ascending",
+    "record_fields": [
+      "source_index",
+      "instance_id",
+      "repo",
+      "problem_statement"
+    ],
+    "canonical_json": "one compact JSON array in source_index order with lexicographically sorted object keys and one trailing newline",
+    "sha256": "8375c5ccb0fe9764f644bde561724945f005c04d3ce2052380c069a1d555b6a6"
+  },
+  "selection_algorithm": {
+    "excluded_instance_ids": [
+      "django__django-11603",
+      "sympy__sympy-23534",
+      "astropy__astropy-12907",
+      "pydata__xarray-7233",
+      "sphinx-doc__sphinx-10466"
+    ],
+    "eligible_task_count": 495,
+    "problem_chars_definition": "Unicode code-point length of problem_statement",
+    "candidate_sort": [
+      "problem_chars",
+      "source_index"
+    ],
+    "quantile_bin_count": 30,
+    "quantile_bin_formula": "floor(30 * eligible_rank / 495)",
+    "bin_iteration": "ascending from 0 through 29",
+    "candidate_priority": [
+      "previous selections from the candidate repository",
+      "eligible task count in the candidate repository",
+      "absolute distance from the bin midpoint rank",
+      "source_index",
+      "instance_id"
+    ],
+    "block_formula": "quantile_bin modulo 3",
+    "execution_order_formula": "within each block, local sorted index = (block + 3 * execution_slot) modulo 10"
+  },
+  "selection_payload_sha256": "dcdc80ee84a04b449267f6583d8a342e03bcfd10a705c4d883c460fb448d5554",
+  "selection_payload_canonical_json": "compact JSON with lexicographically sorted object keys and one trailing newline",
+  "selection_payload": {
+    "schema_version": "e1c_pilot_selection_v1",
+    "projection_sha256": "8375c5ccb0fe9764f644bde561724945f005c04d3ce2052380c069a1d555b6a6",
+    "excluded_instance_ids": [
+      "django__django-11603",
+      "sympy__sympy-23534",
+      "astropy__astropy-12907",
+      "pydata__xarray-7233",
+      "sphinx-doc__sphinx-10466"
+    ],
+    "eligible_count": 495,
+    "blocks": [
+      {
+        "block": 0,
+        "tasks": [
+          {
+            "execution_slot": 0,
+            "quantile_bin": 0,
+            "eligible_rank": 7,
+            "source_index": 289,
+            "instance_id": "pallets__flask-5014",
+            "repo": "pallets/flask",
+            "problem_chars": 195
+          },
+          {
+            "execution_slot": 1,
+            "quantile_bin": 9,
+            "eligible_rank": 156,
+            "source_index": 31,
+            "instance_id": "django__django-11099",
+            "repo": "django/django",
+            "problem_chars": 764
+          },
+          {
+            "execution_slot": 2,
+            "quantile_bin": 18,
+            "eligible_rank": 301,
+            "source_index": 302,
+            "instance_id": "pydata__xarray-3677",
+            "repo": "pydata/xarray",
+            "problem_chars": 1456
+          },
+          {
+            "execution_slot": 3,
+            "quantile_bin": 27,
+            "eligible_rank": 447,
+            "source_index": 380,
+            "instance_id": "scikit-learn__scikit-learn-9288",
+            "repo": "scikit-learn/scikit-learn",
+            "problem_chars": 3366
+          },
+          {
+            "execution_slot": 4,
+            "quantile_bin": 6,
+            "eligible_rank": 115,
+            "source_index": 323,
+            "instance_id": "pylint-dev__pylint-4970",
+            "repo": "pylint-dev/pylint",
+            "problem_chars": 618
+          },
+          {
+            "execution_slot": 5,
+            "quantile_bin": 15,
+            "eligible_rank": 249,
+            "source_index": 287,
+            "instance_id": "mwaskom__seaborn-3069",
+            "repo": "mwaskom/seaborn",
+            "problem_chars": 1188
+          },
+          {
+            "execution_slot": 6,
+            "quantile_bin": 24,
+            "eligible_rank": 398,
+            "source_index": 325,
+            "instance_id": "pylint-dev__pylint-6528",
+            "repo": "pylint-dev/pylint",
+            "problem_chars": 2359
+          },
+          {
+            "execution_slot": 7,
+            "quantile_bin": 3,
+            "eligible_rank": 62,
+            "source_index": 347,
+            "instance_id": "pytest-dev__pytest-7982",
+            "repo": "pytest-dev/pytest",
+            "problem_chars": 451
+          },
+          {
+            "execution_slot": 8,
+            "quantile_bin": 12,
+            "eligible_rank": 206,
+            "source_index": 322,
+            "instance_id": "pylint-dev__pylint-4661",
+            "repo": "pylint-dev/pylint",
+            "problem_chars": 995
+          },
+          {
+            "execution_slot": 9,
+            "quantile_bin": 21,
+            "eligible_rank": 355,
+            "source_index": 439,
+            "instance_id": "sympy__sympy-13852",
+            "repo": "sympy/sympy",
+            "problem_chars": 1892
+          }
+        ]
+      },
+      {
+        "block": 1,
+        "tasks": [
+          {
+            "execution_slot": 0,
+            "quantile_bin": 4,
+            "eligible_rank": 74,
+            "source_index": 469,
+            "instance_id": "sympy__sympy-19346",
+            "repo": "sympy/sympy",
+            "problem_chars": 480
+          },
+          {
+            "execution_slot": 1,
+            "quantile_bin": 13,
+            "eligible_rank": 225,
+            "source_index": 348,
+            "instance_id": "pytest-dev__pytest-8399",
+            "repo": "pytest-dev/pytest",
+            "problem_chars": 1083
+          },
+          {
+            "execution_slot": 2,
+            "quantile_bin": 22,
+            "eligible_rank": 371,
+            "source_index": 227,
+            "instance_id": "django__django-16454",
+            "repo": "django/django",
+            "problem_chars": 2039
+          },
+          {
+            "execution_slot": 3,
+            "quantile_bin": 1,
+            "eligible_rank": 20,
+            "source_index": 295,
+            "instance_id": "psf__requests-2931",
+            "repo": "psf/requests",
+            "problem_chars": 271
+          },
+          {
+            "execution_slot": 4,
+            "quantile_bin": 10,
+            "eligible_rank": 180,
+            "source_index": 20,
+            "instance_id": "astropy__astropy-8707",
+            "repo": "astropy/astropy",
+            "problem_chars": 840
+          },
+          {
+            "execution_slot": 5,
+            "quantile_bin": 19,
+            "eligible_rank": 326,
+            "source_index": 256,
+            "instance_id": "matplotlib__matplotlib-20676",
+            "repo": "matplotlib/matplotlib",
+            "problem_chars": 1645
+          },
+          {
+            "execution_slot": 6,
+            "quantile_bin": 28,
+            "eligible_rank": 467,
+            "source_index": 383,
+            "instance_id": "sphinx-doc__sphinx-10449",
+            "repo": "sphinx-doc/sphinx",
+            "problem_chars": 4478
+          },
+          {
+            "execution_slot": 7,
+            "quantile_bin": 7,
+            "eligible_rank": 122,
+            "source_index": 407,
+            "instance_id": "sphinx-doc__sphinx-8593",
+            "repo": "sphinx-doc/sphinx",
+            "problem_chars": 638
+          },
+          {
+            "execution_slot": 8,
+            "quantile_bin": 16,
+            "eligible_rank": 279,
+            "source_index": 10,
+            "instance_id": "astropy__astropy-14365",
+            "repo": "astropy/astropy",
+            "problem_chars": 1339
+          },
+          {
+            "execution_slot": 9,
+            "quantile_bin": 25,
+            "eligible_rank": 425,
+            "source_index": 1,
+            "instance_id": "astropy__astropy-13033",
+            "repo": "astropy/astropy",
+            "problem_chars": 2790
+          }
+        ]
+      },
+      {
+        "block": 2,
+        "tasks": [
+          {
+            "execution_slot": 0,
+            "quantile_bin": 8,
+            "eligible_rank": 139,
+            "source_index": 306,
+            "instance_id": "pydata__xarray-4356",
+            "repo": "pydata/xarray",
+            "problem_chars": 703
+          },
+          {
+            "execution_slot": 1,
+            "quantile_bin": 17,
+            "eligible_rank": 296,
+            "source_index": 288,
+            "instance_id": "mwaskom__seaborn-3187",
+            "repo": "mwaskom/seaborn",
+            "problem_chars": 1438
+          },
+          {
+            "execution_slot": 2,
+            "quantile_bin": 26,
+            "eligible_rank": 436,
+            "source_index": 315,
+            "instance_id": "pydata__xarray-6938",
+            "repo": "pydata/xarray",
+            "problem_chars": 2978
+          },
+          {
+            "execution_slot": 3,
+            "quantile_bin": 5,
+            "eligible_rank": 86,
+            "source_index": 355,
+            "instance_id": "scikit-learn__scikit-learn-12682",
+            "repo": "scikit-learn/scikit-learn",
+            "problem_chars": 518
+          },
+          {
+            "execution_slot": 4,
+            "quantile_bin": 14,
+            "eligible_rank": 235,
+            "source_index": 378,
+            "instance_id": "scikit-learn__scikit-learn-26194",
+            "repo": "scikit-learn/scikit-learn",
+            "problem_chars": 1137
+          },
+          {
+            "execution_slot": 5,
+            "quantile_bin": 23,
+            "eligible_rank": 392,
+            "source_index": 334,
+            "instance_id": "pytest-dev__pytest-5631",
+            "repo": "pytest-dev/pytest",
+            "problem_chars": 2306
+          },
+          {
+            "execution_slot": 6,
+            "quantile_bin": 2,
+            "eligible_rank": 49,
+            "source_index": 271,
+            "instance_id": "matplotlib__matplotlib-24627",
+            "repo": "matplotlib/matplotlib",
+            "problem_chars": 395
+          },
+          {
+            "execution_slot": 7,
+            "quantile_bin": 11,
+            "eligible_rank": 190,
+            "source_index": 292,
+            "instance_id": "psf__requests-1766",
+            "repo": "psf/requests",
+            "problem_chars": 897
+          },
+          {
+            "execution_slot": 8,
+            "quantile_bin": 20,
+            "eligible_rank": 340,
+            "source_index": 397,
+            "instance_id": "sphinx-doc__sphinx-7985",
+            "repo": "sphinx-doc/sphinx",
+            "problem_chars": 1776
+          },
+          {
+            "execution_slot": 9,
+            "quantile_bin": 29,
+            "eligible_rank": 486,
+            "source_index": 291,
+            "instance_id": "psf__requests-1724",
+            "repo": "psf/requests",
+            "problem_chars": 7476
+          }
+        ]
+      }
+    ]
+  },
+  "block_configs": [
+    {
+      "block": 0,
+      "block_id": "pilot_b0",
+      "config_path": "experiments/e1c/configs/pilot_b0_single_4090_v2.json",
+      "arrival_seed": 2026072810,
+      "expected_task_count": 10,
+      "min_repo_count": 8
+    },
+    {
+      "block": 1,
+      "block_id": "pilot_b1",
+      "config_path": "experiments/e1c/configs/pilot_b1_single_4090_v2.json",
+      "arrival_seed": 2026072811,
+      "expected_task_count": 10,
+      "min_repo_count": 7
+    },
+    {
+      "block": 2,
+      "block_id": "pilot_b2",
+      "config_path": "experiments/e1c/configs/pilot_b2_single_4090_v2.json",
+      "arrival_seed": 2026072812,
+      "expected_task_count": 10,
+      "min_repo_count": 7
+    }
+  ],
+  "aggregate_promotion_gate": {
+    "required_block_count": 3,
+    "require_all_blocks_integrity_pass": true,
+    "expected_total_task_count": 30,
+    "min_aggregate_reuse_events": 150,
+    "benefit_labels_blinded": true,
+    "exclude_all_pilot_tasks_from_confirmatory_main": true
+  },
+  "claim_boundary": [
+    "All pilot tasks are excluded from confirmatory main.",
+    "TTL-benefit labels and predictive metrics remain blinded during pilot collection and promotion.",
+    "Promotion requires all three pilot blocks to pass integrity and produce at least 150 measured reuse gaps in aggregate."
+  ]
+}

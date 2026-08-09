@@ -1,0 +1,1046 @@
+{
+  "arm_roles": {
+    "aware": "accl_v5_adaptive_headroom_c768",
+    "capacity_matched_blind": "accl_v5_adaptive_headroom_criticality_capacity_matched_c768"
+  },
+  "arms": {
+    "aware": {
+      "arm_key": "accl_v5_adaptive_headroom_c768",
+      "artifact_directory": "p4ad_20260809_qwen3_8b_accl_aware_c512_v1__E1",
+      "decision_passed": false,
+      "decision_status": "HOLD_P4Z_BASELINE_CELL",
+      "descriptive_metrics": {
+        "actual_victim_mapping": {
+          "actions": [],
+          "actual_reclaimed_blocks": 0,
+          "actual_victim_count": 0,
+          "identified_victim_count": 0,
+          "mapped_program_count": 0,
+          "path_class_counts": {},
+          "unit": "retained_owner_victim_generation",
+          "unmapped_program_count": 0,
+          "victims": []
+        },
+        "analysis_role": "descriptive_mechanism_and_serving_diagnostic",
+        "computed_tokens_by_path": {
+          "all_computed_prompt_tokens": 9654,
+          "critical_computed_prompt_tokens": 7072,
+          "off_critical_computed_prompt_tokens": 1229,
+          "setup_or_unclassified_computed_prompt_tokens": 1353,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "endpoint_inclusion_gate": false,
+        "eviction_conditioned_recomputation": {
+          "computed_prompt_tokens": 0,
+          "computed_token_telemetry_missing_count": 0,
+          "critical_computed_prompt_tokens": 0,
+          "critical_request_count": 0,
+          "definition": "is_continuation is true and prior_kv_evicted is true; computed prompt tokens are attributed with the frozen realized-DAG path classification",
+          "off_critical_computed_prompt_tokens": 0,
+          "off_critical_request_count": 0,
+          "path_buckets": {},
+          "prior_eviction_telemetry_missing_count": 0,
+          "prior_outcome_counts": {},
+          "request_count": 0,
+          "setup_or_unclassified_computed_prompt_tokens": 0,
+          "setup_or_unclassified_request_count": 0,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "gpu": {
+          "allocated_gpu_seconds_per_workflow": 39.16900006930033,
+          "energy_j": 26944.305475172998,
+          "energy_j_per_workflow": 8981.435158391,
+          "energy_kwh": 0.007484529298659166,
+          "gpu_equivalent_seconds": 76.83581987142563,
+          "gpu_equivalent_seconds_per_workflow": 25.611939957141875,
+          "mean_gpu_utilization_percent": 65.38829153623419,
+          "mean_power_w": 229.29957728051423,
+          "observation_s": 117.507000207901,
+          "peak_memory_mib": 17864.0,
+          "sample_count": 587
+        },
+        "metric_coverage": {
+          "computed_tokens_by_path": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "eviction_conditioned_recomputation": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "gpu": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "request_timing": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "scheduler_service": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "workflow_stage_times": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          }
+        },
+        "request_timing": {
+          "aggregate_decode_throughput_tps": 40.995511520519955,
+          "decode_transition_tokens": 4747,
+          "decode_union_span_ms_sum": 115793.16427418962,
+          "mean_admission_wait_ms": 1.6107328701764345,
+          "mean_decode_ms": 5840.965338705462,
+          "mean_request_tpot_ms": 26.32852707136463,
+          "mean_ttft_ms": 87.51343545459565,
+          "mean_wall_ms": 5934.401464619048,
+          "request_count": 21,
+          "telemetry_coverage": {
+            "complete": true,
+            "fields": {
+              "admission_wait_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "computed_prompt_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "decode_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "first_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "last_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "output_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "tpot_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "ttft_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "wall_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              }
+            },
+            "request_count": 21
+          },
+          "total_computed_prompt_tokens": 9654,
+          "total_output_tokens": 4768,
+          "weighted_tpot_ms": 25.839534887890185
+        },
+        "scheduler_service": {
+          "active_sequence_occupancy_mean": 0.34986791899031405,
+          "active_sequences_max": 4,
+          "active_sequences_mean": 1.3994716759612562,
+          "adaptive_headroom_events": 0,
+          "adaptive_headroom_extra_blocks": 0,
+          "adaptive_headroom_extra_leases": 0,
+          "admission_probe_overhead_ms": 3.299157,
+          "batch_token_occupancy_mean": 0.00025798863667632815,
+          "batch_tokens_max": 1481,
+          "batch_tokens_mean": 2.11344291165248,
+          "retained_block_ms": {
+            "hard_block_ms": 16853692.67669646,
+            "live_hard_block_ms": 0.0,
+            "live_soft_block_ms": 0.0,
+            "settled_hard_block_ms": 16853692.67669646,
+            "settled_soft_block_ms": 0.0,
+            "soft_block_ms": 0.0,
+            "total_block_ms": 16853692.67669646
+          },
+          "schedule_steps": 6814,
+          "scheduled_sequences_max": 4,
+          "scheduled_sequences_mean": 0.6997358379806281
+        },
+        "validity_gate": false,
+        "workflow_stage_times": {
+          "request_stage_by_task_node": {
+            "coastal-flood-adaptation-four-way": {
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.7881331257522106,
+                "admission_wait_ms_sum": 0.7881331257522106,
+                "decode_ms_mean": 26961.379575077444,
+                "decode_ms_sum": 26961.379575077444,
+                "request_count": 1.0,
+                "ttft_ms_mean": 156.50105476379395,
+                "ttft_ms_sum": 156.50105476379395,
+                "wall_ms_mean": 27120.760029,
+                "wall_ms_sum": 27120.760029
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 0.8654328218350807,
+                "admission_wait_ms_sum": 2.5962984655052423,
+                "decode_ms_mean": 1081.4667250184964,
+                "decode_ms_sum": 3244.400175055489,
+                "request_count": 3.0,
+                "ttft_ms_mean": 42.366981506347656,
+                "ttft_ms_sum": 127.10094451904297,
+                "wall_ms_mean": 1128.6788873333333,
+                "wall_ms_sum": 3386.036662
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.5289720138534904,
+                "admission_wait_ms_sum": 1.0579440277069807,
+                "decode_ms_mean": 2768.2928601279855,
+                "decode_ms_sum": 5536.585720255971,
+                "request_count": 2.0,
+                "ttft_ms_mean": 49.81064796447754,
+                "ttft_ms_sum": 99.62129592895508,
+                "wall_ms_mean": 2821.491502,
+                "wall_ms_sum": 5642.983004
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 0.4123309627175331,
+                "admission_wait_ms_sum": 0.4123309627175331,
+                "decode_ms_mean": 4581.436989828944,
+                "decode_ms_sum": 4581.436989828944,
+                "request_count": 1.0,
+                "ttft_ms_mean": 57.10864067077637,
+                "ttft_ms_sum": 57.10864067077637,
+                "wall_ms_mean": 4641.769797,
+                "wall_ms_sum": 4641.769797
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "final_report_generation": {
+                "admission_wait_ms_mean": 1.3880659826099873,
+                "admission_wait_ms_sum": 1.3880659826099873,
+                "decode_ms_mean": 30938.165661878884,
+                "decode_ms_sum": 30938.165661878884,
+                "request_count": 1.0,
+                "ttft_ms_mean": 155.35235404968262,
+                "ttft_ms_sum": 155.35235404968262,
+                "wall_ms_mean": 31102.232669,
+                "wall_ms_sum": 31102.232669
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 0.8875588731219372,
+                "admission_wait_ms_sum": 2.6626766193658113,
+                "decode_ms_mean": 1277.9053637447457,
+                "decode_ms_sum": 3833.716091234237,
+                "request_count": 3.0,
+                "ttft_ms_mean": 40.44731458028158,
+                "ttft_ms_sum": 121.34194374084473,
+                "wall_ms_mean": 1324.2317703333333,
+                "wall_ms_sum": 3972.695311
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.43878937140107155,
+                "admission_wait_ms_sum": 0.8775787428021431,
+                "decode_ms_mean": 2976.736319484189,
+                "decode_ms_sum": 5953.472638968378,
+                "request_count": 2.0,
+                "ttft_ms_mean": 51.86796188354492,
+                "ttft_ms_sum": 103.73592376708984,
+                "wall_ms_mean": 3032.1129690000002,
+                "wall_ms_sum": 6064.2259380000005
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 3.4273271448910236,
+                "admission_wait_ms_sum": 3.4273271448910236,
+                "decode_ms_mean": 4451.216920046136,
+                "decode_ms_sum": 4451.216920046136,
+                "request_count": 1.0,
+                "ttft_ms_mean": 60.20379066467285,
+                "ttft_ms_sum": 60.20379066467285,
+                "wall_ms_mean": 4516.80081,
+                "wall_ms_sum": 4516.80081
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "final_report_generation": {
+                "admission_wait_ms_mean": 2.863499103114009,
+                "admission_wait_ms_sum": 2.863499103114009,
+                "decode_ms_mean": 20832.43626798503,
+                "decode_ms_sum": 20832.43626798503,
+                "request_count": 1.0,
+                "ttft_ms_mean": 164.3543243408203,
+                "ttft_ms_sum": 164.3543243408203,
+                "wall_ms_mean": 21008.93475,
+                "wall_ms_sum": 21008.93475
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 1.9671077219148476,
+                "admission_wait_ms_sum": 5.901323165744543,
+                "decode_ms_mean": 1494.6720390580595,
+                "decode_ms_sum": 4484.016117174178,
+                "request_count": 3.0,
+                "ttft_ms_mean": 117.57707595825195,
+                "ttft_ms_sum": 352.73122787475586,
+                "wall_ms_mean": 1616.1839733333334,
+                "wall_ms_sum": 4848.55192
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.3726055147126317,
+                "admission_wait_ms_sum": 0.7452110294252634,
+                "decode_ms_mean": 3956.554616102949,
+                "decode_ms_sum": 7913.109232205898,
+                "request_count": 2.0,
+                "ttft_ms_mean": 89.2190933227539,
+                "ttft_ms_sum": 178.4381866455078,
+                "wall_ms_mean": 4048.818986,
+                "wall_ms_sum": 8097.637972
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 11.105001904070377,
+                "admission_wait_ms_sum": 11.105001904070377,
+                "decode_ms_mean": 3930.3367231041193,
+                "decode_ms_sum": 3930.3367231041193,
+                "request_count": 1.0,
+                "ttft_ms_mean": 261.2924575805664,
+                "ttft_ms_sum": 261.2924575805664,
+                "wall_ms_mean": 4219.801895,
+                "wall_ms_sum": 4219.801895
+              }
+            }
+          },
+          "tool_stage_by_task": {
+            "coastal-flood-adaptation-four-way": {
+              "frozen_search": {
+                "call_count": 3,
+                "wall_ms_mean": 279.92943294035894,
+                "wall_ms_sum": 839.7882988210768
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "frozen_search": {
+                "call_count": 3,
+                "wall_ms_mean": 393.81557897043723,
+                "wall_ms_sum": 1181.4467369113117
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "frozen_search": {
+                "call_count": 3,
+                "wall_ms_mean": 326.46190095692873,
+                "wall_ms_sum": 979.3857028707862
+              }
+            }
+          }
+        }
+      },
+      "mode": "accl-v5-adaptive-headroom-c768",
+      "point_metrics": {
+        "admission_wait_ms": {
+          "all": {
+            "count": 21,
+            "p50_ms": 0.7881331257522106,
+            "p95_ms": 4.815771011635661
+          },
+          "kv_blocked": {
+            "count": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "telemetry_missing_count": 0,
+          "uncensored": {
+            "count": 21,
+            "p50_ms": 0.7881331257522106,
+            "p95_ms": 4.815771011635661
+          }
+        },
+        "observation_wall_s": 116.13770466810092,
+        "recomputation": {
+          "compute_amplification": {
+            "computed_prompt_tokens": 9654,
+            "defined": true,
+            "effective_prompt_token_telemetry_complete": true,
+            "effective_prompt_tokens": 22438,
+            "ratio": 0.43025225064622513,
+            "token_telemetry_complete": true
+          },
+          "computed_prompt_tokens_observed": 9654,
+          "continuation_computed_prompt_tokens_observed": 3951,
+          "token_telemetry_complete": true,
+          "token_telemetry_missing_count": 0
+        },
+        "slo": {
+          "good_workflows": 0,
+          "goodput_workflows_per_s": 0.0,
+          "jct_ms": 75000.0
+        },
+        "throughput_workflows_per_s": 0.02583140426766156,
+        "victim_accounting": {
+          "actual_reclaimed_blocks": 0,
+          "actual_victim_count": 0,
+          "unit": "retained_owner_victim_generation"
+        },
+        "workflows": {
+          "cancelled": 0,
+          "completed": 3,
+          "deadline_missed": 0,
+          "failed": 0,
+          "failure_inclusive_jct_ms_mean": 86427.51189872313,
+          "failure_inclusive_jct_ms_p95": 90721.21831416152,
+          "invalid_completed": 0,
+          "submitted": 3,
+          "timed_out": 0,
+          "truncated": 0,
+          "valid_completed": 3
+        }
+      },
+      "victim_accounting_source": "result.decision.victim_accounting"
+    },
+    "capacity_matched": {
+      "arm_key": "accl_v5_adaptive_headroom_criticality_capacity_matched_c768",
+      "artifact_directory": "p4ad_20260809_qwen3_8b_capacity_matched_c512_v1__E1",
+      "decision_passed": false,
+      "decision_status": "HOLD_P4Z_BASELINE_CELL",
+      "descriptive_metrics": {
+        "actual_victim_mapping": {
+          "actions": [],
+          "actual_reclaimed_blocks": 0,
+          "actual_victim_count": 0,
+          "identified_victim_count": 0,
+          "mapped_program_count": 0,
+          "path_class_counts": {},
+          "unit": "retained_owner_victim_generation",
+          "unmapped_program_count": 0,
+          "victims": []
+        },
+        "analysis_role": "descriptive_mechanism_and_serving_diagnostic",
+        "computed_tokens_by_path": {
+          "all_computed_prompt_tokens": 9654,
+          "critical_computed_prompt_tokens": 7072,
+          "off_critical_computed_prompt_tokens": 1229,
+          "setup_or_unclassified_computed_prompt_tokens": 1353,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "endpoint_inclusion_gate": false,
+        "eviction_conditioned_recomputation": {
+          "computed_prompt_tokens": 0,
+          "computed_token_telemetry_missing_count": 0,
+          "critical_computed_prompt_tokens": 0,
+          "critical_request_count": 0,
+          "definition": "is_continuation is true and prior_kv_evicted is true; computed prompt tokens are attributed with the frozen realized-DAG path classification",
+          "off_critical_computed_prompt_tokens": 0,
+          "off_critical_request_count": 0,
+          "path_buckets": {},
+          "prior_eviction_telemetry_missing_count": 0,
+          "prior_outcome_counts": {},
+          "request_count": 0,
+          "setup_or_unclassified_computed_prompt_tokens": 0,
+          "setup_or_unclassified_request_count": 0,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "gpu": {
+          "allocated_gpu_seconds_per_workflow": 39.234000047047935,
+          "energy_j": 25713.54662002325,
+          "energy_j_per_workflow": 8571.182206674417,
+          "energy_kwh": 0.007142651838895348,
+          "gpu_equivalent_seconds": 74.23088001728058,
+          "gpu_equivalent_seconds_per_workflow": 24.74362667242686,
+          "mean_gpu_utilization_percent": 63.06679574541274,
+          "mean_power_w": 218.46312372932096,
+          "observation_s": 117.7020001411438,
+          "peak_memory_mib": 17864.0,
+          "sample_count": 588
+        },
+        "metric_coverage": {
+          "computed_tokens_by_path": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "eviction_conditioned_recomputation": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "gpu": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "request_timing": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "scheduler_service": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "workflow_stage_times": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          }
+        },
+        "request_timing": {
+          "aggregate_decode_throughput_tps": 45.36135787532883,
+          "decode_transition_tokens": 5266,
+          "decode_union_span_ms_sum": 116089.99921195209,
+          "mean_admission_wait_ms": 1.3867884519554319,
+          "mean_decode_ms": 5283.504081634982,
+          "mean_request_tpot_ms": 25.077940568936057,
+          "mean_ttft_ms": 86.1061868213472,
+          "mean_wall_ms": 5383.35902195238,
+          "request_count": 21,
+          "telemetry_coverage": {
+            "complete": true,
+            "fields": {
+              "admission_wait_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "computed_prompt_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "decode_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "first_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "last_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "output_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "tpot_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "ttft_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              },
+              "wall_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 21
+              }
+            },
+            "request_count": 21
+          },
+          "total_computed_prompt_tokens": 9654,
+          "total_output_tokens": 5287,
+          "weighted_tpot_ms": 21.069803591784016
+        },
+        "scheduler_service": {
+          "active_sequence_occupancy_mean": 0.33222319969837877,
+          "active_sequences_max": 4,
+          "active_sequences_mean": 1.328892798793515,
+          "adaptive_headroom_events": 0,
+          "adaptive_headroom_extra_blocks": 0,
+          "adaptive_headroom_extra_leases": 0,
+          "admission_probe_overhead_ms": 3.304952,
+          "batch_token_occupancy_mean": 0.00022889142421766997,
+          "batch_tokens_max": 1481,
+          "batch_tokens_mean": 1.8750785471911524,
+          "retained_block_ms": {
+            "hard_block_ms": 16859733.016424812,
+            "live_hard_block_ms": 0.0,
+            "live_soft_block_ms": 0.0,
+            "settled_hard_block_ms": 16859733.016424812,
+            "settled_soft_block_ms": 0.0,
+            "soft_block_ms": 0.0,
+            "total_block_ms": 16859733.016424812
+          },
+          "schedule_steps": 7957,
+          "scheduled_sequences_max": 4,
+          "scheduled_sequences_mean": 0.6644463993967575
+        },
+        "validity_gate": false,
+        "workflow_stage_times": {
+          "request_stage_by_task_node": {
+            "coastal-flood-adaptation-four-way": {
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.3724251873791218,
+                "admission_wait_ms_sum": 0.3724251873791218,
+                "decode_ms_mean": 27268.531389068812,
+                "decode_ms_sum": 27268.531389068812,
+                "request_count": 1.0,
+                "ttft_ms_mean": 144.93799209594727,
+                "ttft_ms_sum": 144.93799209594727,
+                "wall_ms_mean": 27416.623212,
+                "wall_ms_sum": 27416.623212
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 0.8775063324719667,
+                "admission_wait_ms_sum": 2.6325189974159002,
+                "decode_ms_mean": 1081.6008419108887,
+                "decode_ms_sum": 3244.8025257326663,
+                "request_count": 3.0,
+                "ttft_ms_mean": 41.323343912760414,
+                "ttft_ms_sum": 123.97003173828125,
+                "wall_ms_mean": 1149.00598,
+                "wall_ms_sum": 3447.0179399999997
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.5370044382289052,
+                "admission_wait_ms_sum": 1.0740088764578104,
+                "decode_ms_mean": 2769.286175025627,
+                "decode_ms_sum": 5538.572350051254,
+                "request_count": 2.0,
+                "ttft_ms_mean": 50.37832260131836,
+                "ttft_ms_sum": 100.75664520263672,
+                "wall_ms_mean": 2823.3180025,
+                "wall_ms_sum": 5646.636005
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 0.3962959162890911,
+                "admission_wait_ms_sum": 0.3962959162890911,
+                "decode_ms_mean": 4573.447021190077,
+                "decode_ms_sum": 4573.447021190077,
+                "request_count": 1.0,
+                "ttft_ms_mean": 56.38432502746582,
+                "ttft_ms_sum": 56.38432502746582,
+                "wall_ms_mean": 4633.442129,
+                "wall_ms_sum": 4633.442129
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "final_report_generation": {
+                "admission_wait_ms_mean": 1.9100259523838758,
+                "admission_wait_ms_sum": 1.9100259523838758,
+                "decode_ms_mean": 18837.3613699805,
+                "decode_ms_sum": 18837.3613699805,
+                "request_count": 1.0,
+                "ttft_ms_mean": 157.9577922821045,
+                "ttft_ms_sum": 157.9577922821045,
+                "wall_ms_mean": 18998.970125,
+                "wall_ms_sum": 18998.970125
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 0.5588732504596313,
+                "admission_wait_ms_sum": 1.6766197513788939,
+                "decode_ms_mean": 1280.7390696834773,
+                "decode_ms_sum": 3842.217209050432,
+                "request_count": 3.0,
+                "ttft_ms_mean": 35.58778762817383,
+                "ttft_ms_sum": 106.76336288452148,
+                "wall_ms_mean": 1355.9569186666668,
+                "wall_ms_sum": 4067.8707560000003
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.4608164308592677,
+                "admission_wait_ms_sum": 0.9216328617185354,
+                "decode_ms_mean": 2974.206945975311,
+                "decode_ms_sum": 5948.413891950622,
+                "request_count": 2.0,
+                "ttft_ms_mean": 51.42807960510254,
+                "ttft_ms_sum": 102.85615921020508,
+                "wall_ms_mean": 3028.764857,
+                "wall_ms_sum": 6057.529714
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 1.1325490195304155,
+                "admission_wait_ms_sum": 1.1325490195304155,
+                "decode_ms_mean": 4450.552467023954,
+                "decode_ms_sum": 4450.552467023954,
+                "request_count": 1.0,
+                "ttft_ms_mean": 52.88434028625488,
+                "ttft_ms_sum": 52.88434028625488,
+                "wall_ms_mean": 4509.696527,
+                "wall_ms_sum": 4509.696527
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "final_report_generation": {
+                "admission_wait_ms_mean": 2.8074178844690323,
+                "admission_wait_ms_sum": 2.8074178844690323,
+                "decode_ms_mean": 20928.447125013918,
+                "decode_ms_sum": 20928.447125013918,
+                "request_count": 1.0,
+                "ttft_ms_mean": 164.07513618469238,
+                "ttft_ms_sum": 164.07513618469238,
+                "wall_ms_mean": 21096.612891,
+                "wall_ms_sum": 21096.612891
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 1.5065524106224377,
+                "admission_wait_ms_sum": 4.519657231867313,
+                "decode_ms_mean": 1494.6918145287782,
+                "decode_ms_sum": 4484.075443586335,
+                "request_count": 3.0,
+                "ttft_ms_mean": 119.92812156677246,
+                "ttft_ms_sum": 359.7843647003174,
+                "wall_ms_mean": 1620.5802199999998,
+                "wall_ms_sum": 4861.7406599999995
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.3550439141690731,
+                "admission_wait_ms_sum": 0.7100878283381462,
+                "decode_ms_mean": 3960.579574923031,
+                "decode_ms_sum": 7921.159149846062,
+                "request_count": 2.0,
+                "ttft_ms_mean": 87.85665035247803,
+                "ttft_ms_sum": 175.71330070495605,
+                "wall_ms_mean": 4053.375591,
+                "wall_ms_sum": 8106.751182
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 10.969317983835936,
+                "admission_wait_ms_sum": 10.969317983835936,
+                "decode_ms_mean": 3916.005771839991,
+                "decode_ms_sum": 3916.005771839991,
+                "request_count": 1.0,
+                "ttft_ms_mean": 262.1464729309082,
+                "ttft_ms_sum": 262.1464729309082,
+                "wall_ms_mean": 4207.64832,
+                "wall_ms_sum": 4207.64832
+              }
+            }
+          },
+          "tool_stage_by_task": {
+            "coastal-flood-adaptation-four-way": {
+              "frozen_search": {
+                "call_count": 3,
+                "wall_ms_mean": 302.1797736485799,
+                "wall_ms_sum": 906.5393209457397
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "frozen_search": {
+                "call_count": 3,
+                "wall_ms_mean": 393.8296709675342,
+                "wall_ms_sum": 1181.4890129026026
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "frozen_search": {
+                "call_count": 3,
+                "wall_ms_mean": 323.21180069508654,
+                "wall_ms_sum": 969.6354020852596
+              }
+            }
+          }
+        }
+      },
+      "mode": "accl-v5-adaptive-headroom-criticality-capacity-matched-c768",
+      "point_metrics": {
+        "admission_wait_ms": {
+          "all": {
+            "count": 21,
+            "p50_ms": 0.6174701265990734,
+            "p95_ms": 3.2245151232928038
+          },
+          "kv_blocked": {
+            "count": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "telemetry_missing_count": 0,
+          "uncensored": {
+            "count": 21,
+            "p50_ms": 0.6174701265990734,
+            "p95_ms": 3.2245151232928038
+          }
+        },
+        "observation_wall_s": 116.43109452188946,
+        "recomputation": {
+          "compute_amplification": {
+            "computed_prompt_tokens": 9654,
+            "defined": true,
+            "effective_prompt_token_telemetry_complete": true,
+            "effective_prompt_tokens": 22438,
+            "ratio": 0.43025225064622513,
+            "token_telemetry_complete": true
+          },
+          "computed_prompt_tokens_observed": 9654,
+          "continuation_computed_prompt_tokens_observed": 3951,
+          "token_telemetry_complete": true,
+          "token_telemetry_missing_count": 0
+        },
+        "slo": {
+          "good_workflows": 0,
+          "goodput_workflows_per_s": 0.0,
+          "jct_ms": 75000.0
+        },
+        "throughput_workflows_per_s": 0.02576631279057494,
+        "victim_accounting": {
+          "actual_reclaimed_blocks": 0,
+          "actual_victim_count": 0,
+          "unit": "retained_owner_victim_generation"
+        },
+        "workflows": {
+          "cancelled": 0,
+          "completed": 3,
+          "deadline_missed": 0,
+          "failed": 0,
+          "failure_inclusive_jct_ms_mean": 82518.64959408219,
+          "failure_inclusive_jct_ms_p95": 86798.50362655707,
+          "invalid_completed": 0,
+          "submitted": 3,
+          "timed_out": 0,
+          "truncated": 0,
+          "valid_completed": 3
+        }
+      },
+      "victim_accounting_source": "result.decision.victim_accounting"
+    }
+  },
+  "aware_vs_capacity_matched": {
+    "descriptive_point_contrasts": {
+      "analysis_role": "descriptive_point_contrast",
+      "endpoint_inclusion_gate": false,
+      "metrics": {
+        "active_sequence_occupancy_mean": {
+          "baseline": 0.33222319969837877,
+          "candidate": 0.34986791899031405,
+          "candidate_minus_baseline": 0.017644719291935285,
+          "percent_delta_vs_baseline": 5.311103892790961
+        },
+        "all_computed_prompt_tokens": {
+          "baseline": 9654.0,
+          "baseline_telemetry_complete": true,
+          "baseline_telemetry_missing_count": 0,
+          "candidate": 9654.0,
+          "candidate_minus_baseline": 0.0,
+          "candidate_telemetry_complete": true,
+          "candidate_telemetry_missing_count": 0,
+          "comparison_complete": true,
+          "interpretation": "complete_observed_totals",
+          "percent_delta_vs_baseline": 0.0
+        },
+        "batch_token_occupancy_mean": {
+          "baseline": 0.00022889142421766997,
+          "candidate": 0.00025798863667632815,
+          "candidate_minus_baseline": 2.909721245865818e-05,
+          "percent_delta_vs_baseline": 12.712233565809553
+        },
+        "critical_computed_prompt_tokens": {
+          "baseline": 7072.0,
+          "baseline_telemetry_complete": true,
+          "baseline_telemetry_missing_count": 0,
+          "candidate": 7072.0,
+          "candidate_minus_baseline": 0.0,
+          "candidate_telemetry_complete": true,
+          "candidate_telemetry_missing_count": 0,
+          "comparison_complete": true,
+          "interpretation": "complete_observed_totals",
+          "percent_delta_vs_baseline": 0.0
+        },
+        "eviction_conditioned_recompute_computed_prompt_tokens": {
+          "baseline": 0,
+          "candidate": 0,
+          "candidate_minus_baseline": 0,
+          "percent_delta_vs_baseline": null
+        },
+        "eviction_conditioned_recompute_request_count": {
+          "baseline": 0,
+          "candidate": 0,
+          "candidate_minus_baseline": 0,
+          "percent_delta_vs_baseline": null
+        },
+        "gpu_equivalent_seconds_per_workflow": {
+          "baseline": 24.74362667242686,
+          "candidate": 25.611939957141875,
+          "candidate_minus_baseline": 0.8683132847150148,
+          "percent_delta_vs_baseline": 3.5092401619630906
+        },
+        "mean_gpu_utilization_percent": {
+          "baseline": 63.06679574541274,
+          "candidate": 65.38829153623419,
+          "candidate_minus_baseline": 2.3214957908214515,
+          "percent_delta_vs_baseline": 3.6810111618685006
+        },
+        "mean_ttft_ms": {
+          "baseline": 86.1061868213472,
+          "candidate": 87.51343545459565,
+          "candidate_minus_baseline": 1.4072486332484573,
+          "percent_delta_vs_baseline": 1.6343176782037876
+        },
+        "off_critical_computed_prompt_tokens": {
+          "baseline": 1229.0,
+          "baseline_telemetry_complete": true,
+          "baseline_telemetry_missing_count": 0,
+          "candidate": 1229.0,
+          "candidate_minus_baseline": 0.0,
+          "candidate_telemetry_complete": true,
+          "candidate_telemetry_missing_count": 0,
+          "comparison_complete": true,
+          "interpretation": "complete_observed_totals",
+          "percent_delta_vs_baseline": 0.0
+        },
+        "retained_total_block_ms": {
+          "baseline": 16859733.016424812,
+          "candidate": 16853692.67669646,
+          "candidate_minus_baseline": -6040.339728351682,
+          "percent_delta_vs_baseline": -0.03582701886481335
+        },
+        "weighted_tpot_ms": {
+          "baseline": 21.069803591784016,
+          "candidate": 25.839534887890185,
+          "candidate_minus_baseline": 4.769731296106169,
+          "percent_delta_vs_baseline": 22.63775870206063
+        }
+      },
+      "validity_gate": false
+    },
+    "point_contrasts": {
+      "actual_reclaimed_blocks": {
+        "aware": 0.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": 0.0,
+        "aware_relative_change_percent": null,
+        "capacity_matched": 0.0,
+        "favorable_direction": null
+      },
+      "actual_victim_count": {
+        "aware": 0.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": 0.0,
+        "aware_relative_change_percent": null,
+        "capacity_matched": 0.0,
+        "favorable_direction": null
+      },
+      "admission_wait_p95_ms": {
+        "aware": 4.815771011635661,
+        "aware_favorable_improvement_percent": -49.34868739948417,
+        "aware_minus_capacity_matched": 1.5912558883428574,
+        "aware_relative_change_percent": 49.34868739948417,
+        "capacity_matched": 3.2245151232928038,
+        "favorable_direction": "lower"
+      },
+      "all_computed_tokens": {
+        "aware": 9654.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": 0.0,
+        "aware_relative_change_percent": 0.0,
+        "capacity_matched": 9654.0,
+        "favorable_direction": null
+      },
+      "compute_amplification": {
+        "aware": 0.43025225064622513,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": 0.0,
+        "aware_relative_change_percent": 0.0,
+        "capacity_matched": 0.43025225064622513,
+        "favorable_direction": null
+      },
+      "continuation_computed_tokens": {
+        "aware": 3951.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": 0.0,
+        "aware_relative_change_percent": 0.0,
+        "capacity_matched": 3951.0,
+        "favorable_direction": null
+      },
+      "failure_inclusive_mean_jct_ms": {
+        "aware": 86427.51189872313,
+        "aware_favorable_improvement_percent": -4.736944101568596,
+        "aware_minus_capacity_matched": 3908.862304640934,
+        "aware_relative_change_percent": 4.736944101568596,
+        "capacity_matched": 82518.64959408219,
+        "favorable_direction": "lower"
+      },
+      "failure_inclusive_p95_jct_ms": {
+        "aware": 90721.21831416152,
+        "aware_favorable_improvement_percent": -4.5193344628170005,
+        "aware_minus_capacity_matched": 3922.714687604457,
+        "aware_relative_change_percent": 4.5193344628170005,
+        "capacity_matched": 86798.50362655707,
+        "favorable_direction": "lower"
+      },
+      "slo_goodput_workflows_per_s": {
+        "aware": 0.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": 0.0,
+        "aware_relative_change_percent": null,
+        "capacity_matched": 0.0,
+        "favorable_direction": "higher"
+      },
+      "throughput_workflows_per_s": {
+        "aware": 0.02583140426766156,
+        "aware_favorable_improvement_percent": 0.2526223973747217,
+        "aware_minus_capacity_matched": 6.509147708661997e-05,
+        "aware_relative_change_percent": 0.2526223973747217,
+        "capacity_matched": 0.02576631279057494,
+        "favorable_direction": "higher"
+      }
+    }
+  },
+  "branches_per_workflow": 4,
+  "capacity_matching_contract": {
+    "fallback_to_aware_when_unavailable": true,
+    "force_alternative_identity_when_available": true,
+    "max_absolute_reclaimed_block_delta": 2,
+    "same_admission_flip": true,
+    "same_arrived_lease_count": true,
+    "same_victim_count": true
+  },
+  "failure_inclusive": true,
+  "incomplete_artifact_attempts": [],
+  "matrix_id": "p4ad_accl_capacity_matched_c512_dev_e1_v1",
+  "matrix_manifest": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4ad_capacity_matched_canary_manifest_c512_e1_v1_20260809.json",
+  "matrix_manifest_sha256": "5f99113c27cc25ee95d731b4001c4891ac80074fc2d4e36cf9bf83fdaeb2bad9",
+  "results_root": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u_p4ad_four_way_capacity_matched_c512_e1_v1_20260809",
+  "schema_version": "ml_ttl_p4ad_capacity_matched_development_summary_v1",
+  "statistical_scope": "single bounded development block; point estimates only; no confidence interval or paper-level endpoint claim",
+  "study_role": "bounded_development",
+  "top_k": 1,
+  "treatment_evidence": {
+    "action_count": 0,
+    "actions": [],
+    "capacity_match_count": 0,
+    "critical_tuple_contrast_count": 0,
+    "forced_alternative_count": 0,
+    "max_absolute_capacity_block_delta": 0,
+    "tolerance_blocks": 2,
+    "treatment_applied": false,
+    "victim_identity_contrast_count": 0
+  },
+  "workload_profile": "p4ad-heldout-four-way-branching-exposure-v1-c512"
+}

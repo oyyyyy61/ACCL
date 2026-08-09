@@ -1,0 +1,39 @@
+{
+  "schema_version": "ml_ttl_e1t_online_load_canary_config_v1",
+  "experiment_id": "e1t_prospective_open_loop_contextual_ttl_balanced_replication",
+  "run_id": "e1t_20260731_qwen3_8b_single_4090_open_loop_load_balanced_v2",
+  "mode": "prospective_open_loop_load_canary",
+  "base_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1t/configs/prospective_open_loop_load_canary_single_4090_v1.json",
+  "measurement_overrides": {
+    "repeats": 8,
+    "expected_sessions": 64,
+    "expected_workflow_runs": 960
+  },
+  "additional_frozen_files": {
+    "e1t_v1_config": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1t/configs/prospective_open_loop_load_canary_single_4090_v1.json",
+      "sha256": "9d8dcbf08209d7cd5fbb576cdfe6717c7c5b6288bda4fc6af992082aefb88fa4"
+    },
+    "e1t_v1_result": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1t/e1t_20260730_qwen3_8b_single_4090_open_loop_load_canary_v1/summary/result.json",
+      "sha256": "81302b14410fffc54348ca3836bb6d54717584aebd5cf3e0946ccda0507e27c4"
+    },
+    "e1t_v1_sessions": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1t/e1t_20260730_qwen3_8b_single_4090_open_loop_load_canary_v1/raw/sessions.jsonl",
+      "sha256": "a467a934c8a8633a97b085859ac8b9f967358ef28799d64eaeb18cf81e6bb2ab"
+    }
+  },
+  "statistics": {
+    "status": "exploratory_balanced_replication",
+    "primary_unit": "fifteen_workflow_open_loop_session",
+    "primary_comparison": "raw_conditional_vs_per_tool_at_high_load",
+    "repeat_balance": "each_arm_in_each_position_twice_per_load"
+  },
+  "claim_boundary": [
+    "E1t v2 is a repeat-balance amendment motivated by the four-arm, three-repeat geometry in v1.",
+    "It increases repeats from three to eight and changes no workflow, arrival, policy, runtime, metric, or threshold setting.",
+    "Each arm occupies every execution position twice within each load level.",
+    "The complete v1 config, result, and session trace are immutable frozen inputs.",
+    "A passed signal strengthens prospective canary evidence but cannot establish population prevalence or production SLO safety."
+  ]
+}

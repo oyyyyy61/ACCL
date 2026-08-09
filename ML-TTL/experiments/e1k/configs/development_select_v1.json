@@ -1,0 +1,37 @@
+{
+  "schema_version": "ml_ttl_e1k_conditional_reliability_config_v1",
+  "experiment_id": "e1k_conditional_action_reliability",
+  "run_id": "e1k_20260730_development_reliability_select_v1",
+  "mode": "development_select",
+  "inputs": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl",
+    "e1g_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1g/configs/development_pilot_v1.json",
+    "frozen_files": {
+      "e1g_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "e1g_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1g/configs/development_pilot_v1.json", "sha256": "32466b04330fc44a9cf94117ffbd5b014fc6c1cb41347de6c7a53d6d6ff0aa91"},
+      "e1g_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py", "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"}
+    }
+  },
+  "model": {
+    "horizons_ms": [5.0, 10.0, 20.0, 40.0, 80.0, 160.0]
+  },
+  "utility": {
+    "capacity_blocks": 128
+  },
+  "gate": {
+    "candidate_advantage_thresholds_ms": [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, "inf"],
+    "rule": "fallback when selected-object sets conflict and conditional-model advantage is at most the frozen threshold",
+    "selection_metric": "maximum cross-fitted realized utility per event with safer larger-threshold tie break"
+  },
+  "statistics": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 2026073025
+  },
+  "claim_boundary": [
+    "E1k-0 uses only E1g development events and out-of-fold predictions to select one reliability threshold.",
+    "The candidate grid, 128-block capacity, fallback rule, optimization metric, and tie break are frozen before holdout access.",
+    "The gate acts only when conditional and per-tool select different continuation objects.",
+    "E1h outcomes and workflow-0067 are excluded from threshold selection.",
+    "This stage has no GPU execution, physical KV allocation, CPU offload, or production latency claim."
+  ]
+}

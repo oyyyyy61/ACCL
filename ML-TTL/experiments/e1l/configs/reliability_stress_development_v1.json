@@ -1,0 +1,87 @@
+{
+  "schema_version": "ml_ttl_e1l_reliability_stress_config_v1",
+  "experiment_id": "e1l_reliability_stress_development",
+  "run_id": "e1l_20260730_local_reliability_stress_development_v1",
+  "mode": "reliability_stress_development_collection",
+  "training": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl"
+  },
+  "corpus": {
+    "root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1l/reliability_stress_development_v1",
+    "seed": 2026073031,
+    "file_count": 288,
+    "lines_per_file": 256,
+    "marker_file_probability": {"common": 0.88, "sparse": 0.32},
+    "query_patterns": {
+      "common": ["E1L_COMMON_DELTA", "E1L_COMMON_EPSILON", "E1L_COMMON_ZETA"],
+      "sparse": ["E1L_SPARSE_DELTA", "E1L_SPARSE_EPSILON", "E1L_SPARSE_ZETA"],
+      "absent": ["E1L_ABSENT_DELTA", "E1L_ABSENT_EPSILON", "E1L_ABSENT_ZETA"]
+    }
+  },
+  "collection": {
+    "executable": "rg",
+    "rg_threads": 1,
+    "timeout_seconds": 20.0,
+    "agents_per_workflow": 3,
+    "workflow_types": ["join", "screen", "race"],
+    "join_quorum": 2,
+    "team_profiles": {
+      "light": ["small", "small", "medium"],
+      "balanced": ["small", "medium", "large"],
+      "heavy": ["medium", "large", "large"]
+    },
+    "target_file_counts": {
+      "small": [1, 2, 4],
+      "medium": [16, 24, 32],
+      "large": [128, 192, 256]
+    },
+    "value_profiles": {
+      "aligned": {"common": 2048, "sparse": 1024, "absent": 512},
+      "crossed": {"common": 512, "sparse": 2048, "absent": 1024},
+      "uniform": {"common": 1024, "sparse": 1024, "absent": 1024}
+    },
+    "replicates_per_cell": 6,
+    "order_seed": 2026073032,
+    "target_seed": 2026073033
+  },
+  "benefit_curve_ms": {
+    "512": 39.229278,
+    "1024": 88.360409,
+    "2048": 185.35494
+  },
+  "model": {
+    "horizons_ms": [5.0, 10.0, 20.0, 40.0, 80.0, 160.0],
+    "prior_strength": 8.0,
+    "selected_features": ["workflow_type", "query_class", "scope_profile", "team_profile"]
+  },
+  "utility": {
+    "capacity_blocks": 128,
+    "pressure_multiplier": 0.35,
+    "probability_only_benefit_ms": 88.360409,
+    "probability_only_cost_rate": 0.35
+  },
+  "coverage_gates": {
+    "min_selection_conflicts": 35,
+    "min_harmful_conflicts": 10,
+    "min_beneficial_conflicts": 18,
+    "min_harmful_topologies": 2,
+    "min_harmful_per_covered_topology": 3,
+    "min_beneficial_topologies": 2,
+    "min_beneficial_per_covered_topology": 3
+  },
+  "inputs": {
+    "frozen_files": {
+      "e1g_training_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "e1g_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py", "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"},
+      "e1h_collector_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1h_workflow_holdout.py", "sha256": "9d6d63d8cfcd9227df6f5b52a8c88b6c10b8e9e0ee976f1d4e6bdb3200e4624c"},
+      "e1k_decision_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1k_conditional_reliability.py", "sha256": "d9ed0ac2de2fefa4d24002799b8c90b94fa138934aeb4f528107d41e2de0dda4"}
+    }
+  },
+  "claim_boundary": [
+    "E1l-0 is a new development collection with corpus, query, order, and target seeds distinct from E1h.",
+    "Local rg execution naturally determines match counts, continuation outcomes, join quorum, and race winners.",
+    "Coverage gates require both harmful and beneficial conditional-versus-per-tool selection conflicts before reliability modeling.",
+    "E1h events and outcomes are excluded from collection, training, and gate selection.",
+    "The collection uses no GPU generation, physical KV cache, CPU offload, network tool, or production latency claim."
+  ]
+}

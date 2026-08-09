@@ -1,0 +1,73 @@
+{
+  "schema_version": "ml_ttl_p4z_preempted_admission_status_remediation_protocol_v1",
+  "created_at": "2026-08-06T02:05:19+08:00",
+  "status": "FROZEN_BEFORE_STATUS_COMPATIBILITY_EDIT",
+  "trigger": {
+    "source_run": "p4z_20260806_qwen3_8b_single_4090_odr_natural_observe_c768_v1",
+    "source_result_sha256": "ec6512733deef3fbb1b9c7ca521c6cc732e9730007f7446dc183d257799d00ee",
+    "source_requests_sha256": "cdc61015355f5b702d477c5a8f95ef809ae796826eff6df9c3d1c09eb900780b",
+    "source_workflows_sha256": "6104bb15d2d2c485f6a1e93f920d36fa996414c09850f7680de06d0b51419993",
+    "request_id": "chatcmpl-p4z-w1-0009-85034d5f",
+    "stage": "admission_counterfactual_pre",
+    "error_type": "RuntimeError"
+  },
+  "diagnosis": {
+    "root_cause": "The live waiting-allocation boundary admits both WAITING and PREEMPTED requests, while the hard-admission observer accepted only WAITING. A normal preempted resumption therefore invalidated the scientific status.",
+    "same_request_first_probe": {
+      "attempt_id": "1634:17:chatcmpl-p4z-w1-0009-85034d5f",
+      "actual_outcome": "admitted",
+      "prediction_consistent": true,
+      "free_blocks_now": 57,
+      "step_required_blocks_now": 42
+    },
+    "failure_timing": "The failure was recorded after the same request's successful first admission and before either workflow reached compress_research.",
+    "base_scheduler_contract": "A preempted request is assigned RequestStatus.PREEMPTED, prepended to the waiting queue, and later traverses the same waiting-allocation hook.",
+    "compression_budget_implicated": false,
+    "scientific_failure_preserved": true
+  },
+  "single_authorized_change": {
+    "field": "hard admission candidate request status",
+    "old_allowed_statuses": [
+      "WAITING"
+    ],
+    "new_allowed_statuses": [
+      "WAITING",
+      "PREEMPTED"
+    ],
+    "selection_basis": "Both statuses are allocation-ready states in the frozen scheduler path; the status distinction does not change the frozen allocation inputs or counterfactual calculation."
+  },
+  "unchanged_contract": {
+    "compression_max_tokens": 768,
+    "model": "Qwen3-8B",
+    "max_model_len": 4096,
+    "num_gpu_blocks_override": 512,
+    "arrival_trace_sha256": "5f80b0ff1fbd14ed24a1179fd2b42ad25b4e19e184829965a2f5f20baf2710ca",
+    "task_content_changed": false,
+    "frozen_corpus_changed": false,
+    "value_model_changed": false,
+    "deficit_rule_changed": false,
+    "victim_policy_changed": false,
+    "workflow_deadline_changed": false,
+    "slo_selection_rule_changed": false
+  },
+  "new_run_identities": {
+    "natural_observe": "p4z_20260806_qwen3_8b_single_4090_odr_natural_observe_c768_v2",
+    "v5_action": "p4z_20260806_qwen3_8b_single_4090_odr_v5_action_c768_v2",
+    "v4_action": "p4z_20260806_qwen3_8b_single_4090_odr_v4_action_c768_v2"
+  },
+  "execution_order": [
+    "focused preempted-head CPU contract and existing focused contracts",
+    "one fresh-server source-bound protocol conformance",
+    "one fresh-server natural-observe calibration run",
+    "one fresh-server v5 action canary",
+    "one fresh-server v4 action canary",
+    "action gate decision"
+  ],
+  "stop_rules": [
+    "Preserve the c768 v1 scientific failure artifact without overwrite.",
+    "Stop on the first new scientific failure and retain its raw artifact.",
+    "Stop the c768 family if compress_research reaches 768 tokens with finish_reason=length.",
+    "Do not enter paired performance repeats until both action canaries are valid."
+  ],
+  "parent_protocol_sha256": "d2126e3c083cfcda1df5ade691a827f517f76300e5065e5a7b578e9ed017022b"
+}

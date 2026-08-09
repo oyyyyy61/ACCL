@@ -1,0 +1,46 @@
+{
+  "schema_version": "ml_ttl_e1k_conditional_reliability_config_v1",
+  "experiment_id": "e1k_conditional_action_reliability",
+  "run_id": "e1k_20260730_frozen_conditional_reliability_holdout_v1",
+  "mode": "frozen_holdout",
+  "inputs": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1h/e1h_20260730_frozen_local_search_holdout_v1/raw/events.jsonl",
+    "e1h_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1h/configs/confirmatory_holdout_v1.json",
+    "frozen_files": {
+      "e1k_development_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1k/e1k_20260730_development_reliability_select_v1/summary/result.json", "sha256": "91f0a64003d9c3b53d929385c5ef01e312beaffbf2833f2c752ac3752f622402"},
+      "e1k_development_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1k/configs/development_select_v1.json", "sha256": "dc3a04fea8dc6c4804e859dd13805d8b2772ec2e9e1f4298fffca713ac9c2c7c"},
+      "e1h_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1h/e1h_20260730_frozen_local_search_holdout_v1/raw/events.jsonl", "sha256": "fb0d70631090638e5d6b2f852e143991ceff4cffa52eee884de1ccab06fd5d1b"},
+      "e1h_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1h/configs/confirmatory_holdout_v1.json", "sha256": "54c2007fedb5b84fa4c495d17f4e72ace4b749dff3e95d36dff331deac3e8d31"},
+      "e1h_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1h_workflow_holdout.py", "sha256": "9d6d63d8cfcd9227df6f5b52a8c88b6c10b8e9e0ee976f1d4e6bdb3200e4624c"},
+      "e1g_training_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "e1g_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py", "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"},
+      "e1k_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1k_conditional_reliability.py", "sha256": "d9ed0ac2de2fefa4d24002799b8c90b94fa138934aeb4f528107d41e2de0dda4"}
+    }
+  },
+  "model": {
+    "horizons_ms": [5.0, 10.0, 20.0, 40.0, 80.0, 160.0]
+  },
+  "utility": {
+    "capacity_blocks": 128
+  },
+  "gate": {
+    "candidate_advantage_thresholds_ms": [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, "inf"],
+    "selected_advantage_threshold_ms": 1.0,
+    "rule": "fallback when selected-object sets conflict and conditional-model advantage is at most the frozen threshold",
+    "selection_source": "E1k-0 cross-fitted E1g development utility",
+    "min_harmful_conflict_recall": 0.50,
+    "min_beneficial_conflict_retention": 0.75
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073026
+  },
+  "claim_boundary": [
+    "E1k-1 applies the 1.0 ms/workflow threshold selected only from E1g out-of-fold development results.",
+    "E1h outcomes and workflow-0067 were not read by the threshold selection stage.",
+    "Per-tool, raw conditional, and gated conditional share the frozen E1g model, E1h events, 128-block capacity, utility, and action grid.",
+    "The primary gate requires positive gated utility versus per-tool with a workflow-bootstrap 95 percent CI lower bound above zero.",
+    "Safety gates require noninferiority to raw conditional, fallback on workflow-0067, harmful-conflict recall of at least 0.50, and beneficial-conflict retention of at least 0.75.",
+    "This offline holdout does not establish physical JCT, throughput, GPU KV, CPU offload, or production superiority."
+  ]
+}

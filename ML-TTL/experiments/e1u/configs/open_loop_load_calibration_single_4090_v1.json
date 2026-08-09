@@ -1,0 +1,130 @@
+{
+  "schema_version": "ml_ttl_e1u_load_calibration_config_v1",
+  "experiment_id": "e1u0_open_loop_load_calibration",
+  "run_id": "e1u0_20260731_qwen3_8b_single_4090_load_calibration_v1",
+  "mode": "open_loop_load_calibration",
+  "base_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1t/configs/prospective_open_loop_load_canary_single_4090_v1.json",
+  "additional_frozen_files": {
+    "pipeline_root_cause_audit": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/docs/e1/E1_PIPELINE_ROOT_CAUSE_AUDIT.md",
+      "sha256": "d973580dfd0cc73b18363f3d6cc2afb5ed764d07bcbfadca72b445551edc448e"
+    },
+    "e1t_balanced_result": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1t/e1t_20260731_qwen3_8b_single_4090_open_loop_load_balanced_v2/summary/result.json",
+      "sha256": "1406c6de6775c8d57173007eec5ce0e470b73a687a8d12aacbeeb3136af8af42"
+    }
+  },
+  "selection": {
+    "source_population": "E1n frozen conflict population excluding every E1p and E1t workflow",
+    "selection_seed": 2026073501,
+    "threshold": 0.65,
+    "label_blind_to_physical_outcomes": true,
+    "selection_rule": "three minimum sha256(selection_seed:workflow_id) per supported topology and gate-action stratum",
+    "excluded_workflow_ids": [
+      "scenario_e::e1h-workflow-0067",
+      "scenario_e::e1h-workflow-0090",
+      "scenario_e::e1h-workflow-0115",
+      "scenario_e::e1h-workflow-0133",
+      "scenario_f::e1h-workflow-0010",
+      "scenario_f::e1h-workflow-0014",
+      "scenario_g::e1h-workflow-0009",
+      "scenario_g::e1h-workflow-0026",
+      "scenario_g::e1h-workflow-0053",
+      "scenario_g::e1h-workflow-0061",
+      "scenario_g::e1h-workflow-0075",
+      "scenario_g::e1h-workflow-0145",
+      "scenario_g::e1h-workflow-0161",
+      "scenario_h::e1h-workflow-0020",
+      "scenario_h::e1h-workflow-0115",
+      "scenario_i::e1h-workflow-0058",
+      "scenario_i::e1h-workflow-0066",
+      "scenario_i::e1h-workflow-0105",
+      "scenario_i::e1h-workflow-0110",
+      "scenario_i::e1h-workflow-0131",
+      "scenario_j::e1h-workflow-0007",
+      "scenario_j::e1h-workflow-0049",
+      "scenario_j::e1h-workflow-0069",
+      "scenario_j::e1h-workflow-0124",
+      "scenario_j::e1h-workflow-0135",
+      "scenario_k::e1h-workflow-0032",
+      "scenario_k::e1h-workflow-0094",
+      "scenario_k::e1h-workflow-0127",
+      "scenario_k::e1h-workflow-0160",
+      "scenario_l::e1h-workflow-0002",
+      "scenario_l::e1h-workflow-0054",
+      "scenario_l::e1h-workflow-0083",
+      "scenario_l::e1h-workflow-0129",
+      "scenario_l::e1h-workflow-0135",
+      "scenario_l::e1h-workflow-0150"
+    ],
+    "strata_targets": [
+      {"workflow_type": "join", "gate_action": "fallback", "count": 3},
+      {"workflow_type": "join", "gate_action": "retain", "count": 3},
+      {"workflow_type": "race", "gate_action": "fallback", "count": 3},
+      {"workflow_type": "race", "gate_action": "retain", "count": 3},
+      {"workflow_type": "screen", "gate_action": "retain", "count": 3}
+    ],
+    "resolved_workflow_ids": [
+      "scenario_h::e1h-workflow-0036",
+      "scenario_h::e1h-workflow-0078",
+      "scenario_f::e1h-workflow-0109",
+      "scenario_k::e1h-workflow-0019",
+      "scenario_g::e1h-workflow-0086",
+      "scenario_i::e1h-workflow-0109",
+      "scenario_k::e1h-workflow-0083",
+      "scenario_g::e1h-workflow-0084",
+      "scenario_k::e1h-workflow-0054",
+      "scenario_j::e1h-workflow-0146",
+      "scenario_i::e1h-workflow-0144",
+      "scenario_e::e1h-workflow-0017",
+      "scenario_h::e1h-workflow-0008",
+      "scenario_f::e1h-workflow-0029",
+      "scenario_j::e1h-workflow-0115"
+    ]
+  },
+  "measurement": {
+    "arms": [
+      "unprotected_lru",
+      "per_tool_value",
+      "raw_conditional",
+      "gated_conditional"
+    ],
+    "load_levels": [
+      {"name": "rate_1p0", "interarrival_ms": 1000.0},
+      {"name": "rate_1p6", "interarrival_ms": 625.0},
+      {"name": "rate_2p1", "interarrival_ms": 476.1904761904762},
+      {"name": "rate_2p5", "interarrival_ms": 400.0},
+      {"name": "rate_3p3", "interarrival_ms": 303.03030303030306}
+    ],
+    "repeats": 1,
+    "expected_workflows": 15,
+    "expected_sessions": 20,
+    "expected_workflow_runs": 300,
+    "probe_suffix_tokens": 32,
+    "arrival_claim_max_ms": 1000,
+    "session_timeout_s": 120,
+    "cpu_offload_enabled": false,
+    "seed": 2026073502
+  },
+  "statistics": {
+    "status": "development_load_calibration_only",
+    "primary_unit": "fifteen_workflow_open_loop_session",
+    "policy_performance_comparison_allowed": false,
+    "regime_targets": [0.5, 1.0, 1.5]
+  },
+  "gates": {
+    "max_p95_arrival_lag_ms": 25,
+    "max_p95_load_to_tool_start_ms": 5,
+    "sub_saturation_capacity_ratio": [0.3, 0.7],
+    "knee_capacity_ratio": [0.8, 1.2],
+    "min_overload_capacity_ratio": 1.35
+  },
+  "claim_boundary": [
+    "E1u-0 calibrates open-loop load and cannot support a policy-performance claim.",
+    "The fifteen development workflows exclude every E1p and E1t physical workflow.",
+    "The four frozen arms bracket policy-dependent capacity but are not compared for superiority.",
+    "No TTL action, model, threshold, cache geometry, or runtime is tuned from this run.",
+    "The three next-stage load regimes are selected by a frozen mechanical capacity rule.",
+    "Adaptive lease and contextual ML remain unevaluated until a separate oracle gate."
+  ]
+}

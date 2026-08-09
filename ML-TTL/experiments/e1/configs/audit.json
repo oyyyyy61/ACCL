@@ -1,0 +1,52 @@
+{
+  "schema_version": "ml_ttl_e1_audit_config_v1",
+  "experiment_id": "e1a_swebench_source_readiness_audit",
+  "run_id": "e1a_20260728_swebench_audit",
+  "dataset_requirement": "swebench",
+  "sources": [
+    {
+      "source_id": "continuum_swebench_replay",
+      "adapter": "continuum_replay",
+      "result_paths": [
+        "../offload/experiments/results/continuum_swebench_v1/pressure_seed0.json",
+        "../offload/experiments/results/continuum_swebench_v1/pressure_seed1.json"
+      ],
+      "metadata_path": "../Agentrix/benchmark/data/swebench_verified.jsonl"
+    },
+    {
+      "source_id": "nebius_swe_agent_trajectories",
+      "adapter": "swe_agent_parquet_manifest",
+      "root_path": "../../batchllm/datasets/SWE-agent-trajectories"
+    },
+    {
+      "source_id": "paper_swebench_vllm_aggregate",
+      "adapter": "continuum_job_aggregate",
+      "result_path": "../../continuum/vllm-continuum/continuum_exp/swebench_llama70B_vllm/results.json"
+    },
+    {
+      "source_id": "paper_swebench_continuum_aggregate",
+      "adapter": "continuum_job_aggregate",
+      "result_path": "../../continuum/vllm-continuum/continuum_exp/swebench_llama70B_continuum/results.json"
+    },
+    {
+      "source_id": "e1_swebench_measured_bundle",
+      "adapter": "scheduler_bundle",
+      "scheduler_path": "data/e1/swebench_real/scheduler_timestamps",
+      "trajectory_root": "data/e1/swebench_real/trajectories",
+      "metadata_path": "../Agentrix/benchmark/data/swebench_verified.jsonl"
+    }
+  ],
+  "main_readiness": {
+    "min_reuse_events": 1000,
+    "min_programs": 100,
+    "min_repos": 5,
+    "require_exact_request_join": true,
+    "required_duration_origin": "measured_server_inter_request"
+  },
+  "claim_boundary": [
+    "Only measured server inter-request gaps can support the E1 main claim.",
+    "Synthetic replay is retained as a feature-null negative control.",
+    "Message trajectories without timestamps cannot recover TTL labels.",
+    "Job-level JCT aggregates cannot evaluate conditional reuse prediction."
+  ]
+}

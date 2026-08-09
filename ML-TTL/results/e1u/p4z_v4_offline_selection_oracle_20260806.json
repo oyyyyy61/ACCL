@@ -1,0 +1,4614 @@
+{
+  "analysis_id": "p4z_v4_offline_selection_oracle_20260806",
+  "analysis_source": {
+    "path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4z_offline_selection_oracle.py",
+    "sha256": "235857b5de7e6f4fd3caad653be5d184056d90946571dec7bcd72d30b1625d04"
+  },
+  "arm_key": "accl_v5_action_c768",
+  "blocks": [
+    {
+      "artifact_directory": "p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B1",
+      "artifact_real_directory": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B1",
+      "candidate_count": 6,
+      "candidates": [
+        {
+          "action_to_child_admission_ms": 621.7069170670584,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0013-bffc5387",
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 159.59076770312498,
+          "program_id": "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": null,
+          "expected_child_prior_kv_evicted": null,
+          "expected_child_prior_kv_outcome": null,
+          "expected_child_request_id": null,
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+          "post_outcome_label": "pruned_no_child",
+          "prefix_benefit_ms": 161.10630725,
+          "program_id": "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+          "protected_by_oracle_loss": false,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 13.836543075740337,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0011-b4566560",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 144.435372234375,
+          "program_id": "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": null,
+          "expected_child_prior_kv_evicted": null,
+          "expected_child_prior_kv_outcome": null,
+          "expected_child_request_id": null,
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+          "post_outcome_label": "pruned_no_child",
+          "prefix_benefit_ms": 158.07522815625,
+          "program_id": "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+          "protected_by_oracle_loss": false,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 11674.913653056137,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0015-bbe66f60",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 133.82659540625,
+          "program_id": "p4z-odr-0-5d110779c5eb:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 18799.02941605542,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0015-b5c882f0",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:20360e6f1a0648429f872cf241a13ba4:7",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 127.76443721875,
+          "program_id": "p4z-odr-1-bd82d4f1d9cd:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        }
+      ],
+      "counterfactual_victim_lease_ids": [
+        "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+      ],
+      "counterfactual_victim_program_ids": [
+        "p4z-odr-0-5d110779c5eb:branch:05308c8837bc"
+      ],
+      "feasible_subset_count": 62,
+      "feasible_subsets": [
+        {
+          "is_oracle_selection": true,
+          "is_runtime_selection": true,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 55,
+          "post_outcome_labels": [
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 0.0,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc"
+          ],
+          "reclaimed_overshoot_blocks": 42,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15"
+          ],
+          "marginal_reclaimable_blocks": 57,
+          "post_outcome_labels": [
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 0.0,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 44,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 112,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 0.0,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 99,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 27,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 14,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 82,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 69,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 84,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 71,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 139,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 126,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 31,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 18,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 86,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 73,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 88,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 75,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 143,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 130,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 100,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 144.435372234375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 87,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17"
+          ],
+          "marginal_reclaimable_blocks": 102,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 144.435372234375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 89,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 157,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 144.435372234375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 144,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14"
+          ],
+          "marginal_reclaimable_blocks": 56,
+          "post_outcome_labels": [
+            "winner"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57"
+          ],
+          "reclaimed_overshoot_blocks": 43,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 111,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57"
+          ],
+          "reclaimed_overshoot_blocks": 98,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15"
+          ],
+          "marginal_reclaimable_blocks": 113,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 100,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 168,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 155,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 121,
+          "post_outcome_labels": [
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 108,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 176,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 163,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 178,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 165,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 233,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 220,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 72,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 59,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 127,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 114,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 129,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 116,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 184,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 171,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 76,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 63,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 131,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 118,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 133,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 120,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 188,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 175,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 83,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 70,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 138,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 125,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 140,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 127,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 195,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 182,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 87,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 74,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 142,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 129,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 144,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 131,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 199,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 186,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17"
+          ],
+          "marginal_reclaimable_blocks": 101,
+          "post_outcome_labels": [
+            "winner",
+            "winner"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 88,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 156,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 143,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17"
+          ],
+          "marginal_reclaimable_blocks": 158,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 145,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+          ],
+          "marginal_reclaimable_blocks": 213,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 200,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 166,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 153,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 221,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 208,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 223,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 210,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 278,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 265,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 177,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 164,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 232,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 219,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 234,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 221,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 289,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 276,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 128,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 115,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 183,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 170,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 185,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 172,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 240,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 227,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 132,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 119,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 187,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 174,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 189,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 176,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3"
+          ],
+          "marginal_reclaimable_blocks": 244,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 231,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 222,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 209,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 277,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 264,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 279,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 266,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 6,
+          "lease_ids": [
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:14",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:15",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:17",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:18",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:3",
+            "hard-kv:20360e6f1a0648429f872cf241a13ba4:7"
+          ],
+          "marginal_reclaimable_blocks": 334,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-5d110779c5eb:branch:05308c8837bc",
+            "p4z-odr-0-5d110779c5eb:branch:4cde6463cf57",
+            "p4z-odr-0-5d110779c5eb:branch:f28721e30901",
+            "p4z-odr-0-5d110779c5eb:supervisor",
+            "p4z-odr-1-bd82d4f1d9cd:branch:5fe421910ebb",
+            "p4z-odr-1-bd82d4f1d9cd:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 321,
+          "required_reclaim_blocks": 13
+        }
+      ],
+      "included_in_episode_denominator": true,
+      "input_sha256": {
+        "requests.jsonl": "e8687ecd8b13fd61a1c72482415a38883cf86ddf4b8903eafa2dcfc6c76539a3",
+        "result.json": "83b6b838bea1a55a04049488541cf37ecd375f342baca80d52657f129bebc0e3",
+        "scheduler_snapshot.json": "ec71e5fbb88fb8490e00d93b95b9da08774158e1521de69dbf8562155b632e0c"
+      },
+      "oracle_differs_from_runtime": false,
+      "oracle_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+        ],
+        "marginal_reclaimable_blocks": 55,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-5d110779c5eb:branch:05308c8837bc"
+        ],
+        "reclaimed_overshoot_blocks": 42,
+        "required_reclaim_blocks": 13
+      },
+      "repeat_block_id": "B1",
+      "required_reclaim_blocks": 13,
+      "runtime_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:20360e6f1a0648429f872cf241a13ba4:18"
+        ],
+        "marginal_reclaimable_blocks": 55,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-5d110779c5eb:branch:05308c8837bc"
+        ],
+        "reclaimed_overshoot_blocks": 42,
+        "required_reclaim_blocks": 13
+      },
+      "selection_headroom_ms": 0.0,
+      "selection_regret_ms": 0.0,
+      "status": "ELIGIBLE_SELECTION_EPISODE",
+      "target_request_id": "chatcmpl-p4z-w1-0011-b4566560",
+      "zero_posterior_loss_feasible_subset_count": 3
+    },
+    {
+      "artifact_directory": "p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B2",
+      "artifact_real_directory": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B2",
+      "candidate_count": 5,
+      "candidates": [
+        {
+          "action_to_child_admission_ms": 1157.99700608477,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0013-a7cf6752",
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 159.59076770312498,
+          "program_id": "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": null,
+          "expected_child_prior_kv_evicted": null,
+          "expected_child_prior_kv_outcome": null,
+          "expected_child_request_id": null,
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+          "post_outcome_label": "pruned_no_child",
+          "prefix_benefit_ms": 161.10630725,
+          "program_id": "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+          "protected_by_oracle_loss": false,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 6.586031056940556,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0011-bf3e0ce8",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 144.435372234375,
+          "program_id": "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 16868.895601015538,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0015-9862dfdb",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 133.82659540625,
+          "program_id": "p4z-odr-0-061a2dfcef53:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 21053.45676606521,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0015-95d5e237",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:69bd133311594a2595b3284dcf51b1de:7",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 127.76443721875,
+          "program_id": "p4z-odr-1-b2ae3003e067:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        }
+      ],
+      "counterfactual_victim_lease_ids": [
+        "hard-kv:69bd133311594a2595b3284dcf51b1de:15"
+      ],
+      "counterfactual_victim_program_ids": [
+        "p4z-odr-0-061a2dfcef53:branch:f28721e30901"
+      ],
+      "feasible_subset_count": 30,
+      "feasible_subsets": [
+        {
+          "is_oracle_selection": true,
+          "is_runtime_selection": true,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15"
+          ],
+          "marginal_reclaimable_blocks": 57,
+          "post_outcome_labels": [
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 0.0,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 44,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 27,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 14,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 84,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 71,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 31,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 18,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 88,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 75,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17"
+          ],
+          "marginal_reclaimable_blocks": 102,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 144.435372234375,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 89,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14"
+          ],
+          "marginal_reclaimable_blocks": 56,
+          "post_outcome_labels": [
+            "winner"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57"
+          ],
+          "reclaimed_overshoot_blocks": 43,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15"
+          ],
+          "marginal_reclaimable_blocks": 113,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 100,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 121,
+          "post_outcome_labels": [
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 108,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 178,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 165,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 72,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 59,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 129,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 116,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 76,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 63,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 133,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 120,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 83,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 70,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 140,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 127,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 87,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 74,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 144,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 131,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17"
+          ],
+          "marginal_reclaimable_blocks": 101,
+          "post_outcome_labels": [
+            "winner",
+            "winner"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 88,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17"
+          ],
+          "marginal_reclaimable_blocks": 158,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 145,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 166,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 153,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 223,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 210,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 177,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 164,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 234,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 221,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 128,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 115,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 185,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 172,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 132,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 119,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3"
+          ],
+          "marginal_reclaimable_blocks": 189,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 176,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 222,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 209,
+          "required_reclaim_blocks": 13
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:14",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:15",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:17",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:3",
+            "hard-kv:69bd133311594a2595b3284dcf51b1de:7"
+          ],
+          "marginal_reclaimable_blocks": 279,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-061a2dfcef53:branch:4cde6463cf57",
+            "p4z-odr-0-061a2dfcef53:branch:f28721e30901",
+            "p4z-odr-0-061a2dfcef53:supervisor",
+            "p4z-odr-1-b2ae3003e067:branch:5fe421910ebb",
+            "p4z-odr-1-b2ae3003e067:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 266,
+          "required_reclaim_blocks": 13
+        }
+      ],
+      "included_in_episode_denominator": true,
+      "input_sha256": {
+        "requests.jsonl": "f2d58244752160915334408187f7b573a57878539442484b1589dc5b36577f8d",
+        "result.json": "bb4361cc6a4fc0060bb37357fbf25bcaab734e79d7a1c1bb64eb05ab99c200b4",
+        "scheduler_snapshot.json": "9b6a3fa16c5078473ef93df2bcb15b2b5dd01ed6f98bea85c7deb38c26f70857"
+      },
+      "oracle_differs_from_runtime": false,
+      "oracle_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:69bd133311594a2595b3284dcf51b1de:15"
+        ],
+        "marginal_reclaimable_blocks": 57,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-061a2dfcef53:branch:f28721e30901"
+        ],
+        "reclaimed_overshoot_blocks": 44,
+        "required_reclaim_blocks": 13
+      },
+      "repeat_block_id": "B2",
+      "required_reclaim_blocks": 13,
+      "runtime_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:69bd133311594a2595b3284dcf51b1de:15"
+        ],
+        "marginal_reclaimable_blocks": 57,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-061a2dfcef53:branch:f28721e30901"
+        ],
+        "reclaimed_overshoot_blocks": 44,
+        "required_reclaim_blocks": 13
+      },
+      "selection_headroom_ms": 0.0,
+      "selection_regret_ms": 0.0,
+      "status": "ELIGIBLE_SELECTION_EPISODE",
+      "target_request_id": "chatcmpl-p4z-w1-0011-bf3e0ce8",
+      "zero_posterior_loss_feasible_subset_count": 1
+    },
+    {
+      "artifact_directory": "p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B3",
+      "artifact_real_directory": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B3",
+      "candidate_count": 5,
+      "candidates": [
+        {
+          "action_to_child_admission_ms": null,
+          "expected_child_prior_kv_evicted": null,
+          "expected_child_prior_kv_outcome": null,
+          "expected_child_request_id": null,
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+          "post_outcome_label": "pruned_no_child",
+          "prefix_benefit_ms": 162.621846796875,
+          "program_id": "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+          "protected_by_oracle_loss": false,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 1732.086426927708,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0013-8add3a15",
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 159.59076770312498,
+          "program_id": "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 6.5876219887286425,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0011-925aa7bf",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+          "post_outcome_label": "pruned_after_reused_child",
+          "prefix_benefit_ms": 144.435372234375,
+          "program_id": "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 20535.445260931738,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0015-8e976611",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 133.82659540625,
+          "program_id": "p4z-odr-0-8a8d092a5429:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 20947.460108902305,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0015-8d017005",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 127.76443721875,
+          "program_id": "p4z-odr-1-d4d6b15aeb3d:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        }
+      ],
+      "counterfactual_victim_lease_ids": [
+        "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14"
+      ],
+      "counterfactual_victim_program_ids": [
+        "p4z-odr-0-8a8d092a5429:branch:f28721e30901"
+      ],
+      "feasible_subset_count": 30,
+      "feasible_subsets": [
+        {
+          "is_oracle_selection": true,
+          "is_runtime_selection": true,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14"
+          ],
+          "marginal_reclaimable_blocks": 58,
+          "post_outcome_labels": [
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 0.0,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 49,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 27,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 18,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 85,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 76,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 31,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 22,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 89,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 80,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17"
+          ],
+          "marginal_reclaimable_blocks": 103,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_after_reused_child"
+          ],
+          "posterior_loss_ms": 144.435372234375,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d"
+          ],
+          "reclaimed_overshoot_blocks": 94,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15"
+          ],
+          "marginal_reclaimable_blocks": 56,
+          "post_outcome_labels": [
+            "winner"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57"
+          ],
+          "reclaimed_overshoot_blocks": 47,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15"
+          ],
+          "marginal_reclaimable_blocks": 114,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 105,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 121,
+          "post_outcome_labels": [
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 112,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 179,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 170,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 72,
+          "post_outcome_labels": [
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 63,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 130,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 121,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 76,
+          "post_outcome_labels": [
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d"
+          ],
+          "reclaimed_overshoot_blocks": 67,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 134,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d"
+          ],
+          "reclaimed_overshoot_blocks": 125,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 83,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 74,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 141,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 132,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 87,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 78,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 145,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 136,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17"
+          ],
+          "marginal_reclaimable_blocks": 101,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_after_reused_child"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d"
+          ],
+          "reclaimed_overshoot_blocks": 92,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17"
+          ],
+          "marginal_reclaimable_blocks": 159,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_after_reused_child"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d"
+          ],
+          "reclaimed_overshoot_blocks": 150,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 166,
+          "post_outcome_labels": [
+            "pruned_after_reused_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 157,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 224,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "pruned_after_reused_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 215,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 177,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 168,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 235,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 226,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 128,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 119,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 186,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 177,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 132,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d"
+          ],
+          "reclaimed_overshoot_blocks": 123,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3"
+          ],
+          "marginal_reclaimable_blocks": 190,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_after_reused_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d"
+          ],
+          "reclaimed_overshoot_blocks": 181,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 222,
+          "post_outcome_labels": [
+            "winner",
+            "pruned_after_reused_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 213,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:15",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:17",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:3",
+            "hard-kv:bd43179ccd954946a8d4f48ef466d16d:7"
+          ],
+          "marginal_reclaimable_blocks": 280,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "pruned_after_reused_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-8a8d092a5429:branch:4cde6463cf57",
+            "p4z-odr-0-8a8d092a5429:branch:f28721e30901",
+            "p4z-odr-0-8a8d092a5429:supervisor",
+            "p4z-odr-1-d4d6b15aeb3d:branch:2bba2ed97d4d",
+            "p4z-odr-1-d4d6b15aeb3d:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 271,
+          "required_reclaim_blocks": 9
+        }
+      ],
+      "included_in_episode_denominator": true,
+      "input_sha256": {
+        "requests.jsonl": "abe6eb1b3ef5465c1df5792b50c8e2e467706598229a09891ab44c6722562f03",
+        "result.json": "7d922e7d41335f728f61d9da0e8f6a4c23e826d93cc90cc46e8b89583bbde9f7",
+        "scheduler_snapshot.json": "5cfcd770de093d4e19b4d0e35d4719eb4b7e722ab0b1e91fc2e6228fd05ee30e"
+      },
+      "oracle_differs_from_runtime": false,
+      "oracle_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14"
+        ],
+        "marginal_reclaimable_blocks": 58,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-8a8d092a5429:branch:f28721e30901"
+        ],
+        "reclaimed_overshoot_blocks": 49,
+        "required_reclaim_blocks": 9
+      },
+      "repeat_block_id": "B3",
+      "required_reclaim_blocks": 9,
+      "runtime_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:bd43179ccd954946a8d4f48ef466d16d:14"
+        ],
+        "marginal_reclaimable_blocks": 58,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-8a8d092a5429:branch:f28721e30901"
+        ],
+        "reclaimed_overshoot_blocks": 49,
+        "required_reclaim_blocks": 9
+      },
+      "selection_headroom_ms": 0.0,
+      "selection_regret_ms": 0.0,
+      "status": "ELIGIBLE_SELECTION_EPISODE",
+      "target_request_id": "chatcmpl-p4z-w1-0011-925aa7bf",
+      "zero_posterior_loss_feasible_subset_count": 1
+    },
+    {
+      "artifact_directory": "p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B4",
+      "artifact_real_directory": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B4",
+      "candidate_count": 4,
+      "candidates": [
+        {
+          "action_to_child_admission_ms": null,
+          "expected_child_prior_kv_evicted": null,
+          "expected_child_prior_kv_outcome": null,
+          "expected_child_request_id": null,
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:327100af10284629afcfb0210b5af34a:19",
+          "post_outcome_label": "pruned_no_child",
+          "prefix_benefit_ms": 170.19954453125,
+          "program_id": "p4z-odr-1-e945db046336:branch:d577cf4b6d1f",
+          "protected_by_oracle_loss": false,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 3.419302054680884,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0012-8a2bf7d0",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:327100af10284629afcfb0210b5af34a:21",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 147.466451328125,
+          "program_id": "p4z-odr-1-e945db046336:branch:9c99ebbaf61f",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 12354.2914170539,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0015-8b30fb4f",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:327100af10284629afcfb0210b5af34a:3",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 133.82659540625,
+          "program_id": "p4z-odr-0-67e7152fe536:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 24086.356541956775,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0015-876c3bb4",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:327100af10284629afcfb0210b5af34a:7",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 127.76443721875,
+          "program_id": "p4z-odr-1-e945db046336:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        }
+      ],
+      "counterfactual_victim_lease_ids": [
+        "hard-kv:327100af10284629afcfb0210b5af34a:19"
+      ],
+      "counterfactual_victim_program_ids": [
+        "p4z-odr-1-e945db046336:branch:d577cf4b6d1f"
+      ],
+      "feasible_subset_count": 14,
+      "feasible_subsets": [
+        {
+          "is_oracle_selection": true,
+          "is_runtime_selection": true,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19"
+          ],
+          "marginal_reclaimable_blocks": 62,
+          "post_outcome_labels": [
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 0.0,
+          "program_ids": [
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f"
+          ],
+          "reclaimed_overshoot_blocks": 61,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 27,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 26,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19",
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 89,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f",
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 88,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:3"
+          ],
+          "marginal_reclaimable_blocks": 31,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 30,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19",
+            "hard-kv:327100af10284629afcfb0210b5af34a:3"
+          ],
+          "marginal_reclaimable_blocks": 93,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor",
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f"
+          ],
+          "reclaimed_overshoot_blocks": 92,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19",
+            "hard-kv:327100af10284629afcfb0210b5af34a:21"
+          ],
+          "marginal_reclaimable_blocks": 109,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 147.466451328125,
+          "program_ids": [
+            "p4z-odr-1-e945db046336:branch:9c99ebbaf61f",
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f"
+          ],
+          "reclaimed_overshoot_blocks": 108,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:3",
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 121,
+          "post_outcome_labels": [
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor",
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 120,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19",
+            "hard-kv:327100af10284629afcfb0210b5af34a:3",
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 183,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor",
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f",
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 182,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:21",
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 74,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 275.230888546875,
+          "program_ids": [
+            "p4z-odr-1-e945db046336:branch:9c99ebbaf61f",
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 73,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19",
+            "hard-kv:327100af10284629afcfb0210b5af34a:21",
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 136,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 275.230888546875,
+          "program_ids": [
+            "p4z-odr-1-e945db046336:branch:9c99ebbaf61f",
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f",
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 135,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:21",
+            "hard-kv:327100af10284629afcfb0210b5af34a:3"
+          ],
+          "marginal_reclaimable_blocks": 78,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 281.293046734375,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor",
+            "p4z-odr-1-e945db046336:branch:9c99ebbaf61f"
+          ],
+          "reclaimed_overshoot_blocks": 77,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19",
+            "hard-kv:327100af10284629afcfb0210b5af34a:21",
+            "hard-kv:327100af10284629afcfb0210b5af34a:3"
+          ],
+          "marginal_reclaimable_blocks": 140,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 281.293046734375,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor",
+            "p4z-odr-1-e945db046336:branch:9c99ebbaf61f",
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f"
+          ],
+          "reclaimed_overshoot_blocks": 139,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:21",
+            "hard-kv:327100af10284629afcfb0210b5af34a:3",
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 168,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 409.05748395312503,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor",
+            "p4z-odr-1-e945db046336:branch:9c99ebbaf61f",
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 167,
+          "required_reclaim_blocks": 1
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:327100af10284629afcfb0210b5af34a:19",
+            "hard-kv:327100af10284629afcfb0210b5af34a:21",
+            "hard-kv:327100af10284629afcfb0210b5af34a:3",
+            "hard-kv:327100af10284629afcfb0210b5af34a:7"
+          ],
+          "marginal_reclaimable_blocks": 230,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 409.05748395312503,
+          "program_ids": [
+            "p4z-odr-0-67e7152fe536:supervisor",
+            "p4z-odr-1-e945db046336:branch:9c99ebbaf61f",
+            "p4z-odr-1-e945db046336:branch:d577cf4b6d1f",
+            "p4z-odr-1-e945db046336:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 229,
+          "required_reclaim_blocks": 1
+        }
+      ],
+      "included_in_episode_denominator": true,
+      "input_sha256": {
+        "requests.jsonl": "f860111f23e47a575f054602974e1542b9cb967711325ddf962aea71ef752b60",
+        "result.json": "aa54999a639b4b3e8f70ce662c7b729e72122092d87e206544d120ac1a8ea71e",
+        "scheduler_snapshot.json": "fb41ad1bddf432239ea00003491eb95aad8719ad0c34d67b1d0b4d5b84586230"
+      },
+      "oracle_differs_from_runtime": false,
+      "oracle_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:327100af10284629afcfb0210b5af34a:19"
+        ],
+        "marginal_reclaimable_blocks": 62,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-1-e945db046336:branch:d577cf4b6d1f"
+        ],
+        "reclaimed_overshoot_blocks": 61,
+        "required_reclaim_blocks": 1
+      },
+      "repeat_block_id": "B4",
+      "required_reclaim_blocks": 1,
+      "runtime_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:327100af10284629afcfb0210b5af34a:19"
+        ],
+        "marginal_reclaimable_blocks": 62,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-1-e945db046336:branch:d577cf4b6d1f"
+        ],
+        "reclaimed_overshoot_blocks": 61,
+        "required_reclaim_blocks": 1
+      },
+      "selection_headroom_ms": 0.0,
+      "selection_regret_ms": 0.0,
+      "status": "ELIGIBLE_SELECTION_EPISODE",
+      "target_request_id": "chatcmpl-p4z-w1-0012-8a2bf7d0",
+      "zero_posterior_loss_feasible_subset_count": 1
+    },
+    {
+      "artifact_directory": "p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B5",
+      "artifact_real_directory": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B5",
+      "included_in_episode_denominator": false,
+      "input_sha256": {
+        "requests.jsonl": "d6d507b4b8c65e6c1c86b5f0b76f20511811375f18a710633637e761198f9516",
+        "result.json": "31ca7148939de9bee8a9ebd801ed94e6fa258be386356bb195d546cfe764882f",
+        "scheduler_snapshot.json": "37046e8730fad9aa64d6c14af011a30f13abcd1cfa8d3c42325cb650587a579c"
+      },
+      "reason": "the ACCL cell recorded no applied action and no pressure target",
+      "repeat_block_id": "B5",
+      "status": "NO_ELIGIBLE_PRESSURE_EPISODE"
+    },
+    {
+      "artifact_directory": "p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B6",
+      "artifact_real_directory": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__B6",
+      "candidate_count": 5,
+      "candidates": [
+        {
+          "action_to_child_admission_ms": null,
+          "expected_child_prior_kv_evicted": null,
+          "expected_child_prior_kv_outcome": null,
+          "expected_child_request_id": null,
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+          "post_outcome_label": "pruned_no_child",
+          "prefix_benefit_ms": 162.621846796875,
+          "program_id": "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+          "protected_by_oracle_loss": false,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 1780.1466509699821,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0013-91318d75",
+          "expected_child_turn_index": 3,
+          "lease_id": "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 159.59076770312498,
+          "program_id": "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 2
+        },
+        {
+          "action_to_child_admission_ms": 6.683188956230879,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0011-8a9b6783",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+          "post_outcome_label": "winner",
+          "prefix_benefit_ms": 144.435372234375,
+          "program_id": "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 20703.383896965533,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w0-0015-b52485ff",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 133.82659540625,
+          "program_id": "p4z-odr-0-0897b820cfad:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        },
+        {
+          "action_to_child_admission_ms": 23937.924365978688,
+          "expected_child_prior_kv_evicted": false,
+          "expected_child_prior_kv_outcome": "reused",
+          "expected_child_request_id": "chatcmpl-p4z-w1-0015-aa79d729",
+          "expected_child_turn_index": 2,
+          "lease_id": "hard-kv:8cb520be83d641328536c1a9848f5a26:7",
+          "post_outcome_label": "fanout_join",
+          "prefix_benefit_ms": 127.76443721875,
+          "program_id": "p4z-odr-1-c8e86f18d3cb:supervisor",
+          "protected_by_oracle_loss": true,
+          "source_turn_index": 1
+        }
+      ],
+      "counterfactual_victim_lease_ids": [
+        "hard-kv:8cb520be83d641328536c1a9848f5a26:14"
+      ],
+      "counterfactual_victim_program_ids": [
+        "p4z-odr-0-0897b820cfad:branch:f28721e30901"
+      ],
+      "feasible_subset_count": 30,
+      "feasible_subsets": [
+        {
+          "is_oracle_selection": true,
+          "is_runtime_selection": true,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14"
+          ],
+          "marginal_reclaimable_blocks": 58,
+          "post_outcome_labels": [
+            "pruned_no_child"
+          ],
+          "posterior_loss_ms": 0.0,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 49,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 27,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 18,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 85,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 127.76443721875,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 76,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 31,
+          "post_outcome_labels": [
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 22,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 89,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 133.82659540625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 80,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17"
+          ],
+          "marginal_reclaimable_blocks": 103,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 144.435372234375,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 94,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 1,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15"
+          ],
+          "marginal_reclaimable_blocks": 56,
+          "post_outcome_labels": [
+            "winner"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57"
+          ],
+          "reclaimed_overshoot_blocks": 47,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15"
+          ],
+          "marginal_reclaimable_blocks": 114,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner"
+          ],
+          "posterior_loss_ms": 159.59076770312498,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901"
+          ],
+          "reclaimed_overshoot_blocks": 105,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 121,
+          "post_outcome_labels": [
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 112,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 179,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 261.591032625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 170,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 72,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 63,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 130,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 272.199809453125,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 121,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 76,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 67,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 134,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 278.261967640625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 125,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 83,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 74,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 141,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 287.355204921875,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 132,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 87,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 78,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 145,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 293.41736310937495,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 136,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 2,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17"
+          ],
+          "marginal_reclaimable_blocks": 101,
+          "post_outcome_labels": [
+            "winner",
+            "winner"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 92,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17"
+          ],
+          "marginal_reclaimable_blocks": 159,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "winner"
+          ],
+          "posterior_loss_ms": 304.0261399375,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 150,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 166,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 157,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 224,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 406.026404859375,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 215,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 177,
+          "post_outcome_labels": [
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 168,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 235,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 421.18180032812495,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 226,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 128,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 119,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 186,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 431.79057715625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 177,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 3,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 132,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 123,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3"
+          ],
+          "marginal_reclaimable_blocks": 190,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "winner",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 437.85273534374994,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb"
+          ],
+          "reclaimed_overshoot_blocks": 181,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 4,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 222,
+          "post_outcome_labels": [
+            "winner",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 213,
+          "required_reclaim_blocks": 9
+        },
+        {
+          "is_oracle_selection": false,
+          "is_runtime_selection": false,
+          "lease_count": 5,
+          "lease_ids": [
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:14",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:15",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:17",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:3",
+            "hard-kv:8cb520be83d641328536c1a9848f5a26:7"
+          ],
+          "marginal_reclaimable_blocks": 280,
+          "post_outcome_labels": [
+            "pruned_no_child",
+            "winner",
+            "winner",
+            "fanout_join",
+            "fanout_join"
+          ],
+          "posterior_loss_ms": 565.6171725625,
+          "program_ids": [
+            "p4z-odr-0-0897b820cfad:branch:4cde6463cf57",
+            "p4z-odr-0-0897b820cfad:branch:f28721e30901",
+            "p4z-odr-0-0897b820cfad:supervisor",
+            "p4z-odr-1-c8e86f18d3cb:branch:5fe421910ebb",
+            "p4z-odr-1-c8e86f18d3cb:supervisor"
+          ],
+          "reclaimed_overshoot_blocks": 271,
+          "required_reclaim_blocks": 9
+        }
+      ],
+      "included_in_episode_denominator": true,
+      "input_sha256": {
+        "requests.jsonl": "adc947a54b8b04ff6512309d4e0935920065e52f2e0c84176d94521a1c778311",
+        "result.json": "3d91ee1b4e0d10d6d5aaca541af66f38dbb3d1afa341da69141693d907a85e61",
+        "scheduler_snapshot.json": "40d764d74c3aca14f717897c1d7d674c86454fed338a8934184f557847835f50"
+      },
+      "oracle_differs_from_runtime": false,
+      "oracle_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:8cb520be83d641328536c1a9848f5a26:14"
+        ],
+        "marginal_reclaimable_blocks": 58,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-0897b820cfad:branch:f28721e30901"
+        ],
+        "reclaimed_overshoot_blocks": 49,
+        "required_reclaim_blocks": 9
+      },
+      "repeat_block_id": "B6",
+      "required_reclaim_blocks": 9,
+      "runtime_selection": {
+        "is_oracle_selection": true,
+        "is_runtime_selection": true,
+        "lease_count": 1,
+        "lease_ids": [
+          "hard-kv:8cb520be83d641328536c1a9848f5a26:14"
+        ],
+        "marginal_reclaimable_blocks": 58,
+        "post_outcome_labels": [
+          "pruned_no_child"
+        ],
+        "posterior_loss_ms": 0.0,
+        "program_ids": [
+          "p4z-odr-0-0897b820cfad:branch:f28721e30901"
+        ],
+        "reclaimed_overshoot_blocks": 49,
+        "required_reclaim_blocks": 9
+      },
+      "selection_headroom_ms": 0.0,
+      "selection_regret_ms": 0.0,
+      "status": "ELIGIBLE_SELECTION_EPISODE",
+      "target_request_id": "chatcmpl-p4z-w1-0011-8a9b6783",
+      "zero_posterior_loss_feasible_subset_count": 1
+    }
+  ],
+  "claim_boundary": [
+    "This is a post-outcome offline diagnostic over frozen ACCL artifacts.",
+    "The oracle adds no GPU arm and cannot revise the completed P4z v4 estimand.",
+    "Counterfactual JCT, recomputation, throughput, and SLO goodput are not identified by this selection-only analysis."
+  ],
+  "contract": {
+    "eligible_episode": "an ACCL cell with one applied action and one pressure target",
+    "feasible_subset": "counterfactual.kv_admission_flip is true",
+    "no_episode_handling": "emit NO_ELIGIBLE_PRESSURE_EPISODE and exclude the block from the episode denominator",
+    "post_outcome_labels": [
+      "winner",
+      "fanout_join",
+      "pruned_after_reused_child",
+      "pruned_no_child"
+    ],
+    "posterior_loss_ms": "sum of source prefix_benefit_ms for released candidates whose unique expected child was observed after the action with prior_kv_outcome=reused",
+    "reclaimed_overshoot_blocks": "marginal_reclaimable_blocks minus required_reclaim_blocks",
+    "selection_headroom_ms": "equal to selection_regret_ms",
+    "selection_order": [
+      "posterior_loss_ms",
+      "reclaimed_overshoot_blocks",
+      "lease_count",
+      "canonical_lease_id_tuple"
+    ],
+    "selection_regret_ms": "runtime posterior_loss_ms minus oracle posterior_loss_ms"
+  },
+  "created_at": "2026-08-06T08:14:45.404146+00:00",
+  "matrix_id": "p4z_three_arm_c768_b1_b6_v4",
+  "repaired_view_root": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u_p4z_v4_repaired_view_20260806",
+  "schema_version": "ml_ttl_p4z_offline_selection_oracle_v1",
+  "summary": {
+    "block_count": 6,
+    "candidate_post_outcome_label_counts": {
+      "fanout_join": 10,
+      "pruned_after_reused_child": 1,
+      "pruned_no_child": 6,
+      "winner": 8
+    },
+    "conclusion": "NO_OBSERVED_SELECTION_REGRET",
+    "eligible_episode_count": 5,
+    "episode_denominator": 5,
+    "feasible_subset_count": 166,
+    "no_eligible_episode_count": 1,
+    "no_eligible_repeat_block_ids": [
+      "B5"
+    ],
+    "oracle_posterior_loss_ms": 0.0,
+    "oracle_selected_label_counts": {
+      "fanout_join": 0,
+      "pruned_after_reused_child": 0,
+      "pruned_no_child": 5,
+      "winner": 0
+    },
+    "oracle_selected_victim_count": 5,
+    "positive_regret_episode_count": 0,
+    "post_action_realized_reuse_candidate_count": 19,
+    "runtime_posterior_loss_ms": 0.0,
+    "runtime_selected_label_counts": {
+      "fanout_join": 0,
+      "pruned_after_reused_child": 0,
+      "pruned_no_child": 5,
+      "winner": 0
+    },
+    "runtime_selected_victim_count": 5,
+    "selection_headroom_ms": 0.0,
+    "selection_regret_ms": 0.0,
+    "zero_posterior_loss_feasible_subset_count": 7,
+    "zero_regret_episode_count": 5
+  }
+}

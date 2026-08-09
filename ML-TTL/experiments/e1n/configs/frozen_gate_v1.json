@@ -1,0 +1,34 @@
+{
+  "schema_version": "ml_ttl_e1n_reliability_freeze_config_v1",
+  "experiment_id": "e1n_confirmatory_reliability_freeze",
+  "run_id": "e1n_20260730_confirmatory_reliability_gate_freeze_v1",
+  "inputs": {
+    "development_feature_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1m/configs/scenario_held_out_reliability_v1.json",
+    "frozen_files": {
+      "development_feature_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1m/configs/scenario_held_out_reliability_v1.json", "sha256": "77da1af91c7fbff4a45265faa07e33afbf15bddc13ea0d3c5244dbf885effafa"},
+      "development_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_multi_scenario_reliability_development_v1/raw/events.jsonl", "sha256": "a8bae62d11a19af85ab7caaabb21c723c65ea0d6a6965241efe2d1719b38e5ba"},
+      "development_decisions": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_multi_scenario_reliability_development_v1/raw/workflow_decisions.jsonl", "sha256": "f9a5fb5df92cd06e03a9bd265bf239753ceeff2610d643102ff22cac8dacd8ba"},
+      "threshold_diagnostic": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_fixed_threshold_robustness_diagnostic_v1/summary/result.json", "sha256": "c3a9a62cae0644507889252a9206ac3299b36e39ef39cf1dd794577a96abfbba"},
+      "threshold_diagnostic_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1m/configs/threshold_robustness_diagnostic_v1.json", "sha256": "c82b42a725d67b004c4c9a5795faac94ad2b4771fbef5fa2eb3331f9c5f07f73"},
+      "reliability_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1l_action_reliability.py", "sha256": "0b722da4a32f5dc3e6db0b37dbfabc5f391c392cabfac4b6f80bcb66ca6c7cea"}
+    }
+  },
+  "model": {
+    "family": "utility_weighted_l2_logistic",
+    "l2_penalty": 0.001,
+    "threshold": 0.65
+  },
+  "confirmatory_gates": {
+    "min_positive_scenarios": 7,
+    "scenario_count": 8,
+    "min_harmful_recall": 0.65,
+    "min_beneficial_retention": 0.80,
+    "require_positive_cluster_bootstrap_lower_bound": true
+  },
+  "claim_boundary": [
+    "The A-D model, L2 penalty, 0.65 threshold, feature implementation, and gates are frozen before E-L corpus creation.",
+    "E-L outcomes cannot modify model weights, features, threshold, capacity, horizons, or utility.",
+    "All eight confirmatory scenarios must remain in the evaluation regardless of coverage or result.",
+    "A confirmatory pass permits a physical 4090 A/B experiment and does not itself establish GPU JCT, throughput, KV capacity, or offload benefit."
+  ]
+}

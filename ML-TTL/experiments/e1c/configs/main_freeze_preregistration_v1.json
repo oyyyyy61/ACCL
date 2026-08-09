@@ -1,0 +1,39 @@
+{
+  "schema_version": "ml_ttl_e1c_main_preregistration_v1",
+  "preregistration_id": "e1c_20260728_main_freeze_preregistration_v1",
+  "registered_date": "2026-07-28",
+  "registered_phase": "before_pilot_promotion",
+  "pilot_promotion_decision_seen": false,
+  "allowed_promotion_branches": [
+    "MAIN_180",
+    "MAIN_225"
+  ],
+  "frozen_files": [
+    {
+      "role": "freeze_spec",
+      "path": "experiments/e1c/configs/main_freeze_spec_v1.json",
+      "sha256": "671f8cb9d167209b718dcd9adbe4f4f6883e3f960d83cf50105ce20e9d85d569"
+    },
+    {
+      "role": "generator_module",
+      "path": "src/ml_ttl/e1c_main_freeze.py",
+      "sha256": "c142dba9ca36549dc600907ba8dee99d3a041898f0e0596fcdad2ac22a3ca648"
+    },
+    {
+      "role": "generator_cli",
+      "path": "experiments/e1c/freeze_main.py",
+      "sha256": "3feac892f4de1fe0bcf50f239160eabbc007102bb3bb402bb7296e4027d04b5f"
+    },
+    {
+      "role": "protocol_document",
+      "path": "docs/e1/E1C_MAIN_FREEZE.md",
+      "sha256": "24eb0dfa93ac1f6191f390d5e3b714c01957efa16fd51d42328d1f6c08f39ac4"
+    }
+  ],
+  "scientific_boundary": [
+    "Pilot promotion may select only the preregistered 180-task or 225-task branch.",
+    "Main task identities use only the frozen allowed-field metadata projection.",
+    "Latency values, TTL benefit labels, predictive metrics, and task outcomes cannot affect task identity, split, shard, or execution order.",
+    "All 35 smoke, canary, and pilot development tasks are excluded from confirmatory main."
+  ]
+}

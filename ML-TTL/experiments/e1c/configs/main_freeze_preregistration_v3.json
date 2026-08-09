@@ -1,0 +1,82 @@
+{
+  "schema_version": "ml_ttl_e1c_main_preregistration_v3",
+  "preregistration_id": "e1c_20260728_main_freeze_preregistration_v3",
+  "registered_date": "2026-07-28",
+  "registered_phase": "before_pilot_promotion",
+  "registered_context": "after_pilot_b1_before_pilot_b2_and_pilot_promotion",
+  "pilot_promotion_decision_seen": false,
+  "allowed_promotion_branches": [
+    "MAIN_180",
+    "MAIN_225"
+  ],
+  "amends_preregistration": {
+    "path": "experiments/e1c/configs/main_freeze_preregistration_v2.json",
+    "sha256": "1e7ba82e880717d6a3a532a1a97736d2a6a5eac3e114fc24bdd7e8015047bf54"
+  },
+  "mechanical_amendment": {
+    "revision": "promotion invariant excludes collector-generated execution metadata",
+    "excluded_collector_generated_top_level_fields": [
+      "executed_at_utc",
+      "command",
+      "raw_run",
+      "result_run"
+    ],
+    "scientific_contract_changed": false
+  },
+  "frozen_files": [
+    {
+      "role": "freeze_spec",
+      "path": "experiments/e1c/configs/main_freeze_spec_v3.json",
+      "sha256": "a9d8e46e8cf005d359273a3487a76549c9e9777482eadb08a60c075820576f20"
+    },
+    {
+      "role": "generator_module",
+      "path": "src/ml_ttl/e1c_main_freeze.py",
+      "sha256": "cead22abdc245fe471679df78f2bf65c5d4ab5c6534657b2129777296f5224fa"
+    },
+    {
+      "role": "generator_cli",
+      "path": "experiments/e1c/freeze_main.py",
+      "sha256": "3feac892f4de1fe0bcf50f239160eabbc007102bb3bb402bb7296e4027d04b5f"
+    },
+    {
+      "role": "promotion_module",
+      "path": "src/ml_ttl/e1c_promotion.py",
+      "sha256": "c10fd3e3b4dea0db4ebb0cc665875246b897e9dee8e569e29f6262988f769fe2"
+    },
+    {
+      "role": "collector_module",
+      "path": "src/ml_ttl/e1c_collection.py",
+      "sha256": "4330c363e1e29fdea4a881b05be9b929d63006489ae7bf9ef7baffa812c660e7"
+    },
+    {
+      "role": "trace_module",
+      "path": "src/ml_ttl/e1_trace.py",
+      "sha256": "f0e924a8be461987a2cddea40e3517cc68c17bf02ba5e6df848549793b23ff90"
+    },
+    {
+      "role": "evaluator_module",
+      "path": "src/ml_ttl/e1_predictability.py",
+      "sha256": "c2238ef5fca437897d522b26e55f463b144aa54852be1777f88f225fcc7237c0"
+    },
+    {
+      "role": "agent_config",
+      "path": "experiments/e1c/configs/agents/swebench_qwen3_nothink_obs2k_v3.yaml",
+      "sha256": "d8f377bce75ff7ca67a5f83ed839843bd2c6b5f38fa002f6310c77f3769054e5"
+    },
+    {
+      "role": "protocol_document",
+      "path": "docs/e1/E1C_MAIN_FREEZE.md",
+      "sha256": "42dcd22395c0311f78f33fdcf76fb5147c480cd4ec37b8e427068f736a022f02"
+    }
+  ],
+  "scientific_boundary": [
+    "The v3 amendment excludes only collector-generated top-level execution metadata from the pilot resolved-config invariant.",
+    "Pilot promotion may select only the preregistered 180-task or 225-task branch.",
+    "Main task identities, planned splits, shards, and execution order use only the frozen allowed-field metadata projection.",
+    "Latency values, TTL benefit labels, predictive metrics, and task outcomes cannot affect confirmatory main selection.",
+    "All 35 tasks observed in immutable smoke, canary, and pilot evidence are excluded from confirmatory main.",
+    "Main uses the repair-canary-validated qwen3_soft_nothink_obs2k_v3 data-generating process and frozen agent YAML.",
+    "Collection integrity alone does not establish ML predictive gain; the preregistered E1 offline evaluation remains required."
+  ]
+}

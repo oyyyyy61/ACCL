@@ -1,0 +1,127 @@
+{
+  "schema_version": "ml_ttl_e1m_multi_scenario_config_v1",
+  "experiment_id": "e1n_confirmatory_local_tool_collection",
+  "run_id": "e1n_20260730_confirmatory_scenarios_e_to_l_v1",
+  "mode": "confirmatory_multi_scenario_local_tool_collection",
+  "result_namespace": "e1n",
+  "expected_scenarios": 8,
+  "expected_existing_scenarios": 0,
+  "require_scenario_coverage": false,
+  "inputs": {
+    "base_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+    "frozen_files": {
+      "base_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json", "sha256": "c821174169b6493ad3f324f7e0373a9cc43321083175720a7ca0930af785ee39"},
+      "e1g_training_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "frozen_gate": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_reliability_gate_freeze_v1/model/frozen_gate.json", "sha256": "1f8b4949d98ae7b73405b38875914646a34f856663b0cd8ab1433de99a21536e"},
+      "freeze_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_reliability_gate_freeze_v1/summary/result.json", "sha256": "12d720b511a79cc859e68f01221bec95eb872b2191e05c19c84818404ef48b20"},
+      "e1g_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py", "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"},
+      "e1h_collector_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1h_workflow_holdout.py", "sha256": "9d6d63d8cfcd9227df6f5b52a8c88b6c10b8e9e0ee976f1d4e6bdb3200e4624c"},
+      "e1k_decision_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1k_conditional_reliability.py", "sha256": "d9ed0ac2de2fefa4d24002799b8c90b94fa138934aeb4f528107d41e2de0dda4"}
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "scenario_e",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_e",
+      "corpus_seed": 2026073071,
+      "order_seed": 2026073072,
+      "target_seed": 2026073073,
+      "query_patterns": {
+        "common": ["E1N_E_COMMON_1", "E1N_E_COMMON_2", "E1N_E_COMMON_3"],
+        "sparse": ["E1N_E_SPARSE_1", "E1N_E_SPARSE_2", "E1N_E_SPARSE_3"],
+        "absent": ["E1N_E_ABSENT_1", "E1N_E_ABSENT_2", "E1N_E_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_f",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_f",
+      "corpus_seed": 2026073081,
+      "order_seed": 2026073082,
+      "target_seed": 2026073083,
+      "query_patterns": {
+        "common": ["E1N_F_COMMON_1", "E1N_F_COMMON_2", "E1N_F_COMMON_3"],
+        "sparse": ["E1N_F_SPARSE_1", "E1N_F_SPARSE_2", "E1N_F_SPARSE_3"],
+        "absent": ["E1N_F_ABSENT_1", "E1N_F_ABSENT_2", "E1N_F_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_g",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_g",
+      "corpus_seed": 2026073091,
+      "order_seed": 2026073092,
+      "target_seed": 2026073093,
+      "query_patterns": {
+        "common": ["E1N_G_COMMON_1", "E1N_G_COMMON_2", "E1N_G_COMMON_3"],
+        "sparse": ["E1N_G_SPARSE_1", "E1N_G_SPARSE_2", "E1N_G_SPARSE_3"],
+        "absent": ["E1N_G_ABSENT_1", "E1N_G_ABSENT_2", "E1N_G_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_h",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_h",
+      "corpus_seed": 2026073101,
+      "order_seed": 2026073102,
+      "target_seed": 2026073103,
+      "query_patterns": {
+        "common": ["E1N_H_COMMON_1", "E1N_H_COMMON_2", "E1N_H_COMMON_3"],
+        "sparse": ["E1N_H_SPARSE_1", "E1N_H_SPARSE_2", "E1N_H_SPARSE_3"],
+        "absent": ["E1N_H_ABSENT_1", "E1N_H_ABSENT_2", "E1N_H_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_i",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_i",
+      "corpus_seed": 2026073111,
+      "order_seed": 2026073112,
+      "target_seed": 2026073113,
+      "query_patterns": {
+        "common": ["E1N_I_COMMON_1", "E1N_I_COMMON_2", "E1N_I_COMMON_3"],
+        "sparse": ["E1N_I_SPARSE_1", "E1N_I_SPARSE_2", "E1N_I_SPARSE_3"],
+        "absent": ["E1N_I_ABSENT_1", "E1N_I_ABSENT_2", "E1N_I_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_j",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_j",
+      "corpus_seed": 2026073121,
+      "order_seed": 2026073122,
+      "target_seed": 2026073123,
+      "query_patterns": {
+        "common": ["E1N_J_COMMON_1", "E1N_J_COMMON_2", "E1N_J_COMMON_3"],
+        "sparse": ["E1N_J_SPARSE_1", "E1N_J_SPARSE_2", "E1N_J_SPARSE_3"],
+        "absent": ["E1N_J_ABSENT_1", "E1N_J_ABSENT_2", "E1N_J_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_k",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_k",
+      "corpus_seed": 2026073131,
+      "order_seed": 2026073132,
+      "target_seed": 2026073133,
+      "query_patterns": {
+        "common": ["E1N_K_COMMON_1", "E1N_K_COMMON_2", "E1N_K_COMMON_3"],
+        "sparse": ["E1N_K_SPARSE_1", "E1N_K_SPARSE_2", "E1N_K_SPARSE_3"],
+        "absent": ["E1N_K_ABSENT_1", "E1N_K_ABSENT_2", "E1N_K_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_l",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_l",
+      "corpus_seed": 2026073141,
+      "order_seed": 2026073142,
+      "target_seed": 2026073143,
+      "query_patterns": {
+        "common": ["E1N_L_COMMON_1", "E1N_L_COMMON_2", "E1N_L_COMMON_3"],
+        "sparse": ["E1N_L_SPARSE_1", "E1N_L_SPARSE_2", "E1N_L_SPARSE_3"],
+        "absent": ["E1N_L_ABSENT_1", "E1N_L_ABSENT_2", "E1N_L_ABSENT_3"]
+      }
+    }
+  ],
+  "claim_boundary": [
+    "The frozen gate artifact and freeze result existed and were hashed before any E-L corpus was created.",
+    "E-L use eight distinct corpus, query, order, and target seed blocks.",
+    "All E-L scenarios remain in confirmatory evaluation regardless of conflict coverage or utility outcome.",
+    "Collection coverage statistics are descriptive and cannot filter holdout data.",
+    "This local-tool collection has no GPU generation, physical KV, JCT, throughput, or CPU offload claim."
+  ]
+}

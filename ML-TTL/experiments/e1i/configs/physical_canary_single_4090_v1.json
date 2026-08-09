@@ -1,0 +1,64 @@
+{
+  "schema_version": "ml_ttl_e1i_physical_workflow_canary_config_v1",
+  "experiment_id": "e1i_physical_multi_agent_ttl_canary",
+  "run_id": "e1i_20260730_qwen3_8b_single_4090_physical_canary_v1",
+  "mode": "physical_mechanism_canary",
+  "model": {
+    "path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "tokenizer_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B"
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "block_size": 16,
+    "max_model_len": 2304,
+    "max_num_seqs": 3,
+    "max_num_batched_tokens": 6912,
+    "gpu_memory_utilization": 0.82,
+    "num_gpu_blocks_override": 256
+  },
+  "inputs": {
+    "e1h_events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1h/e1h_20260730_frozen_local_search_holdout_v1/raw/events.jsonl",
+    "e1h_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1h/configs/confirmatory_holdout_v1.json",
+    "frozen_files": {
+      "e1h_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1h/e1h_20260730_frozen_local_search_holdout_v1/raw/events.jsonl", "sha256": "fb0d70631090638e5d6b2f852e143991ceff4cffa52eee884de1ccab06fd5d1b"},
+      "e1h_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1h/configs/confirmatory_holdout_v1.json", "sha256": "54c2007fedb5b84fa4c495d17f4e72ace4b749dff3e95d36dff331deac3e8d31"},
+      "e1h_corpus_manifest": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1h/search_corpus_holdout_v1/CORPUS_MANIFEST.json", "sha256": "d881d31d94a1ca14d92eadb029170fd7bed4345651371e4cbeec4ca1c17333ed"},
+      "current_adapter": {"path": "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py", "sha256": "66c1f52b059379f9b694cbeace74e7230ab871000889bb6569e4a74314a6bdd7"},
+      "current_block_pool": {"path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py", "sha256": "fa348866c3b65b9f10b0c8a3b2156501f8eba2b1cb7fbf06ce798d6cb28e14d1"},
+      "current_kv_manager": {"path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/kv_cache_manager.py", "sha256": "5d431899fab4ce8019d6eab040115fe1e279e05c2c5959dba0703ed4ca21839c"}
+    }
+  },
+  "measurement": {
+    "policies": ["lru", "per_tool_value", "conditional_value"],
+    "expected_trials": 18,
+    "policy_capacity_blocks": 128,
+    "physical_ttl_ms": 60000.0,
+    "probe_suffix_tokens": 32,
+    "pressure_tokens": [1024, 1024, 1024, 496],
+    "cpu_offload_enabled": false,
+    "seed": 2026073015
+  },
+  "workflows": [
+    {"workflow_id": "e1h-workflow-0000", "workflow_type": "screen", "value_profile": "uniform", "prefix_tokens": [1024, 1024, 1024], "query_patterns": ["E1H_COMMON_ALPHA", "E1H_SPARSE_BETA", "E1H_ABSENT_GAMMA"], "raw_match_counts": [120, 7, 0], "raw_outcomes": ["reuse", "reuse", "terminal"], "per_tool_value_ttls_ms": [0.0, 20.0, 20.0], "conditional_value_ttls_ms": [40.0, 10.0, 0.0], "selection_divergent": true},
+    {"workflow_id": "e1h-workflow-0018", "workflow_type": "race", "value_profile": "crossed", "prefix_tokens": [2048, 1024, 512], "query_patterns": ["E1H_SPARSE_ALPHA", "E1H_ABSENT_BETA", "E1H_COMMON_GAMMA"], "raw_match_counts": [29, 0, 31], "raw_outcomes": ["terminal", "terminal", "reuse"], "per_tool_value_ttls_ms": [20.0, 0.0, 0.0], "conditional_value_ttls_ms": [0.0, 0.0, 20.0], "selection_divergent": true},
+    {"workflow_id": "e1h-workflow-0039", "workflow_type": "join", "value_profile": "uniform", "prefix_tokens": [1024, 1024, 1024], "query_patterns": ["E1H_SPARSE_ALPHA", "E1H_ABSENT_BETA", "E1H_COMMON_GAMMA"], "raw_match_counts": [1, 0, 237], "raw_outcomes": ["reuse", "reuse", "reuse"], "per_tool_value_ttls_ms": [0.0, 20.0, 20.0], "conditional_value_ttls_ms": [40.0, 0.0, 40.0], "selection_divergent": true},
+    {"workflow_id": "e1h-workflow-0004", "workflow_type": "join", "value_profile": "aligned", "prefix_tokens": [512, 2048, 1024], "query_patterns": ["E1H_ABSENT_BETA", "E1H_COMMON_GAMMA", "E1H_SPARSE_ALPHA"], "raw_match_counts": [0, 4, 4], "raw_outcomes": ["reuse", "reuse", "reuse"], "per_tool_value_ttls_ms": [0.0, 20.0, 0.0], "conditional_value_ttls_ms": [0.0, 20.0, 0.0], "selection_divergent": false},
+    {"workflow_id": "e1h-workflow-0014", "workflow_type": "race", "value_profile": "crossed", "prefix_tokens": [512, 2048, 1024], "query_patterns": ["E1H_COMMON_GAMMA", "E1H_SPARSE_ALPHA", "E1H_ABSENT_BETA"], "raw_match_counts": [4, 0, 0], "raw_outcomes": ["reuse", "terminal", "terminal"], "per_tool_value_ttls_ms": [0.0, 20.0, 0.0], "conditional_value_ttls_ms": [0.0, 20.0, 0.0], "selection_divergent": false},
+    {"workflow_id": "e1h-workflow-0029", "workflow_type": "screen", "value_profile": "crossed", "prefix_tokens": [2048, 1024, 512], "query_patterns": ["E1H_SPARSE_GAMMA", "E1H_ABSENT_ALPHA", "E1H_COMMON_BETA"], "raw_match_counts": [1, 0, 2], "raw_outcomes": ["reuse", "terminal", "reuse"], "per_tool_value_ttls_ms": [20.0, 0.0, 0.0], "conditional_value_ttls_ms": [20.0, 0.0, 0.0], "selection_divergent": false}
+  ],
+  "gates": {
+    "min_selected_hit_fraction": 0.90,
+    "max_unselected_cached_tokens": 16,
+    "min_unselected_miss_fraction": 0.80,
+    "min_protected_skip_blocks": 1,
+    "max_forced_evict_blocks": 0,
+    "max_expired_blocks": 0
+  },
+  "claim_boundary": [
+    "E1i-0 validates three-agent physical TTL registration, pressure survival, continuation reuse, and policy-action divergence.",
+    "Positive E1h TTLs are mapped to a 60-second physical lease so pressure injection cannot expire the canary action before inspection.",
+    "The six templates are selected from E1h for mechanism coverage and do not form an unbiased performance sample.",
+    "The 256-block engine and 128-block policy budget are controlled capacity constraints rather than the full RTX 4090 KV capacity.",
+    "CPU offload is disabled; workflow JCT, throughput, production calibration, and task quality remain outside this canary claim."
+  ]
+}

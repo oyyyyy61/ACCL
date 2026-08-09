@@ -1,0 +1,79 @@
+{
+  "schema_version": "ml_ttl_p4z_no_action_metric_calibration_v2",
+  "created_at": "2026-08-06T02:54:44+08:00",
+  "status": "FROZEN_BEFORE_PAIRED_ACTION_REPEATS",
+  "scope": "c768 remediation modes only; the 512-block server geometry and frozen workload are unchanged",
+  "source_protocol": {
+    "mode": "natural-observe-c768",
+    "run_id": "p4z_20260806_qwen3_8b_single_4090_odr_natural_observe_c768_v2",
+    "result_path": "results/e1u/p4z_20260806_qwen3_8b_single_4090_odr_natural_observe_c768_v2/result.json",
+    "result_sha256": "972bde5615089f7bac785040a9e2264205b14ff2ceb189f106f55997172ed14f",
+    "workflows_sha256": "057393070fc84ad7c294e4bc6ba7a8a15d1c73aec271b2eebbaf57e9ec1926d4",
+    "requests_sha256": "9f5c3fc5788ef05e73811da66f2d1307bd49037778eb903889867d32c4b49ce5",
+    "sessions_sha256": "8095e87abe73cee380aa8a1b50858422ad8534d518cba0f209739335fcbd7bca",
+    "arrival_trace_sha256": "5f80b0ff1fbd14ed24a1179fd2b42ad25b4e19e184829965a2f5f20baf2710ca",
+    "protocol_conformance_path": "results/e1u/p4z_dependency_wait_conformance_c768_v2_20260806.json",
+    "protocol_conformance_sha256": "4312780e71f383dad8bda77531dfc8448257522939b5d9d8613a6b203751166e",
+    "gate_status": "GO_NATURAL_OBSERVE_C768",
+    "scientific_status_valid": true,
+    "request_token_telemetry_complete": true
+  },
+  "primary_workflow_jct_slo": {
+    "selection_population": "all submitted workflows in the frozen c768 no-action natural-observe trace",
+    "failure_rule": "use drain_deadline_mono for failed, truncated, cancelled, or timed-out workflows",
+    "percentile_method": "linear_interpolation",
+    "percentile_probability": 0.95,
+    "rounding_rule": "ceil(no_action_empirical_p95_ms / 5000) * 5000",
+    "rounding_quantum_ms": 5000,
+    "workflow_count": 2,
+    "workflow_jct_ms_by_task": {
+      "grid-long-duration": 70895.970137,
+      "semiconductor-leading-edge": 69199.232783
+    },
+    "no_action_empirical_p95_ms": 70811.1332692788,
+    "threshold_ms": 75000,
+    "sensitivity_grid": null
+  },
+  "effective_prompt_token_lower_bound": {
+    "definition": "sum of effective_prompt_tokens materialized in the frozen workflow rows",
+    "request_count": 32,
+    "workflow_count": 2,
+    "tokens_by_task": {
+      "grid-long-duration": 24810,
+      "semiconductor-leading-edge": 25563
+    },
+    "total_tokens": 50373
+  },
+  "no_action_reference_metrics": {
+    "submitted_workflows": 2,
+    "valid_completed_workflows": 2,
+    "failed_workflows": 0,
+    "truncated_workflows": 0,
+    "timed_out_workflows": 0,
+    "failure_inclusive_mean_workflow_jct_ms": 70047.60146001354,
+    "failure_inclusive_p95_workflow_jct_ms": 70811.1332692788,
+    "observation_wall_s": 70.8961770409951,
+    "throughput_workflows_per_s": 0.028210265820729902,
+    "slo_good_workflows": 2,
+    "slo_goodput_workflows_per_s": 0.028210265820729902,
+    "request_count": 32,
+    "admission_wait_all_p50_ms": 0.8779134950600564,
+    "admission_wait_all_p95_ms": 664.0823932772037,
+    "kv_blocked_request_count": 1,
+    "admission_wait_kv_blocked_p95_ms": 704.1454520076513,
+    "cached_prompt_tokens": 30560,
+    "computed_prompt_tokens": 19813,
+    "continuation_cached_prompt_tokens": 29936,
+    "continuation_computed_prompt_tokens": 11255,
+    "compute_amplification": 0.39332578960951303
+  },
+  "compression_boundary_audit": {
+    "max_output_tokens": 768,
+    "outputs_by_request": {
+      "p4z-w0-0014": 732,
+      "p4z-w1-0014": 369
+    },
+    "all_finish_reason_stop": true,
+    "truncation_count": 0
+  }
+}

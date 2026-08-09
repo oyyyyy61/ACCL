@@ -1,0 +1,74 @@
+{
+  "schema_version": "ml_ttl_e1f_physical_ttl_value_config_v1",
+  "experiment_id": "e1f_physical_ttl_value_selection",
+  "run_id": "e1f_20260730_qwen3_8b_single_4090_physical_ttl_smoke_v1",
+  "mode": "smoke",
+  "model": {
+    "path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "tokenizer_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B"
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "block_size": 16,
+    "max_model_len": 2304,
+    "max_num_batched_tokens": 2304,
+    "gpu_memory_utilization": 0.82,
+    "num_gpu_blocks_override": 256
+  },
+  "measurement": {
+    "probe_suffix_tokens": 32,
+    "protected_ttl_ms": 60000.0,
+    "repeats": 2,
+    "seed": 20260730
+  },
+  "scenarios": [
+    {
+      "id": "probability_signal",
+      "high": {
+        "tokens": 1024,
+        "continuation_probability": 0.8,
+        "benefit_ms": 88.360409
+      },
+      "low": {
+        "tokens": 1024,
+        "continuation_probability": 0.2,
+        "benefit_ms": 88.360409
+      },
+      "pressure_tokens": [1024, 1024, 1024],
+      "expected_best_policy": "protect_high"
+    },
+    {
+      "id": "benefit_probability_conflict",
+      "high": {
+        "tokens": 2048,
+        "continuation_probability": 0.35,
+        "benefit_ms": 185.35494
+      },
+      "low": {
+        "tokens": 512,
+        "continuation_probability": 0.65,
+        "benefit_ms": 39.229278
+      },
+      "pressure_tokens": [1024, 1024, 1024, 496],
+      "expected_best_policy": "protect_high"
+    }
+  ],
+  "gates": {
+    "min_selected_hit_fraction": 0.9,
+    "max_miss_cached_tokens": 16,
+    "min_protected_skip_blocks": 1,
+    "max_forced_evict_blocks": 0,
+    "max_expired_blocks": 0,
+    "min_expected_gain_ms": {
+      "probability_signal": 25.0,
+      "benefit_probability_conflict": 20.0
+    }
+  },
+  "claim_boundary": [
+    "This smoke run validates physical TTL residency and controlled value selection, not learned TTL prediction.",
+    "Continuation probabilities are synthetic weights applied to independent counterfactual probes; no request is sampled from a live arrival process.",
+    "Benefit anchors come from the E1d local Qwen3-8B development curve and the value scenarios are development constructs.",
+    "The artificial 256-block capacity isolates cache competition and does not represent the full RTX 4090 KV capacity.",
+    "Single-request execution excludes concurrent queueing, throughput, CPU offload, end-to-end workflow completion time, and production drift."
+  ]
+}

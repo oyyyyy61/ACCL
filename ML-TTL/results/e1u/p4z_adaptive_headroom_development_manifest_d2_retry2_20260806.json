@@ -1,0 +1,132 @@
+{
+  "adaptive_headroom_budget": {
+    "arrived_extra_leases_allowed": false,
+    "confirmed_pending_extra_leases_allowed": true,
+    "max_extra_leases_per_action": 1,
+    "max_extra_reclaimable_blocks_per_action": 128
+  },
+  "arrival_trace_sha256": "5f80b0ff1fbd14ed24a1179fd2b42ad25b4e19e184829965a2f5f20baf2710ca",
+  "cells": [
+    {
+      "arm_key": "accl_v5_action_c768",
+      "arm_position": 1,
+      "matrix_id": "p4z_accl_adaptive_headroom_c512_dev_d2_v3",
+      "mode": "accl-v5-action-c768",
+      "order_id": "accl-v5-action-c768>accl-v5-adaptive-headroom-c768>continuum-v6-c768",
+      "repeat_block_id": "D2",
+      "retention_contract": "accl_hard_v5"
+    },
+    {
+      "arm_key": "accl_v5_adaptive_headroom_c768",
+      "arm_position": 2,
+      "matrix_id": "p4z_accl_adaptive_headroom_c512_dev_d2_v3",
+      "mode": "accl-v5-adaptive-headroom-c768",
+      "order_id": "accl-v5-action-c768>accl-v5-adaptive-headroom-c768>continuum-v6-c768",
+      "repeat_block_id": "D2",
+      "retention_contract": "accl_hard_v5"
+    },
+    {
+      "arm_key": "continuum_v6_c768",
+      "arm_position": 3,
+      "matrix_id": "p4z_accl_adaptive_headroom_c512_dev_d2_v3",
+      "mode": "continuum-v6-c768",
+      "order_id": "accl-v5-action-c768>accl-v5-adaptive-headroom-c768>continuum-v6-c768",
+      "repeat_block_id": "D2",
+      "retention_contract": "continuum_soft_v6"
+    }
+  ],
+  "claim_boundary": "development_only_no_paper_system_claim",
+  "compression_max_tokens": 768,
+  "computed_token_success_direction": null,
+  "continuum_queue_claim_ms": 600000.0,
+  "failure_rule": {
+    "missing_request_admission": "exclude_only_from_admission_wait_metrics",
+    "missing_request_tokens": "exclude_only_from_token_metrics",
+    "workflow_jct_imputation": "drain_deadline_mono - workflow_submit_mono",
+    "workflow_terminal_failures": [
+      "failed",
+      "truncated",
+      "cancelled",
+      "timed_out",
+      "oom"
+    ]
+  },
+  "fresh_server_per_cell": true,
+  "hard_arrival_cap_ms": 5000.0,
+  "matrix_id": "p4z_accl_adaptive_headroom_c512_dev_d2_v3",
+  "model": "Qwen3-8B",
+  "order_id": "accl-v5-action-c768>accl-v5-adaptive-headroom-c768>continuum-v6-c768",
+  "planned_repeat_count": 1,
+  "primary_metric": "failure_inclusive_mean_workflow_jct",
+  "repeat_block_id": "D2",
+  "required_telemetry": [
+    "critical_and_off_critical_computed_tokens",
+    "retained_block_ms",
+    "ttft_and_tpot",
+    "active_sequences_and_batch_occupancy",
+    "gpu_utilization_and_gpu_seconds_per_workflow",
+    "workflow_stage_times"
+  ],
+  "research_question": "Does bounded extra release under frozen v5 ranking translate online criticality into end-to-end serving utility?",
+  "researcher_max_tokens": 224,
+  "researcher_ttl_ms": 15000.0,
+  "resource_budgets": {
+    "compute_amplification_max": 0.6,
+    "energy_per_workflow_relative_to_current_accl_max": 1.5,
+    "gpu_seconds_per_workflow_relative_to_current_accl_max": 1.5,
+    "total_energy_kwh_max": 0.25,
+    "total_gpu_hours_max": 0.5
+  },
+  "runtime_usable_blocks": 511,
+  "scheduler_policy": "priority",
+  "schema_version": "ml_ttl_p4z_development_block_v1",
+  "selector_score_frozen": true,
+  "server_launch_contract": {
+    "control_middleware": "ml_ttl.accl_control_middleware",
+    "custom_scheduler": true,
+    "enable_prefix_caching": true,
+    "enable_prompt_tokens_details": true,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.82,
+    "max_model_len": 4096,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 4,
+    "num_gpu_blocks_override": 512,
+    "reasoning_parser": "qwen3",
+    "scheduling_policy": "priority",
+    "structured_output_backend": "xgrammar",
+    "tool_call_parser": "hermes"
+  },
+  "server_num_gpu_blocks_override": 512,
+  "slo_calibration_sha256": "b9556b338ad169f50597578ee37eb58749064f7223fc2fdf376ed0bc315c47c5",
+  "slo_jct_ms": 75000,
+  "source_hashes": {
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/entrypoints/openai/chat_completion/serving.py": "1c59d20e61b2f643b47ba6bee3bd48d8262cab0e3636044b9bae0ef047ba8e5e",
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py": "14107afa7dd503a5c451afa9b2f616b5cdfca62ef89c0ea5bba91b8ef9328196",
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/request.py": "95bac51b5ec041908a7e537dcc4ff23da82798443e77bcf4f104b5080f90d5a0",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/p4z_odr_arrival_trace_v1.json": "5f80b0ff1fbd14ed24a1179fd2b42ad25b4e19e184829965a2f5f20baf2710ca",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_no_action_metric_calibration_c768_v2_20260806.json": "b9556b338ad169f50597578ee37eb58749064f7223fc2fdf376ed0bc315c47c5",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/accl_control_middleware.py": "47b2c6ff9b9333daeb9d7cd37436968c188384177bd624b6f08ec3f4a1d7014f",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4v_odr_accl_canary.py": "c0e2e8928cef408f4438158dd4036fe3bb2955b1ff360015e021aac64c883e07",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4w_odr_accl_multiworkflow.py": "d28a0920c76336992a118818df96ff19d8b3c29ba034055a16c4b158995bb227",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4y_physical_online_selector_canary.py": "ac831f67b2e78aa2051b772d8a842028dc447d0e8bf609a4b84ec68628dcd4c0",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4z_odr_topk_online_value.py": "f5479a788ac3b8d10dcdd5057ce611d5b3776ac99c5ffd9c4c303f02423cdb4e",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4z_workflow_metrics.py": "3ed5cda4308b39d39422a7700ad4f183002421deac9a7e7d4d0a6a713765bd30",
+    "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py": "73424e4dbfb40acdeaf0306c1d41389670efbaa88c38d74c4c7a11c4f25715be",
+    "/tmp/odr-audit-UhVpM9/repo/src/open_deep_research/deep_researcher.py": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+    "/tmp/odr-frozen-mcp.py": "1ab99ebfcc67ff889e35ba97576b041f94424cdfb1f78ecb32a27c53304a2f96"
+  },
+  "study_role": "bounded_development",
+  "supervisor_ttl_ms": 60000.0,
+  "tokenizer": "Qwen3-8B",
+  "victim_accounting": {
+    "accl_hard_v5_identity": "distinct_applied_lease_generation",
+    "continuum_soft_v6_identity": "distinct_action_id_and_released_owner_request_generation",
+    "fixed_hard_observe_identity": "zero_applied_release",
+    "physical_generation_victim_count": "global_distinct_runtime_physical_generation_triple_count",
+    "physical_protection_generation_edge_count": "owner_action_scoped_physical_protection_generation_edge_count",
+    "primary_actual_victim_count_unit": "retained_owner_victim_generation",
+    "reclaimed_blocks": "separate_action_attributed_capacity_gain_blocks"
+  },
+  "workflow_count_per_cell": 2
+}

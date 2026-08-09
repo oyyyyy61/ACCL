@@ -1,0 +1,219 @@
+{
+  "agent": {
+    "arrival_mode": "workers",
+    "arrival_seed": 2026072913,
+    "job_timeout_s": 900,
+    "jps": 0.01,
+    "max_completion_tokens": 2048,
+    "model_retry_attempts": 1,
+    "step_limit": 10
+  },
+  "claim_boundary": [
+    "Main task identities are selected without pilot latency values, TTL benefit labels, predictive metrics, or task outcomes.",
+    "Pilot gap counts determine only the preregistered MAIN_180 or MAIN_225 branch.",
+    "Each raw acquisition run contains at most ten tasks for disk headroom and failure isolation.",
+    "Two acquisition shards form one twenty-task analysis block when enough tasks remain.",
+    "Main uses the repair-canary-validated qwen3_soft_nothink_obs2k_v3 data-generating process.",
+    "Collection integrity does not establish ML predictive gain; the frozen E1 offline evaluation remains required."
+  ],
+  "data_generating_process": {
+    "max_completion_tokens": 2048,
+    "max_model_len": 16384,
+    "normal_observation_output_char_cap": 2000,
+    "reasoning_control": "system_prompt_soft_switch_/no_think",
+    "retained_output_head_chars": 1000,
+    "retained_output_tail_chars": 1000,
+    "revision_id": "qwen3_soft_nothink_obs2k_v3",
+    "timeout_observation_output_char_cap": 2000,
+    "validation_status": "requires_passed_repair_canary"
+  },
+  "integrity": {
+    "allowed_exit_statuses": [
+      "Submitted",
+      "LimitsExceeded"
+    ],
+    "expected_task_count": 10,
+    "max_context_failures": 0,
+    "max_invalid_action_fraction_per_program": 0.2,
+    "max_job_or_model_timeouts": 0,
+    "max_malformed_no_action_responses": 0,
+    "max_multiple_action_responses": 0,
+    "max_oom_failures": 0,
+    "max_truncated_no_action_fraction": 0.05,
+    "max_unclassified_action_responses": 0,
+    "max_unclassified_failures": 0,
+    "min_repo_count": 5,
+    "min_reuse_events": 20,
+    "min_reuse_events_per_program": 2,
+    "min_valid_actions_per_program": 3,
+    "require_exact_request_join": true,
+    "require_zero_mismatch": true
+  },
+  "paths": {
+    "agent_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1c/configs/agents/swebench_qwen3_nothink_obs2k_v3.yaml",
+    "continuum_root": "/home/data/25_oyzx/continuum/vllm-continuum",
+    "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+    "mini_extra_executable": "/home/data/25_oyzx/continuum/continuum/bin/mini-extra",
+    "model_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "vllm_executable": "/home/data/25_oyzx/continuum/continuum/bin/vllm"
+  },
+  "run_id": "e1c_20260728_main180_s13_qwen3_8b_single_4090_v3",
+  "runtime": {
+    "docker_pull_timeout_s": 3600,
+    "gpu_count": 1,
+    "gpu_index": 0,
+    "max_preflight_gpu_memory_used_mib": 1024,
+    "max_preflight_gpu_utilization_pct": 20,
+    "minimum_free_disk_gib": 80,
+    "minimum_free_docker_gib": 80,
+    "port": 8100,
+    "pull_missing_images": true,
+    "server_shutdown_timeout_s": 180,
+    "server_start_timeout_s": 900,
+    "workers": 4,
+    "workload_timeout_s": 5400
+  },
+  "schema_version": "ml_ttl_e1c_collection_config_v3",
+  "selection": {
+    "acquisition_shard_id": "main_s13",
+    "acquisition_shard_index": 13,
+    "allowed_field_projection_sha256": "ea1c1e88cad3ffab2dad73ece818576fb693a6fae4b1c8df385619e00fef32fd",
+    "analysis_block_id": "main_a06",
+    "analysis_block_index": 6,
+    "benefit_labels_blinded_during_selection": true,
+    "confirmatory_main": true,
+    "excluded_development_task_count": 35,
+    "freeze_spec_sha256": "306c3aa3c5d9cffc42265c14adc6df6edbb43a5a73e94e2a73eb8cffaf7850f7",
+    "instance_ids": [
+      "astropy__astropy-8872",
+      "django__django-10554",
+      "sphinx-doc__sphinx-7748",
+      "scikit-learn__scikit-learn-12973",
+      "sympy__sympy-16450",
+      "django__django-12143",
+      "django__django-13551",
+      "django__django-14725",
+      "django__django-15973",
+      "django__django-17084"
+    ],
+    "promotion_decision": "MAIN_180",
+    "promotion_sha256": "4d73217133be0ff84f733ba65bebf09f54bcdfb018101ed45f1c5dbcc780431e",
+    "selection_manifest": "experiments/e1c/configs/main_20260729_v4/selection_manifest.json",
+    "selection_payload_sha256": "bbac315ec85049d83a27d7ae026c37536f773b7e369f187c554f7cbe4f9a5b0b",
+    "tasks": [
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2019-06-19T20:34:56Z",
+        "execution_slot": 0,
+        "instance_id": "astropy__astropy-8872",
+        "planned_split": "train",
+        "repo": "astropy/astropy",
+        "within_repo_split_rank": 1
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2018-10-24T14:24:45Z",
+        "execution_slot": 1,
+        "instance_id": "django__django-10554",
+        "planned_split": "train",
+        "repo": "django/django",
+        "within_repo_split_rank": 1
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2020-05-30T06:41:07Z",
+        "execution_slot": 2,
+        "instance_id": "sphinx-doc__sphinx-7748",
+        "planned_split": "train",
+        "repo": "sphinx-doc/sphinx",
+        "within_repo_split_rank": 1
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2019-01-13T16:19:52Z",
+        "execution_slot": 3,
+        "instance_id": "scikit-learn__scikit-learn-12973",
+        "planned_split": "train",
+        "repo": "scikit-learn/scikit-learn",
+        "within_repo_split_rank": 2
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2019-03-26T18:00:02Z",
+        "execution_slot": 4,
+        "instance_id": "sympy__sympy-16450",
+        "planned_split": "train",
+        "repo": "sympy/sympy",
+        "within_repo_split_rank": 10
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2019-11-25T14:38:30Z",
+        "execution_slot": 5,
+        "instance_id": "django__django-12143",
+        "planned_split": "train",
+        "repo": "django/django",
+        "within_repo_split_rank": 19
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2020-10-17T17:22:01Z",
+        "execution_slot": 6,
+        "instance_id": "django__django-13551",
+        "planned_split": "train",
+        "repo": "django/django",
+        "within_repo_split_rank": 37
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2021-08-01T21:24:36Z",
+        "execution_slot": 7,
+        "instance_id": "django__django-14725",
+        "planned_split": "validation",
+        "repo": "django/django",
+        "within_repo_split_rank": 55
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2022-08-19T18:10:02Z",
+        "execution_slot": 8,
+        "instance_id": "django__django-15973",
+        "planned_split": "test",
+        "repo": "django/django",
+        "within_repo_split_rank": 73
+      },
+      {
+        "acquisition_shard_index": 13,
+        "analysis_block_index": 6,
+        "created_at": "2023-07-17T16:54:19Z",
+        "execution_slot": 9,
+        "instance_id": "django__django-17084",
+        "planned_split": "test",
+        "repo": "django/django",
+        "within_repo_split_rank": 87
+      }
+    ]
+  },
+  "server": {
+    "dtype": "bfloat16",
+    "enable_prefix_caching": true,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.82,
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 4,
+    "scheduling_policy": "fcfs",
+    "tensor_parallel_size": 1
+  },
+  "source_id": "e1c_swebench_main180_s13_qwen3_8b_single_4090_v3",
+  "stage": "main"
+}

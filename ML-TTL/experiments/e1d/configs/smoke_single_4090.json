@@ -1,0 +1,40 @@
+{
+  "schema_version": "ml_ttl_e1d_benefit_calibration_config_v1",
+  "experiment_id": "e1d_continuation_cache_benefit_calibration",
+  "run_id": "e1d_20260729_qwen3_8b_single_4090_smoke_v1",
+  "mode": "smoke",
+  "model": {
+    "path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "tokenizer_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B"
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "block_size": 16,
+    "max_model_len": 1536,
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 1536,
+    "gpu_memory_utilization": 0.82,
+    "num_gpu_blocks_override": null,
+    "enforce_eager": true
+  },
+  "measurement": {
+    "prefix_tokens": [256, 1024],
+    "parent_output_tokens": 8,
+    "tool_result_tokens": 24,
+    "continuation_output_tokens": 1,
+    "repeats": 2,
+    "seed": 20260729
+  },
+  "gates": {
+    "max_cold_cached_tokens": 0,
+    "min_hit_cached_tokens": 128,
+    "min_positive_pair_fraction": 0.5
+  },
+  "claim_boundary": [
+    "This smoke run validates measurement mechanics and cannot support a stable latency claim.",
+    "The measured benefit is GPU-resident continuation-prefix reuse relative to recomputation in one local vLLM build.",
+    "Theoretical KV bytes exclude allocator metadata and fragmentation.",
+    "CPU offload, concurrent pressure, TTL policy selection, and workflow completion time are outside this smoke run."
+  ]
+}
+

@@ -1,0 +1,29 @@
+{
+  "artifact_root": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u_p4z_adaptive_headroom_dev_d2_attempt0_no_contrast_20260806",
+  "classification": "NO_TREATMENT_CONTRAST_OVERSTRICT_64_BLOCK_CAP",
+  "completed_cells": [
+    "accl-v5-action-c768",
+    "accl-v5-adaptive-headroom-c768",
+    "continuum-v6-c768"
+  ],
+  "exclude_from_release_budget_utility_inference": true,
+  "manifest": {
+    "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_adaptive_headroom_development_manifest_d2_attempt0_no_contrast_20260806.json",
+    "sha256": "5f1d95a14ca7e94ee5aa5145389b6171fb76844eb07cafcb5c218b3d0ea0ebf1"
+  },
+  "observed_adaptive_action": {
+    "adaptive_headroom_events": 0,
+    "adaptive_headroom_extra_leases": 0,
+    "adaptive_headroom_extra_reclaimable_blocks": 0,
+    "immediate_deficit_blocks": 3,
+    "immediate_subset_reclaimable_blocks": 62
+  },
+  "reason": "The only eligible one-lease extension required 66 incremental blocks, two above the preregistered 64-block cap. The adaptive arm therefore executed the same release budget as current ACCL.",
+  "repair": {
+    "matrix_id": "p4z_accl_adaptive_headroom_c512_dev_d2_v2",
+    "max_extra_leases_per_action": 1,
+    "max_extra_reclaimable_blocks_per_action": 128,
+    "ranking_and_action_trigger_frozen": true
+  },
+  "schema_version": "ml_ttl_p4z_development_attempt_exclusion_v1"
+}

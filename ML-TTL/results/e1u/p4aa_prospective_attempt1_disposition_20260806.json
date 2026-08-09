@@ -1,0 +1,23 @@
+{
+  "schema_version": "ml_ttl_p4aa_attempt_disposition_v1",
+  "attempt": "attempt1_no_mainline_exposure",
+  "artifact_root": "results/e1u_p4aa_prospective_v1_attempt1_no_mainline_exposure_20260806",
+  "manifest": "results/e1u/p4aa_prospective_matrix_v1_attempt1_no_mainline_exposure_20260806.json",
+  "manifest_sha256": "c924b1e69e996b1db071c0fb8ef8c09f960a33faf3e43a85a68250c2be12390b",
+  "cell": "P1/accl-v5-adaptive-headroom-c768",
+  "development_endpoint_retained": true,
+  "included_in_final_prospective_matrix": false,
+  "workflow_outcomes": "3/3 completed",
+  "runtime_scientific_status": "clean",
+  "action_count": 1,
+  "actual_victim_count": 2,
+  "actual_reclaimed_blocks": 115,
+  "exposure_status": "NO_MAINLINE_EXPOSURE",
+  "exposure_reasons": [
+    "one hindsight-dead lease alone flipped the admission deficit",
+    "the low-value live lease was retained",
+    "the simultaneous winner lease was released"
+  ],
+  "nonblocking_control_issue": "second-wave coordinator deadline was incorrectly anchored to session start",
+  "repair_scope": "rebase coordinator deadline at workflow dispatch and move the frozen second wave from 35 seconds to 25 seconds; retain 512 blocks, v5 score, adaptive budget, and endpoint estimands"
+}

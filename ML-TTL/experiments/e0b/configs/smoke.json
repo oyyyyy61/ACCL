@@ -1,0 +1,163 @@
+{
+  "schema_version": "ml_ttl_e0b_config_v1",
+  "experiment_id": "e0b_attribute_clarity_scan_smoke",
+  "run_id": "e0b_20260728_smoke",
+  "mode": "smoke",
+  "question": "Does the E0b runner execute paired grid and one-factor scenarios with valid outputs?",
+  "prior_evidence": {
+    "experiment": "e0a",
+    "signal_gain_ms_per_event": 35.7,
+    "shuffled_attribute_gain_ms_per_event": -0.039
+  },
+  "data_generation": {
+    "tool_name": "database_query",
+    "latent_regime": {
+      "type": "balanced_binary",
+      "labels": [
+        "fast",
+        "slow"
+      ],
+      "slow_fraction": 0.5
+    },
+    "observed_attribute": {
+      "name": "large_payload",
+      "noise_model": "symmetric_label_flip",
+      "decision_time_available": true
+    },
+    "duration_distribution": {
+      "family": "lognormal",
+      "overall_arithmetic_mean_ms": 150.0,
+      "mean_parameterization": {
+        "fast_mean_ms": "2 * overall_arithmetic_mean_ms / (1 + distribution_ratio)",
+        "slow_mean_ms": "distribution_ratio * fast_mean_ms"
+      },
+      "base_cv": 0.5
+    }
+  },
+  "primary_grid": {
+    "attribute_noise": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "distribution_ratio": [
+      1.0,
+      4.0
+    ],
+    "fixed_duration_cv": 0.5,
+    "fixed_train_samples": 200,
+    "fixed_benefit_ms": 200.0
+  },
+  "anchor": {
+    "attribute_noise": 0.25,
+    "distribution_ratio": 4.0,
+    "duration_cv": 0.5,
+    "train_samples": 200,
+    "benefit_ms": 200.0
+  },
+  "one_factor_sweeps": {
+    "duration_cv": [
+      0.5,
+      1.0
+    ],
+    "train_samples": [
+      20,
+      100
+    ],
+    "benefit_ms": [
+      100.0,
+      200.0
+    ]
+  },
+  "sampling": {
+    "seed_values": [
+      0,
+      1
+    ],
+    "train_samples": 200,
+    "validation_samples": 100,
+    "test_samples": 500,
+    "split_rng_streams": "independent",
+    "paired_methods": true,
+    "common_random_numbers_within_cell": true
+  },
+  "methods": {
+    "baseline": {
+      "name": "paper_per_tool_ecdf",
+      "visible_features": [
+        "tool_name"
+      ]
+    },
+    "conditional": {
+      "name": "validated_depth_one_empirical_survival_tree",
+      "visible_features": [
+        "tool_name",
+        "large_payload"
+      ],
+      "min_validation_gain_ms": 2.0
+    },
+    "oracles": [
+      "observed_attribute_oracle",
+      "latent_regime_oracle"
+    ]
+  },
+  "fixed_design": {
+    "utility": "benefit_ms * I(duration_ms <= ttl_ms) - ttl_ms",
+    "candidate_ttls": {
+      "source": "shared_training_durations",
+      "include_zero": true,
+      "max_ttl_ms": 1000.0
+    },
+    "tie_break": "shortest_ttl",
+    "same_train_validation_test_events": true,
+    "same_candidate_ttls": true,
+    "same_utility": true,
+    "no_censoring": true,
+    "no_distribution_drift": true
+  },
+  "metrics": {
+    "primary": "ml_gain_ms_per_event",
+    "reported": [
+      "ml_gain_ms_per_event",
+      "observed_oracle_headroom_ms_per_event",
+      "headroom_capture_fraction",
+      "ecdf_brier",
+      "ml_brier",
+      "ecdf_ttl_ms",
+      "ml_fast_ttl_ms",
+      "ml_slow_ttl_ms",
+      "positive_gain_seed_fraction"
+    ],
+    "brier_horizons_ms": [
+      50.0,
+      100.0,
+      200.0,
+      400.0
+    ],
+    "headroom_fraction_min_denominator_ms": 5.0
+  },
+  "statistics": {
+    "confidence_level": 0.95,
+    "bootstrap_resamples": 200,
+    "bootstrap_seed": 20260728,
+    "bootstrap_scheme": "paired_seed_nonparametric",
+    "multiple_comparison_correction": "none_smoke_only"
+  },
+  "gates": {
+    "scientific_decision": false,
+    "integrity_checks": {
+      "all_scenarios_complete": true,
+      "paired_input_hashes_match": true,
+      "candidate_hashes_match_between_methods": true,
+      "all_metrics_finite": true,
+      "ratio_one_and_noise_half_controls_present": true,
+      "anchor_present": true
+    },
+    "all_required": true
+  },
+  "claim_boundary": [
+    "Smoke mode validates execution and schema integrity only.",
+    "Smoke metrics cannot make a scientific Go or No-Go decision.",
+    "The main configuration defines the confirmatory grid, statistics, and gates."
+  ]
+}

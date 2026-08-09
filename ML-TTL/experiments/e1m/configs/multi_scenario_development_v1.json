@@ -1,0 +1,68 @@
+{
+  "schema_version": "ml_ttl_e1m_multi_scenario_config_v1",
+  "experiment_id": "e1m_multi_scenario_reliability_development",
+  "run_id": "e1m_20260730_multi_scenario_reliability_development_v1",
+  "mode": "multi_scenario_local_tool_development",
+  "inputs": {
+    "base_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+    "frozen_files": {
+      "base_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json", "sha256": "c821174169b6493ad3f324f7e0373a9cc43321083175720a7ca0930af785ee39"},
+      "scenario_a_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/events.jsonl", "sha256": "b5c64203f321fd2be63af0c415bb40858255fdaf0a7f193a90bdd18fa1988f5c"},
+      "e1g_training_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "e1g_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py", "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"},
+      "e1h_collector_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1h_workflow_holdout.py", "sha256": "9d6d63d8cfcd9227df6f5b52a8c88b6c10b8e9e0ee976f1d4e6bdb3200e4624c"},
+      "e1k_decision_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1k_conditional_reliability.py", "sha256": "d9ed0ac2de2fefa4d24002799b8c90b94fa138934aeb4f528107d41e2de0dda4"}
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "scenario_a",
+      "existing": true,
+      "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/events.jsonl",
+      "corpus_manifest_sha256": "dbcaac185eb9d3989dafd7a22be72fccac2a4f1d4b19c90cc7760287c11d5d65"
+    },
+    {
+      "scenario_id": "scenario_b",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1m/reliability_expansion_b",
+      "corpus_seed": 2026073041,
+      "order_seed": 2026073042,
+      "target_seed": 2026073043,
+      "query_patterns": {
+        "common": ["E1M_B_COMMON_IOTA", "E1M_B_COMMON_KAPPA", "E1M_B_COMMON_LAMBDA"],
+        "sparse": ["E1M_B_SPARSE_IOTA", "E1M_B_SPARSE_KAPPA", "E1M_B_SPARSE_LAMBDA"],
+        "absent": ["E1M_B_ABSENT_IOTA", "E1M_B_ABSENT_KAPPA", "E1M_B_ABSENT_LAMBDA"]
+      }
+    },
+    {
+      "scenario_id": "scenario_c",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1m/reliability_expansion_c",
+      "corpus_seed": 2026073051,
+      "order_seed": 2026073052,
+      "target_seed": 2026073053,
+      "query_patterns": {
+        "common": ["E1M_C_COMMON_MU", "E1M_C_COMMON_NU", "E1M_C_COMMON_XI"],
+        "sparse": ["E1M_C_SPARSE_MU", "E1M_C_SPARSE_NU", "E1M_C_SPARSE_XI"],
+        "absent": ["E1M_C_ABSENT_MU", "E1M_C_ABSENT_NU", "E1M_C_ABSENT_XI"]
+      }
+    },
+    {
+      "scenario_id": "scenario_d",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1m/reliability_expansion_d",
+      "corpus_seed": 2026073061,
+      "order_seed": 2026073062,
+      "target_seed": 2026073063,
+      "query_patterns": {
+        "common": ["E1M_D_COMMON_OMICRON", "E1M_D_COMMON_PI", "E1M_D_COMMON_RHO"],
+        "sparse": ["E1M_D_SPARSE_OMICRON", "E1M_D_SPARSE_PI", "E1M_D_SPARSE_RHO"],
+        "absent": ["E1M_D_ABSENT_OMICRON", "E1M_D_ABSENT_PI", "E1M_D_ABSENT_RHO"]
+      }
+    }
+  ],
+  "claim_boundary": [
+    "Scenario A reuses frozen E1l-0 events; scenarios B through D execute new local rg workloads.",
+    "Each new scenario has distinct corpus, query, order, and target seeds.",
+    "All scenarios use the same frozen E1g predictor, action grid, benefit curve, and 128-block capacity.",
+    "The expansion is development data and cannot be used as the future confirmatory holdout.",
+    "This stage has no GPU generation, physical KV allocation, CPU offload, or production latency claim."
+  ]
+}

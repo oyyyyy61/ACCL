@@ -1,0 +1,46 @@
+"""Preflight or execute paired continuation-cache benefit calibration."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shlex
+import sys
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from ml_ttl.e1d_benefit_calibration import (  # noqa: E402
+    environment_probe,
+    execute,
+    load_config,
+    preflight,
+)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--output-root", type=Path, default=PROJECT_ROOT / "results" / "e1d")
+    parser.add_argument("--execute", action="store_true")
+    args = parser.parse_args()
+    config = load_config(args.config)
+    check = preflight(config, PROJECT_ROOT)
+    check["environment"] = environment_probe()
+    print(json.dumps(check, indent=2, sort_keys=True))
+    if not check["passed"]:
+        raise SystemExit(2)
+    if not args.execute:
+        print("status=PREFLIGHT_ONLY")
+        return
+    command = " ".join(shlex.quote(value) for value in (sys.executable, *sys.argv))
+    run_dir, result = execute(args.config, args.output_root, command)
+    print(f"run_dir={run_dir}")
+    print(f"status={'PASS' if result['decision']['passed'] else 'FAIL'}")
+
+
+if __name__ == "__main__":
+    main()
+

@@ -1,0 +1,66 @@
+{
+  "schema_version": "ml_ttl_e0c_config_v1",
+  "experiment_id": "e0c_selective_real_search_smoke",
+  "run_id": "e0c_20260729_smoke_v1",
+  "mode": "smoke",
+  "question": "Does the controlled real-search collector and selective TTL analysis satisfy all execution invariants?",
+  "corpus": {
+    "root": "data/e0c/search_corpus_smoke_v1",
+    "seed": 20260729,
+    "pattern": "SHARED_NEEDLE_E0C",
+    "lines_per_file": 128,
+    "line_padding_chars": 48,
+    "profiles": {
+      "small": 1,
+      "medium": 8,
+      "large": 32
+    }
+  },
+  "collection": {
+    "tool_name": "search",
+    "executable": "rg",
+    "threads": 1,
+    "warmup_blocks": 1,
+    "measured_blocks": 12,
+    "order_seed": 20260729,
+    "timeout_seconds": 10,
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2
+  },
+  "feature_availability": {
+    "keep_probabilities": [1.0, 0.5, 0.0],
+    "mask_seed": 20260730,
+    "unknown_label": "unknown"
+  },
+  "decision": {
+    "candidate_quantiles": [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0],
+    "benefit_median_multipliers": [1.0, 2.0],
+    "pressure_cost_multipliers": [1.0],
+    "primary_keep_probability": 0.5,
+    "primary_benefit_multiplier": 2.0,
+    "primary_pressure_cost_multiplier": 1.0,
+    "tie_break": "shortest_ttl"
+  },
+  "gate": {
+    "alpha": 0.05,
+    "calibration_permutations": 19,
+    "evaluation_permutations": 19,
+    "seed": 20260731,
+    "min_train_events_per_scope": 2,
+    "min_validation_events_per_scope": 1
+  },
+  "statistics": {
+    "bootstrap_resamples": 200,
+    "bootstrap_seed": 20260732,
+    "bootstrap_scheme": "test_block_nonparametric"
+  },
+  "gates": {
+    "scientific_decision": false,
+    "all_required": true
+  },
+  "claim_boundary": [
+    "Smoke mode validates collection, masking, permutation, policy, artifact, and hash integrity only.",
+    "Smoke metrics cannot make a scientific decision or alter the frozen main configuration."
+  ]
+}
+

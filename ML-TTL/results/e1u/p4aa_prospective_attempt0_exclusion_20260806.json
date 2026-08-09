@@ -1,0 +1,16 @@
+{
+  "schema_version": "ml_ttl_p4aa_attempt_exclusion_v1",
+  "attempt": "attempt0_urban_fanout_failure",
+  "artifact_root": "results/e1u_p4aa_prospective_v1_attempt0_urban_fanout_failure_20260806",
+  "manifest": "results/e1u/p4aa_prospective_matrix_v1_attempt0_urban_fanout_failure_20260806.json",
+  "manifest_sha256": "9f0b23eccf9482098c4fd4a9cb4324213ac302aa7ea0c3557669fbd41a14f9b7",
+  "cell": "P1/accl-v5-adaptive-headroom-c768",
+  "excluded_from_matrix": true,
+  "reason": "urban supervisor fanout violated the frozen three-branch workload contract",
+  "failed_checks": [
+    "coordinator_protocol_clean",
+    "final_clean"
+  ],
+  "action_count": 0,
+  "scope": "workload topology repair only; selector, release budget, pressure, and endpoint estimands unchanged"
+}

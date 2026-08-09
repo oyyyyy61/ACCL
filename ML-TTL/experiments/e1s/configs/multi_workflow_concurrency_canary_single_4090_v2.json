@@ -1,0 +1,61 @@
+{
+  "schema_version": "ml_ttl_e1s_concurrency_canary_config_v1",
+  "experiment_id": "e1s_real_workflow_concurrency_canary_accounting_amendment",
+  "run_id": "e1s_20260730_qwen3_8b_single_4090_real_workflow_concurrency_v2",
+  "mode": "multi_workflow_concurrency_canary",
+  "base_canary_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1q/configs/immediate_handoff_paced_pressure_canary_single_4090_v2.json",
+  "engine_overrides": {
+    "max_num_seqs": 4
+  },
+  "measurement_overrides": {
+    "repeats": 3,
+    "concurrency_levels": [1, 2, 4],
+    "expected_workflows": 6,
+    "expected_sessions": 27,
+    "expected_workflow_runs": 162,
+    "pressure_tokens": [],
+    "seed": 2026073311
+  },
+  "additional_frozen_files": {
+    "measurement_reliability_v2_config": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1r/configs/powered_measurement_reliability_single_4090_v2.json",
+      "sha256": "60f0aa8155a9d70ffe65d4523c5eb3d8ce7a8171d9de6aa5304c66fa2cd8f0f7"
+    },
+    "measurement_reliability_v2_result": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1r/e1r_20260730_qwen3_8b_single_4090_powered_measurement_reliability_v2/summary/result.json",
+      "sha256": "9335df1525d8daf8c918076bb1cdad02e64a0c53aaf62d392ae047188090ab1f"
+    },
+    "concurrency_v1_config": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1s/configs/multi_workflow_concurrency_canary_single_4090_v1.json",
+      "sha256": "9693b93e83558a8a3c7505c6543dd66fecbf50b08b34b48976bc6ccc151ccaf9"
+    },
+    "concurrency_v1_result": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1s/e1s_20260730_qwen3_8b_single_4090_real_workflow_concurrency_v1/summary/result.json",
+      "sha256": "ec696199134d75254aad583191bc834e0a7fe4a17b8779ebc6dfa09c7b0ddfd9"
+    },
+    "concurrency_v1_sessions": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1s/e1s_20260730_qwen3_8b_single_4090_real_workflow_concurrency_v1/raw/sessions.jsonl",
+      "sha256": "6e2724f603a46a8aed1105e02847ebb6e59683072595fadc772f6c0fa53b996a"
+    }
+  },
+  "statistics": {
+    "status": "exploratory_canary_mechanical_integrity_amendment",
+    "primary_unit": "six_workflow_session",
+    "primary_interaction": "gated_c4_throughput_gain_minus_gated_c1_throughput_gain"
+  },
+  "gates": {
+    "min_c4_throughput_gain_pct": 1.0,
+    "min_amplification_percentage_points": 0.5,
+    "max_computed_token_increase": 0,
+    "max_p95_jct_increase_pct": 2.0,
+    "max_p95_load_to_tool_start_ms": 5.0
+  },
+  "claim_boundary": [
+    "E1s v2 mechanically corrects arrival-claim accounting after v1 treated bounded deadline expiry as a leak.",
+    "It accepts partial admission release only when every request satisfies zero <= released <= claimed and final active protections are zero.",
+    "Workflows, frozen TTL actions, concurrency levels, repeats, cache geometry, seed, and all performance thresholds remain unchanged from v1.",
+    "The v1 HOLD and raw artifacts remain immutable and are frozen as inputs to this amendment.",
+    "A signal only permits a fresh online-load experiment and cannot establish policy superiority.",
+    "CPU offload, shared-prefix policy changes, network tools, and multi-model generalization remain outside scope."
+  ]
+}

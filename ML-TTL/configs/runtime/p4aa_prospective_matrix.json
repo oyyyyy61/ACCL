@@ -1,0 +1,195 @@
+{
+  "adaptive_headroom_budget": {
+    "arrived_extra_leases_allowed": false,
+    "confirmed_pending_extra_leases_allowed": true,
+    "max_extra_leases_per_action": 1,
+    "max_extra_reclaimable_blocks_per_action": 128
+  },
+  "arrival_trace_sha256": "895f220ddc739a7af37dc198e3f0e8c24cc2dafd1767b4945ecd7cb396488e55",
+  "baseline_arm_keys": [
+    "fixed_observe_c768",
+    "continuum_v6_c768"
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 2026080631,
+  "candidate_arm_key": "accl_v5_adaptive_headroom_c768",
+  "cells": [
+    {
+      "arm_key": "accl_v5_adaptive_headroom_c768",
+      "arm_position": 1,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "accl-v5-adaptive-headroom-c768",
+      "order_id": "accl-v5-adaptive-headroom-c768>fixed-observe-c768>continuum-v6-c768",
+      "repeat_block_id": "P1",
+      "retention_contract": "accl_hard_v5"
+    },
+    {
+      "arm_key": "fixed_observe_c768",
+      "arm_position": 2,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "fixed-observe-c768",
+      "order_id": "accl-v5-adaptive-headroom-c768>fixed-observe-c768>continuum-v6-c768",
+      "repeat_block_id": "P1",
+      "retention_contract": "fixed_hard_observe"
+    },
+    {
+      "arm_key": "continuum_v6_c768",
+      "arm_position": 3,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "continuum-v6-c768",
+      "order_id": "accl-v5-adaptive-headroom-c768>fixed-observe-c768>continuum-v6-c768",
+      "repeat_block_id": "P1",
+      "retention_contract": "continuum_soft_v6"
+    },
+    {
+      "arm_key": "fixed_observe_c768",
+      "arm_position": 1,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "fixed-observe-c768",
+      "order_id": "fixed-observe-c768>continuum-v6-c768>accl-v5-adaptive-headroom-c768",
+      "repeat_block_id": "P2",
+      "retention_contract": "fixed_hard_observe"
+    },
+    {
+      "arm_key": "continuum_v6_c768",
+      "arm_position": 2,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "continuum-v6-c768",
+      "order_id": "fixed-observe-c768>continuum-v6-c768>accl-v5-adaptive-headroom-c768",
+      "repeat_block_id": "P2",
+      "retention_contract": "continuum_soft_v6"
+    },
+    {
+      "arm_key": "accl_v5_adaptive_headroom_c768",
+      "arm_position": 3,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "accl-v5-adaptive-headroom-c768",
+      "order_id": "fixed-observe-c768>continuum-v6-c768>accl-v5-adaptive-headroom-c768",
+      "repeat_block_id": "P2",
+      "retention_contract": "accl_hard_v5"
+    },
+    {
+      "arm_key": "continuum_v6_c768",
+      "arm_position": 1,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "continuum-v6-c768",
+      "order_id": "continuum-v6-c768>accl-v5-adaptive-headroom-c768>fixed-observe-c768",
+      "repeat_block_id": "P3",
+      "retention_contract": "continuum_soft_v6"
+    },
+    {
+      "arm_key": "accl_v5_adaptive_headroom_c768",
+      "arm_position": 2,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "accl-v5-adaptive-headroom-c768",
+      "order_id": "continuum-v6-c768>accl-v5-adaptive-headroom-c768>fixed-observe-c768",
+      "repeat_block_id": "P3",
+      "retention_contract": "accl_hard_v5"
+    },
+    {
+      "arm_key": "fixed_observe_c768",
+      "arm_position": 3,
+      "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+      "mode": "fixed-observe-c768",
+      "order_id": "continuum-v6-c768>accl-v5-adaptive-headroom-c768>fixed-observe-c768",
+      "repeat_block_id": "P3",
+      "retention_contract": "fixed_hard_observe"
+    }
+  ],
+  "claim_boundary": "Prospective real-GPU comparison on three two-wave open-loop Open Deep Research workflows backed by the frozen local corpus. The 25-second second wave overlaps the first workflow continuation without a runtime barrier. ACCL uses the frozen v5 ranking and the frozen one-extra-lease/128-block adaptive release budget. Fixed retention and exact Continuum use the same workload, arrival trace, capacity, and model-serving configuration. Workflow failures remain in mean/P95 JCT, throughput, and SLO goodput. Computed-token direction is descriptive; only the preregistered resource budgets bound acceptable cost.",
+  "compression_max_tokens": 768,
+  "computed_token_success_direction": null,
+  "continuum_queue_claim_ms": 600000.0,
+  "exposure_requirements": [
+    "hindsight-dead candidate leases cannot cover the complete admission deficit",
+    "at least one low-value live lease would require recomputation if released",
+    "a winner or fan-in critical lease is simultaneously a release candidate"
+  ],
+  "failure_rule": {
+    "missing_request_admission": "exclude_only_from_admission_wait_metrics",
+    "missing_request_tokens": "exclude_only_from_token_metrics",
+    "workflow_jct_imputation": "drain_deadline_mono - workflow_submit_mono",
+    "workflow_terminal_failures": [
+      "failed",
+      "truncated",
+      "cancelled",
+      "timed_out",
+      "oom"
+    ]
+  },
+  "hard_arrival_cap_ms": 5000.0,
+  "matrix_id": "p4aa_three_arm_c768_p1_p3_v1",
+  "model": "Qwen3-8B",
+  "planned_repeat_count": 3,
+  "primary_metric": "failure_inclusive_mean_workflow_jct",
+  "researcher_max_tokens": 224,
+  "researcher_ttl_ms": 15000.0,
+  "resource_budgets": {
+    "compute_amplification_max": 0.6,
+    "energy_per_workflow_relative_to_fixed_max": 1.5,
+    "gpu_seconds_per_workflow_relative_to_fixed_max": 1.5,
+    "total_energy_kwh_max": 0.75,
+    "total_gpu_hours_max": 1.5
+  },
+  "runtime_usable_blocks": 511,
+  "scheduler_policy": "priority",
+  "schema_version": "ml_ttl_p4aa_prospective_matrix_v1",
+  "selector_score_frozen": true,
+  "server_launch_contract": {
+    "control_middleware": "ml_ttl.accl_control_middleware",
+    "custom_scheduler": true,
+    "enable_prefix_caching": true,
+    "enable_prompt_tokens_details": true,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.82,
+    "max_model_len": 4096,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 4,
+    "num_gpu_blocks_override": 512,
+    "reasoning_parser": "qwen3",
+    "scheduling_policy": "priority",
+    "structured_output_backend": "xgrammar",
+    "tool_call_parser": "hermes"
+  },
+  "server_num_gpu_blocks_override": 512,
+  "slo_calibration_sha256": "b9556b338ad169f50597578ee37eb58749064f7223fc2fdf376ed0bc315c47c5",
+  "slo_jct_ms": 75000,
+  "slo_threshold_transfer": {
+    "arrival_trace_match_required": false,
+    "source_artifact": "ML-TTL/results/e1u/p4z_no_action_metric_calibration_c768_v2_20260806.json",
+    "threshold_ms": 75000
+  },
+  "source_hashes": {
+    "ML-TTL/data/e1u/p4aa_odr_arrival_trace_v1.json": "895f220ddc739a7af37dc198e3f0e8c24cc2dafd1767b4945ecd7cb396488e55",
+    "ML-TTL/results/e1u/p4z_no_action_metric_calibration_c768_v2_20260806.json": "b9556b338ad169f50597578ee37eb58749064f7223fc2fdf376ed0bc315c47c5",
+    "ML-TTL/src/ml_ttl/accl_control_middleware.py": "47b2c6ff9b9333daeb9d7cd37436968c188384177bd624b6f08ec3f4a1d7014f",
+    "ML-TTL/src/ml_ttl/p4aa_prospective_workload.py": "bbe06826b9e31c64ca8c8070c7703a84b117f68f858000f695781c3e0018ed7c",
+    "ML-TTL/src/ml_ttl/p4v_odr_accl_canary.py": "752d5977acdba6a33483f926d1f333cf9fc3c9f2a77b00d62c46a3d0b76556b0",
+    "ML-TTL/src/ml_ttl/p4w_odr_accl_multiworkflow.py": "f2addfdfa3dc86761e6defe30fdc8417f23bf2b235ceb203af20352ef6c6363f",
+    "ML-TTL/src/ml_ttl/p4y_physical_online_selector_canary.py": "8c57b76b3b7bced81918d157aaaa6a6031e47d7d4686a760858b822b4708d9dc",
+    "ML-TTL/src/ml_ttl/p4z_odr_topk_online_value.py": "42f63c35d3c26b92f50d424e2d4556ad7660e5a6a74d2779d9a7a1d38f5a8c26",
+    "ML-TTL/src/ml_ttl/p4z_workflow_metrics.py": "3ed5cda4308b39d39422a7700ad4f183002421deac9a7e7d4d0a6a713765bd30",
+    "ML-TTL/tools/p4z_frozen_mcp.py": "1ab99ebfcc67ff889e35ba97576b041f94424cdfb1f78ecb32a27c53304a2f96",
+    "offload/integrations/vllm_current_continuum.py": "a0c839cdeca8859c98b737e86f090e12ab500c0dac2381d8003109af9fe0e444",
+    "third_party/open_deep_research/src/open_deep_research/deep_researcher.py": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+    "third_party/vllm/vllm/entrypoints/openai/chat_completion/serving.py": "1c59d20e61b2f643b47ba6bee3bd48d8262cab0e3636044b9bae0ef047ba8e5e",
+    "third_party/vllm/vllm/v1/core/block_pool.py": "14107afa7dd503a5c451afa9b2f616b5cdfca62ef89c0ea5bba91b8ef9328196",
+    "third_party/vllm/vllm/v1/request.py": "95bac51b5ec041908a7e537dcc4ff23da82798443e77bcf4f104b5080f90d5a0"
+  },
+  "supervisor_orchestration_contract": null,
+  "supervisor_ttl_ms": 60000.0,
+  "task_specs_sha256": "62a3b2639a68ec3ddae84207013a0fb0e598f2e1f2b384b2501f416ff63b5403",
+  "tokenizer": "Qwen3-8B",
+  "victim_accounting": {
+    "accl_hard_v5_identity": "distinct_applied_lease_generation",
+    "continuum_soft_v6_identity": "distinct_action_id_and_released_owner_request_generation",
+    "fixed_hard_observe_identity": "zero_applied_release",
+    "physical_generation_victim_count": "global_distinct_runtime_physical_generation_triple_count",
+    "physical_protection_generation_edge_count": "owner_action_scoped_physical_protection_generation_edge_count",
+    "primary_actual_victim_count_unit": "retained_owner_victim_generation",
+    "reclaimed_blocks": "separate_action_attributed_capacity_gain_blocks"
+  },
+  "workflow_administrative_deadline_s": 90.0,
+  "workflow_count_per_cell": 3,
+  "workload_profile": "p4aa-three-workflow-prospective-v1"
+}

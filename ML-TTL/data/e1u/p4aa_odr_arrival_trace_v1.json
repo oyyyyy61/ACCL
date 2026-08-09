@@ -1,0 +1,33 @@
+{
+  "schema_version": "ml_ttl_p4z_odr_arrival_trace_v1",
+  "trace_id": "p4aa-odr-three-workflow-two-wave-v1",
+  "time_unit": "ms",
+  "clock_origin": "session_start_mono",
+  "dispatch_mode": "open_loop",
+  "tie_break": "arrival_index",
+  "seed": 23,
+  "model": "Qwen3-8B",
+  "tokenizer": "Qwen3-8B",
+  "researcher_max_tokens": 224,
+  "frozen_mcp_snapshot_id": "odr-canary-20260803-v2",
+  "task_specs_sha256": "62a3b2639a68ec3ddae84207013a0fb0e598f2e1f2b384b2501f416ff63b5403",
+  "odr_commit": "d337ae32ed4ff8f4c6fbe192ba3bf1b2d6610799",
+  "frozen_mcp_script_sha256": "1ab99ebfcc67ff889e35ba97576b041f94424cdfb1f78ecb32a27c53304a2f96",
+  "arrivals": [
+    {
+      "arrival_index": 0,
+      "offset_ms": 0.0,
+      "task_id": "grid-long-duration"
+    },
+    {
+      "arrival_index": 1,
+      "offset_ms": 25000.0,
+      "task_id": "semiconductor-leading-edge"
+    },
+    {
+      "arrival_index": 2,
+      "offset_ms": 25000.0,
+      "task_id": "urban-heat-interventions"
+    }
+  ]
+}

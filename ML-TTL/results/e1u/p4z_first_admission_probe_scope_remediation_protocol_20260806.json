@@ -1,0 +1,57 @@
+{
+  "schema_version": "ml_ttl_p4z_first_admission_probe_scope_remediation_protocol_v1",
+  "created_at": "2026-08-06T02:13:04+08:00",
+  "status": "FROZEN_BEFORE_FIRST_ADMISSION_SCOPE_EDIT",
+  "supersedes_protocol_sha256": "3d9c2ab85bce0907fb5dd1e20e9ccc8719bbfe282b18171458716c09c4b59082",
+  "supersession_reason": {
+    "focused_test_result": "FAILED_BEFORE_EXPERIMENT",
+    "observed_error": "hard admission query requires a waiting request",
+    "additional_core_contract": "The counterfactual also requires num_preemptions == 0 because it is defined only for first admission.",
+    "conclusion": "Allowing PREEMPTED inside the first-admission counterfactual is outside its registered scope."
+  },
+  "trigger": {
+    "source_run": "p4z_20260806_qwen3_8b_single_4090_odr_natural_observe_c768_v1",
+    "source_result_sha256": "ec6512733deef3fbb1b9c7ca521c6cc732e9730007f7446dc183d257799d00ee",
+    "request_id": "chatcmpl-p4z-w1-0009-85034d5f",
+    "stage": "admission_counterfactual_pre"
+  },
+  "single_authorized_change": {
+    "boundary": "hard-admission observer before first-admission counterfactual",
+    "behavior": "Return without a probe when RequestStatus is PREEMPTED.",
+    "rationale": "A PREEMPTED request has already crossed first admission and is traversing the waiting queue only for recomputation/resumption. It remains eligible for ordinary allocation while producing no first-admission observation or victim action."
+  },
+  "unchanged_contract": {
+    "first_admission_waiting_validation": true,
+    "counterfactual_calculation_changed": false,
+    "allocator_changed": false,
+    "compression_max_tokens": 768,
+    "model": "Qwen3-8B",
+    "max_model_len": 4096,
+    "num_gpu_blocks_override": 512,
+    "arrival_trace_sha256": "5f80b0ff1fbd14ed24a1179fd2b42ad25b4e19e184829965a2f5f20baf2710ca",
+    "task_content_changed": false,
+    "victim_policy_changed": false,
+    "workflow_deadline_changed": false,
+    "metric_definition_changed": false
+  },
+  "run_identities": {
+    "natural_observe": "p4z_20260806_qwen3_8b_single_4090_odr_natural_observe_c768_v2",
+    "v5_action": "p4z_20260806_qwen3_8b_single_4090_odr_v5_action_c768_v2",
+    "v4_action": "p4z_20260806_qwen3_8b_single_4090_odr_v4_action_c768_v2"
+  },
+  "execution_order": [
+    "focused real first-admission then preemption/resumption CPU contract",
+    "existing P4z focused CPU contracts",
+    "fresh source-bound protocol conformance",
+    "natural-observe calibration",
+    "v5 action canary",
+    "v4 action canary",
+    "action gate decision"
+  ],
+  "stop_rules": [
+    "Preserve every prior failure artifact and protocol file.",
+    "Stop on the first new scientific failure.",
+    "Stop if compress_research reaches 768 tokens with finish_reason=length.",
+    "Do not run paired performance repeats until both action canaries pass."
+  ]
+}

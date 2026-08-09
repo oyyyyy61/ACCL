@@ -1,0 +1,39 @@
+{
+  "schema_version": "ml_ttl_e1r_measurement_reliability_config_v1",
+  "experiment_id": "e1r_immediate_handoff_measurement_reliability",
+  "run_id": "e1r_20260730_qwen3_8b_single_4090_measurement_reliability_v1",
+  "mode": "immediate_handoff_measurement_reliability",
+  "base_canary_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1q/configs/immediate_handoff_paced_pressure_canary_single_4090_v2.json",
+  "measurement_overrides": {
+    "repeats": 12,
+    "expected_trials": 216,
+    "seed": 2026073201
+  },
+  "additional_frozen_files": {
+    "paced_pressure_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1q/configs/immediate_handoff_paced_pressure_canary_single_4090_v2.json", "sha256": "e73b9d713c23ea923c57bf46f50f46e125c95bf91a2402a8880fef3002a51cc1"},
+    "paced_pressure_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1q/e1q_20260730_qwen3_8b_single_4090_immediate_handoff_paced_pressure_v2/summary/result.json", "sha256": "fd03a0c9204f79892507a63631f001b4c2317df32dd2acf233fda52897e1c945"},
+    "paced_pressure_trials": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1q/e1q_20260730_qwen3_8b_single_4090_immediate_handoff_paced_pressure_v2/raw/trials.jsonl", "sha256": "85765a4eb78d08616d2072fd9d0acabf41c6d382213a245ec28b1f9ccf96f1b6"}
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073202,
+    "interval": 0.90,
+    "resampling_unit": "same_action_workflow_repeat_pair"
+  },
+  "gates": {
+    "expected_same_action_pairs": 72,
+    "min_token_agreement_fraction": 0.80,
+    "max_abs_mean_computed_token_difference": 64.0,
+    "max_abs_computed_token_ci_bound": 256.0,
+    "max_abs_jct_ci_bound_ms": 10.0,
+    "max_p95_load_to_tool_start_ms": 5.0
+  },
+  "claim_boundary": [
+    "E1r tests measurement equivalence of identical gated and control actions on the six fixed diagnostic workflows.",
+    "Twelve cyclic repeats yield seventy-two same-action pairs and 216 physical trials.",
+    "The gates were frozen after E1q v2 and before E1r execution.",
+    "Pairwise token agreement is a sanity floor; mean token and JCT bias intervals are the primary measurement-reliability endpoints.",
+    "The equivalence claim is limited to these workflows, Qwen3-8B, one RTX 4090, and the paced local-pressure harness.",
+    "Policy performance remains descriptive and a new independent workflow sample is required for a benefit claim."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "ml_ttl_e1r_measurement_reliability_config_v1",
+  "experiment_id": "e1r_powered_immediate_handoff_measurement_reliability",
+  "run_id": "e1r_20260730_qwen3_8b_single_4090_powered_measurement_reliability_v2",
+  "mode": "powered_immediate_handoff_measurement_reliability",
+  "base_canary_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1q/configs/immediate_handoff_paced_pressure_canary_single_4090_v2.json",
+  "measurement_overrides": {
+    "repeats": 15,
+    "expected_trials": 270,
+    "seed": 2026073211
+  },
+  "additional_frozen_files": {
+    "paced_pressure_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1q/configs/immediate_handoff_paced_pressure_canary_single_4090_v2.json", "sha256": "e73b9d713c23ea923c57bf46f50f46e125c95bf91a2402a8880fef3002a51cc1"},
+    "reliability_v1_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1r/configs/measurement_reliability_single_4090_v1.json", "sha256": "06fea30aaff0eb1d91dd46773de3e659c0968ff478551f082ff8013a3e5b6837"},
+    "reliability_v1_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1r/e1r_20260730_qwen3_8b_single_4090_measurement_reliability_v1/summary/result.json", "sha256": "0ab967f4be2cb5cb8424ec78b371722869a77334744c4e66f675a538bd5c4393"},
+    "reliability_v1_trials": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1r/e1r_20260730_qwen3_8b_single_4090_measurement_reliability_v1/raw/trials.jsonl", "sha256": "a821a9af2f993c7d6ff7042a4512d9d98a562ceec6e3cd3bdc349b57de1410cc"}
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073212,
+    "interval": 0.90,
+    "resampling_unit": "same_action_workflow_repeat_pair"
+  },
+  "gates": {
+    "expected_same_action_pairs": 90,
+    "min_token_agreement_fraction": 0.80,
+    "max_abs_mean_computed_token_difference": 64.0,
+    "max_abs_computed_token_ci_bound": 256.0,
+    "max_abs_jct_ci_bound_ms": 10.0,
+    "max_p95_load_to_tool_start_ms": 5.0
+  },
+  "claim_boundary": [
+    "E1r v2 is a one-shot powered measurement-equivalence replication after the 72-pair interval was marginally wider than ten milliseconds.",
+    "The sample size of ninety pairs follows a conservative normal approximation using the frozen E1r v1 JCT standard deviation of 40.37 ms and expected bias of 3 ms.",
+    "Fifteen cyclic repeats yield ninety same-action pairs and 270 physical trials.",
+    "All equivalence thresholds, workflows, pressure timing, model, and cache geometry remain unchanged.",
+    "A second HOLD ends sample expansion on this harness and routes work to admission telemetry and stochastic mixed-effects modeling.",
+    "A PASS validates measurement only; policy performance still requires a fresh independent workflow sample."
+  ]
+}

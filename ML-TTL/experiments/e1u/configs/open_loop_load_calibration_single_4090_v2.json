@@ -1,0 +1,45 @@
+{
+  "schema_version": "ml_ttl_e1u_load_calibration_config_v2",
+  "parent_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1u/configs/open_loop_load_calibration_single_4090_v1.json",
+  "run_id": "e1u0_20260731_qwen3_8b_single_4090_load_calibration_v2",
+  "additional_frozen_files": {
+    "current_adapter": {
+      "path": "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py",
+      "sha256": "bea1701474693948f3be24c0d502b6e0bebdb8af98e7937c7e887edcbee94136"
+    },
+    "current_block_pool": {
+      "path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py",
+      "sha256": "22b6b371889964bb768ec095a76601dd64171e8a821e00f392b812a343edcbb1"
+    },
+    "current_kv_manager": {
+      "path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/kv_cache_manager.py",
+      "sha256": "2f77010d1a880ca566618da258679aac141a2d521540efd164071074befc61dd"
+    },
+    "e1u0_v1_result": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/e1u0_20260731_qwen3_8b_single_4090_load_calibration_v1/summary/result.json",
+      "sha256": "02ccc5eaefa1958fedad9dff73c9bccb4a0f6b174ab12aa4d886e1d5afba779a"
+    }
+  },
+  "measurement": {
+    "load_levels": [
+      {"name": "rate_1p0", "interarrival_ms": 1000.0},
+      {"name": "rate_1p6", "interarrival_ms": 625.0},
+      {"name": "rate_2p1", "interarrival_ms": 476.1904761904762},
+      {"name": "rate_2p5", "interarrival_ms": 400.0},
+      {"name": "rate_3p3", "interarrival_ms": 303.03030303030306},
+      {"name": "rate_3p8", "interarrival_ms": 263.1578947368421}
+    ],
+    "expected_sessions": 24,
+    "expected_workflow_runs": 360
+  },
+  "claim_boundary": [
+    "E1u-0 v2 is a load-grid extension prompted by v1 missing only the frozen overload-ratio gate.",
+    "The v1 configuration and HOLD result remain immutable and are frozen inputs to v2.",
+    "The only load-grid addition is 3.8 offered workflows/s; no policy parameter is changed.",
+    "E1u-0 calibrates open-loop load and cannot support a policy-performance claim.",
+    "The fifteen development workflows exclude every E1p and E1t physical workflow.",
+    "The four frozen arms bracket policy-dependent capacity but are not compared for superiority.",
+    "The three next-stage load regimes are selected by a frozen mechanical capacity rule.",
+    "Adaptive lease and contextual ML remain unevaluated until a separate oracle gate."
+  ]
+}

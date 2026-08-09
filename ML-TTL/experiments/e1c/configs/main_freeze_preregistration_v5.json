@@ -1,0 +1,109 @@
+{
+  "schema_version": "ml_ttl_e1c_main_preregistration_v5",
+  "preregistration_id": "e1c_20260729_main_freeze_preregistration_v5",
+  "registered_date": "2026-07-29",
+  "registered_phase": "after_main_s00_failed_before_workload",
+  "registered_context": "after_main_s00_failed_before_workload_and_before_retry1",
+  "seen_decision": "MAIN_180",
+  "latency_or_benefit_values_seen": false,
+  "scientific_design_changed": false,
+  "artifact_admissibility_changed": true,
+  "outcome_fields_used_for_amendment": false,
+  "allowed_promotion_branches": [
+    "MAIN_180",
+    "MAIN_225"
+  ],
+  "amends_preregistration": {
+    "path": "experiments/e1c/configs/main_freeze_preregistration_v4.json",
+    "sha256": "c5ecc062bb5503a99c0265a88b2fbe1374aa98eee450473eae6d0bc44a5cceb6"
+  },
+  "mechanical_amendment": {
+    "revision": "main s00 pre-workload retry1 identity substitution",
+    "retry_shard_index": 0,
+    "allowed_shared_config_differences": [
+      "selection.freeze_spec_sha256",
+      "selection.selection_manifest"
+    ],
+    "allowed_s00_config_differences": [
+      "run_id",
+      "source_id",
+      "selection.freeze_spec_sha256",
+      "selection.selection_manifest"
+    ],
+    "scientific_design_changed": false,
+    "artifact_admissibility_changed": true,
+    "outcome_fields_used_for_amendment": false,
+    "selection_payload_changed": false
+  },
+  "observed_main_s00_failure": {
+    "run_id": "e1c_20260728_main180_s00_qwen3_8b_single_4090_v3",
+    "status_path": "results/e1c/e1c_20260728_main180_s00_qwen3_8b_single_4090_v3/summary/status.json",
+    "status_sha256": "77c18b745432498ca703aa3e9557ebfa721023627749f8d34f0491462dc528ac",
+    "preflight_path": "results/e1c/e1c_20260728_main180_s00_qwen3_8b_single_4090_v3/summary/preflight.json",
+    "preflight_sha256": "e974083d31f20d0d48cde6f6f44870a6235bd3cabe80b32947c658ac290fe454",
+    "manifest_path": "results/e1c/e1c_20260728_main180_s00_qwen3_8b_single_4090_v3/hashes/MANIFEST.json",
+    "manifest_sha256": "40e33b5112df83a8c32a249d4439c494898477059fe63ac84628b7d5364f1ccc",
+    "workload_started": false
+  },
+  "base_main_freeze": {
+    "selection_manifest_path": "experiments/e1c/configs/main_20260729_v4/selection_manifest.json",
+    "selection_manifest_sha256": "216016e1f2e85fa6a0ce21708b09ccf6ad236304282bbcfb8c6eb04633a298f4",
+    "selection_sidecar_path": "experiments/e1c/configs/main_20260729_v4/selection_manifest.sha256",
+    "selection_sidecar_sha256": "5acd9515c06b8ca52b2f7c764f8cb583ff5a4af2ee62144aaf0993278163987a"
+  },
+  "frozen_files": [
+    {
+      "role": "freeze_spec",
+      "path": "experiments/e1c/configs/main_freeze_spec_v5.json",
+      "sha256": "ccfb3e72280395a6f6cacbfc00a8b68a7b3d7945f4669c3f88ba11b7f7560f41"
+    },
+    {
+      "role": "generator_module",
+      "path": "src/ml_ttl/e1c_main_freeze.py",
+      "sha256": "8ec5ffef6ca75df6024b94fd8d02fc4d99a5a27d8e7c0f99edc852f263c77cfc"
+    },
+    {
+      "role": "generator_cli",
+      "path": "experiments/e1c/freeze_main.py",
+      "sha256": "3feac892f4de1fe0bcf50f239160eabbc007102bb3bb402bb7296e4027d04b5f"
+    },
+    {
+      "role": "promotion_module",
+      "path": "src/ml_ttl/e1c_promotion.py",
+      "sha256": "c10fd3e3b4dea0db4ebb0cc665875246b897e9dee8e569e29f6262988f769fe2"
+    },
+    {
+      "role": "collector_module",
+      "path": "src/ml_ttl/e1c_collection.py",
+      "sha256": "4330c363e1e29fdea4a881b05be9b929d63006489ae7bf9ef7baffa812c660e7"
+    },
+    {
+      "role": "trace_module",
+      "path": "src/ml_ttl/e1_trace.py",
+      "sha256": "f0e924a8be461987a2cddea40e3517cc68c17bf02ba5e6df848549793b23ff90"
+    },
+    {
+      "role": "evaluator_module",
+      "path": "src/ml_ttl/e1_predictability.py",
+      "sha256": "c2238ef5fca437897d522b26e55f463b144aa54852be1777f88f225fcc7237c0"
+    },
+    {
+      "role": "agent_config",
+      "path": "experiments/e1c/configs/agents/swebench_qwen3_nothink_obs2k_v3.yaml",
+      "sha256": "d8f377bce75ff7ca67a5f83ed839843bd2c6b5f38fa002f6310c77f3769054e5"
+    },
+    {
+      "role": "protocol_document",
+      "path": "docs/e1/E1C_MAIN_FREEZE.md",
+      "sha256": "b8a7789ba9fd2d12c65354b5d69e99035f6a8e490a950c25faf68701be0687ef"
+    }
+  ],
+  "scientific_boundary": [
+    "The v5 amendment changes only admissible execution identity for main shard s00 after a pre-workload collection failure.",
+    "The failed s00 status, preflight, manifest, every manifest output, and absence of server, workload, canonical, and trajectory artifacts are verified.",
+    "The v4 selection payload canonical JSON and SHA256, task identities, order, planned splits, DGP, runtime, server, agent, and integrity remain unchanged.",
+    "Shards s01 through s17 may change only selection-manifest and freeze-spec provenance fields; s00 additionally changes filename, run_id, and source_id to retry1.",
+    "Task outcomes, latency values, TTL benefit labels, and predictive metrics were not used for this amendment.",
+    "Collection integrity alone does not establish ML predictive gain; the frozen E1 offline evaluation remains required."
+  ]
+}

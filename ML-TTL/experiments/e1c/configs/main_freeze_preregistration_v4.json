@@ -1,0 +1,93 @@
+{
+  "schema_version": "ml_ttl_e1c_main_preregistration_v4",
+  "preregistration_id": "e1c_20260729_main_freeze_preregistration_v4",
+  "registered_date": "2026-07-29",
+  "registered_phase": "after_pilot_promotion",
+  "registered_context": "after_retry2_promotion_before_main_selection_materialization",
+  "seen_decision": "MAIN_180",
+  "latency_or_benefit_values_seen": false,
+  "scientific_design_changed": false,
+  "artifact_admissibility_changed": true,
+  "outcome_fields_used_for_amendment": false,
+  "allowed_promotion_branches": [
+    "MAIN_180",
+    "MAIN_225"
+  ],
+  "amends_preregistration": {
+    "path": "experiments/e1c/configs/main_freeze_preregistration_v3.json",
+    "sha256": "e619c4ff63be3e5c312ad45f9c9dbef3e3ba033dbe3c485e7d1a9bb46d1717bc"
+  },
+  "mechanical_amendment": {
+    "revision": "pilot b1 successful retry2 identity substitution",
+    "pilot_config_index": 1,
+    "allowed_config_field_differences": [
+      "run_id",
+      "source_id"
+    ],
+    "scientific_design_changed": false,
+    "artifact_admissibility_changed": true,
+    "outcome_fields_used_for_amendment": false,
+    "selection_payload_changed": false
+  },
+  "observed_promotion": {
+    "path": "results/e1c/e1c_20260728_pilot_promotion_qwen3_8b_single_4090_v3.json",
+    "sha256": "4d73217133be0ff84f733ba65bebf09f54bcdfb018101ed45f1c5dbcc780431e",
+    "decision": "MAIN_180",
+    "latency_or_benefit_values_consumed": false
+  },
+  "frozen_files": [
+    {
+      "role": "freeze_spec",
+      "path": "experiments/e1c/configs/main_freeze_spec_v4.json",
+      "sha256": "306c3aa3c5d9cffc42265c14adc6df6edbb43a5a73e94e2a73eb8cffaf7850f7"
+    },
+    {
+      "role": "generator_module",
+      "path": "src/ml_ttl/e1c_main_freeze.py",
+      "sha256": "95cb869a616c3128f4d579578cc34a0230d25ab3b86368d3879f293ff01ecda3"
+    },
+    {
+      "role": "generator_cli",
+      "path": "experiments/e1c/freeze_main.py",
+      "sha256": "3feac892f4de1fe0bcf50f239160eabbc007102bb3bb402bb7296e4027d04b5f"
+    },
+    {
+      "role": "promotion_module",
+      "path": "src/ml_ttl/e1c_promotion.py",
+      "sha256": "c10fd3e3b4dea0db4ebb0cc665875246b897e9dee8e569e29f6262988f769fe2"
+    },
+    {
+      "role": "collector_module",
+      "path": "src/ml_ttl/e1c_collection.py",
+      "sha256": "4330c363e1e29fdea4a881b05be9b929d63006489ae7bf9ef7baffa812c660e7"
+    },
+    {
+      "role": "trace_module",
+      "path": "src/ml_ttl/e1_trace.py",
+      "sha256": "f0e924a8be461987a2cddea40e3517cc68c17bf02ba5e6df848549793b23ff90"
+    },
+    {
+      "role": "evaluator_module",
+      "path": "src/ml_ttl/e1_predictability.py",
+      "sha256": "c2238ef5fca437897d522b26e55f463b144aa54852be1777f88f225fcc7237c0"
+    },
+    {
+      "role": "agent_config",
+      "path": "experiments/e1c/configs/agents/swebench_qwen3_nothink_obs2k_v3.yaml",
+      "sha256": "d8f377bce75ff7ca67a5f83ed839843bd2c6b5f38fa002f6310c77f3769054e5"
+    },
+    {
+      "role": "protocol_document",
+      "path": "docs/e1/E1C_MAIN_FREEZE.md",
+      "sha256": "580609221f9b46e6722346899c14f4e9c823b2c7163efddc2ce888eeca234a6c"
+    }
+  ],
+  "scientific_boundary": [
+    "The v4 amendment changes admissible pilot b1 evidence only from the failed original identity to the successful immutable retry2 identity.",
+    "The original and retry1 attempts are hash-bound collection failures with no canonical or trajectory files.",
+    "The original, retry1, and retry2 configs differ only in run_id and source_id.",
+    "The blinded promotion decision MAIN_180 was known when v4 was recorded; latency, TTL benefit, prediction, and task outcome fields were not used.",
+    "The v3 selection contract, both branch payload hashes, DGP, task exclusions, planned splits, shards, and output naming remain unchanged.",
+    "Collection integrity alone does not establish ML predictive gain; the preregistered E1 offline evaluation remains required."
+  ]
+}

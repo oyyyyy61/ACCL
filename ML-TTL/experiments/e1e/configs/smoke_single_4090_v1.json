@@ -1,0 +1,43 @@
+{
+  "schema_version": "ml_ttl_e1e_capacity_cost_config_v1",
+  "experiment_id": "e1e_capacity_opportunity_cost",
+  "run_id": "e1e_20260730_qwen3_8b_single_4090_lru_smoke_v1",
+  "mode": "smoke",
+  "model": {
+    "path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "tokenizer_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B"
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "block_size": 16,
+    "max_model_len": 1152,
+    "max_num_batched_tokens": 1152,
+    "gpu_memory_utilization": 0.82,
+    "num_gpu_blocks_override": 256
+  },
+  "measurement": {
+    "object_tokens": 1024,
+    "probe_suffix_tokens": 32,
+    "pressure_levels": [
+      {"id": "low", "prefix_count": 1},
+      {"id": "boundary", "prefix_count": 3},
+      {"id": "overload", "prefix_count": 5}
+    ],
+    "repeats": 2,
+    "seed": 20260730
+  },
+  "gates": {
+    "min_hit_fraction": 0.9,
+    "max_miss_cached_tokens": 0,
+    "min_boundary_effect_ms": 40.0,
+    "max_symmetric_net_abs_ms": 20.0
+  },
+  "claim_boundary": [
+    "This smoke run validates an LRU capacity-boundary intervention and cannot support a stable policy-performance claim.",
+    "Recency refresh is a controlled residency-priority proxy; the removed current-vLLM TTL pin runtime is not exercised.",
+    "Target and victim have equal prefix length, so the boundary comparison estimates a symmetric displacement cost.",
+    "The artificial 256-block capacity isolates cache competition and does not represent the full 4090 capacity.",
+    "CPU offload, concurrent request execution, learned TTL selection, and workflow completion time are outside this run."
+  ]
+}
+

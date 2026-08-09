@@ -1,0 +1,1687 @@
+{
+  "checks": {
+    "all_concurrency_levels_realized": false,
+    "concurrency_levels_exact": true,
+    "final_reset_succeeded": true,
+    "initial_reset_succeeded": true,
+    "kv_empty_after_reset": true,
+    "level_continuation_accounting_exact": false,
+    "level_resets_clean": true,
+    "no_workflow_errors": true,
+    "retention_clear_after_reset": true,
+    "scientific_status_clean": true,
+    "six_branch_identities_exact": true,
+    "six_branches_each_level": true,
+    "task_ids_exact": true,
+    "two_tasks_exact": true,
+    "workflow_protocols_passed": false
+  },
+  "command": "/tmp/odr-audit-UhVpM9/venv/bin/python /home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4z_odr_topk_online_value.py --server-url http://127.0.0.1:8100 --protocol-conformance-output /home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_dependency_wait_conformance_20260805.json",
+  "concurrency_runs": [
+    {
+      "branch_count": 6,
+      "concurrency": 1,
+      "continuation_accounting": {
+        "expected_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 12,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 12,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 6
+        },
+        "missing_after_keys": [],
+        "missing_before_keys": [],
+        "observed_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 0,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 0,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 0
+        },
+        "passed": false
+      },
+      "continuation_accounting_exact": false,
+      "observed_peak_live_branches": 1,
+      "request_interval_peak": 0,
+      "reset_state_clean": true,
+      "reset_succeeded": true,
+      "wall_ms": 41.834361
+    },
+    {
+      "branch_count": 6,
+      "concurrency": 2,
+      "continuation_accounting": {
+        "expected_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 12,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 12,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 6
+        },
+        "missing_after_keys": [],
+        "missing_before_keys": [],
+        "observed_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 0,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 0,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 0
+        },
+        "passed": false
+      },
+      "continuation_accounting_exact": false,
+      "observed_peak_live_branches": 2,
+      "request_interval_peak": 0,
+      "reset_state_clean": true,
+      "reset_succeeded": true,
+      "wall_ms": 41.401407
+    },
+    {
+      "branch_count": 6,
+      "concurrency": 3,
+      "continuation_accounting": {
+        "expected_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 12,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 12,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 6
+        },
+        "missing_after_keys": [],
+        "missing_before_keys": [],
+        "observed_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 0,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 0,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 0
+        },
+        "passed": false
+      },
+      "continuation_accounting_exact": false,
+      "observed_peak_live_branches": 3,
+      "request_interval_peak": 0,
+      "reset_state_clean": true,
+      "reset_succeeded": true,
+      "wall_ms": 34.121336
+    },
+    {
+      "branch_count": 6,
+      "concurrency": 6,
+      "continuation_accounting": {
+        "expected_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 12,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 12,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 6
+        },
+        "missing_after_keys": [],
+        "missing_before_keys": [],
+        "observed_deltas": {
+          "hard_arrival_event_latched": 0,
+          "hard_arrival_event_late": 0,
+          "hard_arrival_event_on_time": 0,
+          "hard_continuation_critical_pending_updates": 0,
+          "hard_continuation_pending_late_updates": 0,
+          "hard_continuation_pending_updates": 0,
+          "hard_continuation_state_missing": 0,
+          "hard_continuation_terminal_updates": 0
+        },
+        "passed": false
+      },
+      "continuation_accounting_exact": false,
+      "observed_peak_live_branches": 6,
+      "request_interval_peak": 0,
+      "reset_state_clean": true,
+      "reset_succeeded": true,
+      "wall_ms": 32.474811
+    }
+  ],
+  "config": {
+    "allowed_parent_terminal_reasons": [
+      "arrival_admitted",
+      "deadline_expired"
+    ],
+    "arrival_cap_ms": 5000.0,
+    "brief_max_tokens": 512,
+    "expected_executed_tool_sequence": [
+      "frozen_search",
+      "think_tool"
+    ],
+    "expected_level_continuation_counter_deltas": {
+      "hard_arrival_event_latched": 0,
+      "hard_arrival_event_late": 0,
+      "hard_arrival_event_on_time": 12,
+      "hard_continuation_critical_pending_updates": 0,
+      "hard_continuation_pending_late_updates": 0,
+      "hard_continuation_pending_updates": 12,
+      "hard_continuation_state_missing": 0,
+      "hard_continuation_terminal_updates": 6
+    },
+    "expected_researcher_model_sequence": [
+      [
+        "frozen_search"
+      ],
+      [
+        "think_tool"
+      ],
+      [
+        "frozen_fetch"
+      ]
+    ],
+    "expected_supervisor_sequence": [
+      [
+        "think_tool"
+      ],
+      [
+        "ConductResearch",
+        "ConductResearch",
+        "ConductResearch"
+      ]
+    ],
+    "frozen_mcp_search_scorer_version": "field_coverage_lexical_v1",
+    "frozen_mcp_snapshot_id": "odr-canary-20260803-v2",
+    "minimum_search_top1_margin": 0.05,
+    "model_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "node_request_overrides": {
+      "compress_research": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "final_report_generation": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "p4z_pressure": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "max_tokens": 1
+      },
+      "researcher": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "max_tokens": 224
+      },
+      "supervisor": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "max_tokens": 512
+      },
+      "write_research_brief": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "max_tokens": 512
+      }
+    },
+    "odr_commit": "d337ae32ed4ff8f4c6fbe192ba3bf1b2d6610799",
+    "prefill_reuse_min_fraction": 0.5,
+    "protocol_concurrency_levels": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "researcher_max_tokens": 224,
+    "researcher_tool_choice": "required",
+    "researcher_tool_choice_mode": "required_all_researcher_turns",
+    "researcher_ttl_ms": 15000.0,
+    "seed": 23,
+    "server_protocol": {
+      "default_enable_thinking": false,
+      "reasoning_parser": "qwen3",
+      "structured_output_backend": "xgrammar",
+      "tool_call_parser": "hermes"
+    },
+    "server_url": "http://127.0.0.1:8100",
+    "staging_path": "two_formal_probe_graph_reinvocations_then_prefetch_model_turn",
+    "stop_boundary": "before_frozen_fetch_tool_execution",
+    "supervisor_max_tokens": 512,
+    "supervisor_suffix_sha256": "48cd23c96a45b1b4b918eacb00ed937920bcfd26c9ff07fd930b84f8393129f1",
+    "supervisor_ttl_ms": 60000.0,
+    "task_ids": [
+      "grid-long-duration",
+      "semiconductor-leading-edge"
+    ],
+    "task_specs_sha256": "bab3fe4b7560c06766d5cd577d20ac34856ea6fc63060a911c1d745218f6e9c9"
+  },
+  "elapsed_s": 16.146946,
+  "final_state": {
+    "free_blocks": 511,
+    "total_blocks": 511,
+    "used_blocks": 0
+  },
+  "finished_at": "2026-08-05T05:21:53.430459+00:00",
+  "initial_state": {
+    "free_blocks": 511,
+    "total_blocks": 511,
+    "used_blocks": 0
+  },
+  "passed": false,
+  "phase": "p4z-odr-top1-observe-v6:protocol-conformance",
+  "researcher_output_budget": {
+    "boundary_hit_count": 0,
+    "boundary_hits": [],
+    "cap_tokens": 224,
+    "min_output_headroom_tokens": 224,
+    "status": "CLEAR"
+  },
+  "rows": [
+    {
+      "branch_program_ids": [
+        "protocol:grid-long-duration:branch:4cde6463cf57",
+        "protocol:grid-long-duration:branch:f28721e30901",
+        "protocol:grid-long-duration:branch:05308c8837bc"
+      ],
+      "checks": {
+        "brief_finish_stop": true,
+        "brief_nonempty": true,
+        "brief_within_cap": true,
+        "candidate_identity_unique": true,
+        "candidate_mapping_clean": true,
+        "candidate_order_exact": true,
+        "no_llm_errors": true,
+        "pressure_untouched": true,
+        "prompt_tokens_exact": true,
+        "request_no_think_exact": true,
+        "request_topology_exact": false,
+        "researcher_concurrency_levels_exact": true,
+        "researcher_full_sequence_passed": false,
+        "supervisor_cap_exact": true,
+        "supervisor_finish_tool_calls": true,
+        "supervisor_sequence_exact": true
+      },
+      "error": null,
+      "errors": [],
+      "passed": false,
+      "planner_ranks": [
+        0,
+        1,
+        2
+      ],
+      "rank_error": null,
+      "request_count": 3,
+      "request_nodes": {
+        "supervisor": 2,
+        "write_research_brief": 1
+      },
+      "research_brief_chars": 920,
+      "research_brief_sha256": "1d9bc486b07d2127b5f6cec0763d349518d32674a574445dadea4b06548bf9e2",
+      "research_topics": [
+        "A comprehensive evaluation of flow batteries for an 8-12 hour grid-storage deployment, focusing on low fire risk, long cycle life, project economics, technical specifications, safety records, cost structures, scalability, and any other essential dimensions for comparison.",
+        "A comprehensive evaluation of lithium-ion batteries for an 8-12 hour grid-storage deployment, focusing on low fire risk, long cycle life, project economics, technical specifications, safety records, cost structures, scalability, and any other essential dimensions for comparison.",
+        "A comprehensive evaluation of sodium-ion batteries for an 8-12 hour grid-storage deployment, focusing on low fire risk, long cycle life, project economics, technical specifications, safety records, cost structures, scalability, and any other essential dimensions for comparison."
+      ],
+      "researcher_runs": [
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c1-grid-long-duration:branch:4cde6463cf57",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c1-grid-long-duration:branch:f28721e30901",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c1-grid-long-duration:branch:05308c8837bc",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 1,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 1,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 41.834361
+        },
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c2-grid-long-duration:branch:4cde6463cf57",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c2-grid-long-duration:branch:f28721e30901",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c2-grid-long-duration:branch:05308c8837bc",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 2,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 2,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 41.401407
+        },
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c3-grid-long-duration:branch:4cde6463cf57",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c3-grid-long-duration:branch:f28721e30901",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c3-grid-long-duration:branch:05308c8837bc",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 3,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 3,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 34.121336
+        },
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c6-grid-long-duration:branch:4cde6463cf57",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c6-grid-long-duration:branch:f28721e30901",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c6-grid-long-duration:branch:05308c8837bc",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 6,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 6,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 32.474811
+        }
+      ],
+      "supervisor_turns": [
+        {
+          "finish_reason": "tool_calls",
+          "output_tokens": 168,
+          "tool_names": [
+            "think_tool"
+          ],
+          "turn_index": 0
+        },
+        {
+          "finish_reason": "tool_calls",
+          "output_tokens": 215,
+          "tool_names": [
+            "ConductResearch",
+            "ConductResearch",
+            "ConductResearch"
+          ],
+          "turn_index": 1
+        }
+      ],
+      "task_id": "grid-long-duration",
+      "wall_ms": 12132.593072
+    },
+    {
+      "branch_program_ids": [
+        "protocol:semiconductor-leading-edge:branch:9c99ebbaf61f",
+        "protocol:semiconductor-leading-edge:branch:5b45edb57e21",
+        "protocol:semiconductor-leading-edge:branch:d577cf4b6d1f"
+      ],
+      "checks": {
+        "brief_finish_stop": true,
+        "brief_nonempty": true,
+        "brief_within_cap": true,
+        "candidate_identity_unique": true,
+        "candidate_mapping_clean": true,
+        "candidate_order_exact": true,
+        "no_llm_errors": true,
+        "pressure_untouched": true,
+        "prompt_tokens_exact": true,
+        "request_no_think_exact": true,
+        "request_topology_exact": false,
+        "researcher_concurrency_levels_exact": true,
+        "researcher_full_sequence_passed": false,
+        "supervisor_cap_exact": true,
+        "supervisor_finish_tool_calls": true,
+        "supervisor_sequence_exact": true
+      },
+      "error": null,
+      "errors": [],
+      "passed": false,
+      "planner_ranks": [
+        0,
+        1,
+        2
+      ],
+      "rank_error": null,
+      "request_count": 3,
+      "request_nodes": {
+        "supervisor": 2,
+        "write_research_brief": 1
+      },
+      "research_brief_chars": 888,
+      "research_brief_sha256": "497af689af4aaec3c51608c5f6e92c34b6d78be8618f37b436c6f4b37efd8223",
+      "research_topics": [
+        "As an individual conducting an equal-budget probe, I am evaluating the semiconductor strategy of China with a focus on four key dimensions: leading-edge tool constraints, upstream equipment and materials, supply-chain resilience, and implementation risk. I want the research to be as detailed and specific as possible, including all the mentioned attributes. If there are any unstated but necessary dimensions, they should be treated as open-ended and not assumed. I will use the first-person perspective in the research question and ensure that all sources are prioritized as per the guidelines, with a preference for official or primary sources where applicable.",
+        "As an individual conducting an equal-budget probe, I am evaluating the semiconductor strategy of the United States with a focus on four key dimensions: leading-edge tool constraints, upstream equipment and materials, supply-chain resilience, and implementation risk. I want the research to be as detailed and specific as possible, including all the mentioned attributes. If there are any unstated but necessary dimensions, they should be treated as open-ended and not assumed. I will use the first-person perspective in the research question and ensure that all sources are prioritized as per the guidelines, with a preference for official or primary sources where applicable.",
+        "As an individual conducting an equal-budget probe, I am evaluating the semiconductor strategy of the European Union with a focus on four key dimensions: leading-edge tool constraints, upstream equipment and materials, supply-chain resilience, and implementation risk. I want the research to be as detailed and specific as possible, including all the mentioned attributes. If there are any unstated but necessary dimensions, they should be treated as open-ended and not assumed. I will use the first-person perspective in the research question and ensure that all sources are prioritized as per the guidelines, with a preference for official or primary sources where applicable."
+      ],
+      "researcher_runs": [
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c1-semiconductor-leading-edge:branch:9c99ebbaf61f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c1-semiconductor-leading-edge:branch:5b45edb57e21",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c1-semiconductor-leading-edge:branch:d577cf4b6d1f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 1,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 1,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 41.834361
+        },
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c2-semiconductor-leading-edge:branch:9c99ebbaf61f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c2-semiconductor-leading-edge:branch:5b45edb57e21",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c2-semiconductor-leading-edge:branch:d577cf4b6d1f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 2,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 2,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 41.401407
+        },
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c3-semiconductor-leading-edge:branch:9c99ebbaf61f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c3-semiconductor-leading-edge:branch:5b45edb57e21",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c3-semiconductor-leading-edge:branch:d577cf4b6d1f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 3,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 3,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 34.121336
+        },
+        {
+          "boundary_hit_count": 0,
+          "branch_errors": [
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            },
+            {
+              "exception_type": "RuntimeError",
+              "message": "researcher required-tool request lacks staged tools: ['ResearchComplete', 'think_tool']"
+            }
+          ],
+          "branches": [
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 0,
+              "program_id": "p4z-v6-protocol-c6-semiconductor-leading-edge:branch:9c99ebbaf61f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 1,
+              "program_id": "p4z-v6-protocol-c6-semiconductor-leading-edge:branch:5b45edb57e21",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            },
+            {
+              "ai_tool_sequence": [],
+              "executed_tool_sequence": [],
+              "expected_doc_id": "",
+              "fetch_call_emitted": false,
+              "fetch_doc_id": "",
+              "fetch_target_matches_search_top1": false,
+              "fetch_tool_executed": false,
+              "parse_error": "",
+              "planner_rank": 2,
+              "program_id": "p4z-v6-protocol-c6-semiconductor-leading-edge:branch:d577cf4b6d1f",
+              "request_tool_choices": [],
+              "request_tool_sequence": [],
+              "request_turn_indices": [],
+              "search_query": "",
+              "search_query_planner_rank": -1,
+              "search_ranking": [],
+              "search_scorer_version": "",
+              "search_snapshot_id": "",
+              "search_top1_margin": -1.0,
+              "search_top_doc_id": ""
+            }
+          ],
+          "checks": {
+            "branch_transcripts_parse": false,
+            "configured_client_concurrency_realized": true,
+            "configured_request_overlap_realized": false,
+            "confirmed_pending_updates_exact": false,
+            "continuation_identity_and_reuse_passed": false,
+            "executed_tool_sequence_exact": false,
+            "fetch_targets_search_top1": false,
+            "fetch_tools_not_executed": true,
+            "finish_reasons_tool_calls": false,
+            "formal_lease_contract_exact": false,
+            "model_tool_sequence_exact": false,
+            "no_branch_errors": false,
+            "no_llm_errors": true,
+            "outputs_positive_and_within_cap": false,
+            "pending_ack_precedes_child_submit": false,
+            "planner_ranks_exact": true,
+            "request_topology_exact": false,
+            "request_turns_exact": false,
+            "researcher_cap_exact": false,
+            "researcher_tool_choice_exact": false,
+            "search_provenance_exact": false,
+            "search_queries_candidate_exact": false,
+            "search_top1_expected_candidate_docs": true,
+            "search_top1_margin_sufficient": false,
+            "three_branches_exact": true
+          },
+          "concurrency": 6,
+          "confirmed_pending_update_count": 0,
+          "continuation_evidence": {
+            "all_parent_leases_released_at_admission": false,
+            "allowed_parent_terminal_reasons": [
+              "arrival_admitted",
+              "deadline_expired"
+            ],
+            "arrival_admitted_edge_count": 0,
+            "bounded_expiry_edge_count": 0,
+            "branches": [],
+            "checks": {
+              "continuation_prefix_majority_reused": false,
+              "continuations_admitted_once": false,
+              "parent_leases_have_exact_bounded_disposition": false,
+              "three_programs_exact": false,
+              "two_continuations_per_program": false
+            },
+            "minimum_reuse_fraction": 0.5,
+            "passed": false
+          },
+          "errors": [],
+          "max_output_tokens": 0,
+          "min_output_headroom_tokens": 224,
+          "missing_confirmed_pending_rows": [],
+          "observed_peak_live_branches": 6,
+          "output_budget": {
+            "all_outputs_positive_and_within_cap": false,
+            "boundary_hit_count": 0,
+            "boundary_hits": [],
+            "cap_tokens": 224,
+            "max_output_tokens": 0,
+            "min_output_headroom_tokens": 224,
+            "outside_cap_count": 0,
+            "status": "CLEAR"
+          },
+          "passed": false,
+          "request_count": 0,
+          "request_interval_peak": 0,
+          "request_nodes": {},
+          "stop_boundary": "before_frozen_fetch_tool_execution",
+          "wall_ms": 32.474811
+        }
+      ],
+      "supervisor_turns": [
+        {
+          "finish_reason": "tool_calls",
+          "output_tokens": 141,
+          "tool_names": [
+            "think_tool"
+          ],
+          "turn_index": 0
+        },
+        {
+          "finish_reason": "tool_calls",
+          "output_tokens": 421,
+          "tool_names": [
+            "ConductResearch",
+            "ConductResearch",
+            "ConductResearch"
+          ],
+          "turn_index": 1
+        }
+      ],
+      "task_id": "semiconductor-leading-edge",
+      "wall_ms": 15403.858156
+    }
+  ],
+  "run_id": "p4z_20260804_qwen3_8b_single_4090_odr_top1_observe_v6:protocol-conformance",
+  "schema_version": "ml_ttl_p4z_protocol_conformance_v6_4",
+  "source_hashes": {
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/entrypoints/openai/chat_completion/serving.py": "6083723e3509a9a09ed6509151ab2beb3f6cbbe543548de0b26a74f72f15d1f5",
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py": "14107afa7dd503a5c451afa9b2f616b5cdfca62ef89c0ea5bba91b8ef9328196",
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/request.py": "95bac51b5ec041908a7e537dcc4ff23da82798443e77bcf4f104b5080f90d5a0",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/p4z_odr_arrival_trace_v1.json": "5f80b0ff1fbd14ed24a1179fd2b42ad25b4e19e184829965a2f5f20baf2710ca",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/accl_control_middleware.py": "47b2c6ff9b9333daeb9d7cd37436968c188384177bd624b6f08ec3f4a1d7014f",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4v_odr_accl_canary.py": "c0e2e8928cef408f4438158dd4036fe3bb2955b1ff360015e021aac64c883e07",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4w_odr_accl_multiworkflow.py": "d28a0920c76336992a118818df96ff19d8b3c29ba034055a16c4b158995bb227",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4y_physical_online_selector_canary.py": "ac831f67b2e78aa2051b772d8a842028dc447d0e8bf609a4b84ec68628dcd4c0",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4z_odr_topk_online_value.py": "5979e84dd1ffb072d50901fffb9a97698cb491af720fd05e69f5a5e8cbf97703",
+    "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py": "30d5a31750e28f3c40e63e231122f95ee957dab68788d3d48c4723352afe0626",
+    "/tmp/odr-audit-UhVpM9/repo/src/open_deep_research/deep_researcher.py": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
+    "/tmp/odr-frozen-mcp.py": "1ab99ebfcc67ff889e35ba97576b041f94424cdfb1f78ecb32a27c53304a2f96"
+  },
+  "started_at": "2026-08-05T05:21:37.283513+00:00"
+}

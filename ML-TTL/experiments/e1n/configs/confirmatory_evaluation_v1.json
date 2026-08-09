@@ -1,0 +1,39 @@
+{
+  "schema_version": "ml_ttl_e1n_confirmatory_evaluation_config_v1",
+  "experiment_id": "e1n_frozen_gate_confirmatory_evaluation",
+  "run_id": "e1n_20260730_frozen_gate_confirmatory_evaluation_v1",
+  "inputs": {
+    "feature_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1n/configs/confirmatory_feature_view_v1.json",
+    "model_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_reliability_gate_freeze_v1/model/frozen_gate.json",
+    "frozen_files": {
+      "feature_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1n/configs/confirmatory_feature_view_v1.json", "sha256": "54429910e02e8953a8b5068c6af62ffcc922d0f976f3052cbe11bfef5334bad4"},
+      "frozen_gate": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_reliability_gate_freeze_v1/model/frozen_gate.json", "sha256": "1f8b4949d98ae7b73405b38875914646a34f856663b0cd8ab1433de99a21536e"},
+      "freeze_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_reliability_gate_freeze_v1/summary/result.json", "sha256": "12d720b511a79cc859e68f01221bec95eb872b2191e05c19c84818404ef48b20"},
+      "holdout_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/events.jsonl", "sha256": "5da6aa29e56cfc95e7763c66810c49c1606fd49283600c454e1af99d0f07eae6"},
+      "holdout_decisions": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/workflow_decisions.jsonl", "sha256": "47040168aec8c81cf7fd4504e29120de500a9a7b00134e5345f7935ceb35c206"},
+      "holdout_collection_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/summary/result.json", "sha256": "0d0a997ea5d87b65f3df221fab4e88ef0ce9878717ee54e47aefc013631cf519"},
+      "holdout_collection_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1n/configs/confirmatory_collection_v1.json", "sha256": "9a473cb79b814d19fd0e5caecbaf22d355d29687ff6595e2eac04217fc44c372"},
+      "reliability_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1l_action_reliability.py", "sha256": "0b722da4a32f5dc3e6db0b37dbfabc5f391c392cabfac4b6f80bcb66ca6c7cea"}
+    }
+  },
+  "frozen_gates": {
+    "threshold": 0.65,
+    "l2_penalty": 0.001,
+    "scenario_count": 8,
+    "min_positive_scenarios": 7,
+    "min_harmful_recall": 0.65,
+    "min_beneficial_retention": 0.80,
+    "require_positive_cluster_bootstrap_lower_bound": true
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 2026073154
+  },
+  "claim_boundary": [
+    "This evaluation loads frozen A-D model weights and applies threshold 0.65 once to all E-L conflicts.",
+    "No E-L labels enter fitting, feature selection, regularization selection, or threshold selection.",
+    "The primary uncertainty interval resamples complete scenarios as clusters.",
+    "All six preregistered integrity, utility, scenario consistency, recall, and retention gates must pass.",
+    "A pass permits a later physical 4090 A/B and does not establish physical latency or KV benefit."
+  ]
+}

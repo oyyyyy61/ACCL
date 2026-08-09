@@ -1,0 +1,81 @@
+{
+  "schema_version": "ml_ttl_e1i_low_cost_pilot_config_v1",
+  "experiment_id": "e1i_real_ttl_physical_performance_pilot",
+  "run_id": "e1i_20260730_qwen3_8b_single_4090_real_ttl_pilot_v1",
+  "mode": "low_cost_physical_performance_pilot",
+  "model": {
+    "path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "tokenizer_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B"
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "block_size": 16,
+    "max_model_len": 2304,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 18432,
+    "gpu_memory_utilization": 0.82,
+    "num_gpu_blocks_override": 256
+  },
+  "inputs": {
+    "e1h_events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1h/e1h_20260730_frozen_local_search_holdout_v1/raw/events.jsonl",
+    "e1h_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1h/configs/confirmatory_holdout_v1.json",
+    "frozen_files": {
+      "e1h_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1h/e1h_20260730_frozen_local_search_holdout_v1/raw/events.jsonl", "sha256": "fb0d70631090638e5d6b2f852e143991ceff4cffa52eee884de1ccab06fd5d1b"},
+      "e1h_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1h/configs/confirmatory_holdout_v1.json", "sha256": "54c2007fedb5b84fa4c495d17f4e72ace4b749dff3e95d36dff331deac3e8d31"},
+      "e1h_corpus_manifest": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1h/search_corpus_holdout_v1/CORPUS_MANIFEST.json", "sha256": "d881d31d94a1ca14d92eadb029170fd7bed4345651371e4cbeec4ca1c17333ed"},
+      "current_adapter": {"path": "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py", "sha256": "66c1f52b059379f9b694cbeace74e7230ab871000889bb6569e4a74314a6bdd7"},
+      "current_block_pool": {"path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py", "sha256": "fa348866c3b65b9f10b0c8a3b2156501f8eba2b1cb7fbf06ce798d6cb28e14d1"},
+      "current_kv_manager": {"path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/kv_cache_manager.py", "sha256": "5d431899fab4ce8019d6eab040115fe1e279e05c2c5959dba0703ed4ca21839c"}
+    }
+  },
+  "measurement": {
+    "policies": ["lru", "per_tool_value", "conditional_value"],
+    "repeats": 2,
+    "expected_trials": 54,
+    "policy_capacity_blocks": 128,
+    "probe_suffix_tokens": 32,
+    "pressure_tokens": [1024, 1024, 1024, 496],
+    "cpu_offload_enabled": false,
+    "seed": 2026073017
+  },
+  "statistics": {
+    "pairing_unit": "workflow_template_repeat",
+    "cluster_unit": "workflow_template",
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073018,
+    "interval": 0.90
+  },
+  "selection": {
+    "source_population": "E1h holdout excluding all six E1i-0 canary templates",
+    "strata": ["workflow_type", "value_profile"],
+    "templates_per_stratum": 1,
+    "selection_rule": "minimum sha256(selection_seed:workflow_id)",
+    "selection_seed": 2026073016,
+    "excluded_workflow_ids": ["e1h-workflow-0000", "e1h-workflow-0018", "e1h-workflow-0039", "e1h-workflow-0004", "e1h-workflow-0014", "e1h-workflow-0029"],
+    "expected_action_divergent_templates": 7,
+    "expected_selection_divergent_templates": 4
+  },
+  "workflows": [
+    {"workflow_id": "e1h-workflow-0077", "workflow_index": 77, "workflow_type": "join", "value_profile": "aligned", "team_profile": "balanced", "prefix_tokens": [1024, 512, 2048], "query_patterns": ["E1H_SPARSE_GAMMA", "E1H_ABSENT_ALPHA", "E1H_COMMON_BETA"], "scope_profiles": ["small", "medium", "large"], "raw_match_counts": [0, 0, 180], "raw_outcomes": ["terminal", "terminal", "terminal"], "per_tool_value_ttls_ms": [0.0, 0.0, 20.0], "conditional_value_ttls_ms": [0.0, 0.0, 40.0]},
+    {"workflow_id": "e1h-workflow-0116", "workflow_index": 116, "workflow_type": "join", "value_profile": "crossed", "team_profile": "balanced", "prefix_tokens": [512, 2048, 1024], "query_patterns": ["E1H_COMMON_GAMMA", "E1H_SPARSE_ALPHA", "E1H_ABSENT_BETA"], "scope_profiles": ["medium", "large", "small"], "raw_match_counts": [31, 26, 0], "raw_outcomes": ["reuse", "reuse", "reuse"], "per_tool_value_ttls_ms": [0.0, 20.0, 0.0], "conditional_value_ttls_ms": [0.0, 40.0, 0.0]},
+    {"workflow_id": "e1h-workflow-0055", "workflow_index": 55, "workflow_type": "join", "value_profile": "uniform", "team_profile": "balanced", "prefix_tokens": [1024, 1024, 1024], "query_patterns": ["E1H_COMMON_BETA", "E1H_SPARSE_GAMMA", "E1H_ABSENT_ALPHA"], "scope_profiles": ["medium", "large", "small"], "raw_match_counts": [22, 72, 0], "raw_outcomes": ["reuse", "reuse", "reuse"], "per_tool_value_ttls_ms": [0.0, 20.0, 20.0], "conditional_value_ttls_ms": [40.0, 0.0, 40.0]},
+    {"workflow_id": "e1h-workflow-0067", "workflow_index": 67, "workflow_type": "race", "value_profile": "aligned", "team_profile": "light", "prefix_tokens": [512, 2048, 1024], "query_patterns": ["E1H_ABSENT_BETA", "E1H_COMMON_GAMMA", "E1H_SPARSE_ALPHA"], "scope_profiles": ["small", "medium", "small"], "raw_match_counts": [0, 31, 0], "raw_outcomes": ["terminal", "reuse", "terminal"], "per_tool_value_ttls_ms": [0.0, 20.0, 0.0], "conditional_value_ttls_ms": [0.0, 0.0, 20.0]},
+    {"workflow_id": "e1h-workflow-0155", "workflow_index": 155, "workflow_type": "race", "value_profile": "crossed", "team_profile": "heavy", "prefix_tokens": [1024, 512, 2048], "query_patterns": ["E1H_ABSENT_GAMMA", "E1H_COMMON_ALPHA", "E1H_SPARSE_BETA"], "scope_profiles": ["large", "large", "medium"], "raw_match_counts": [0, 119, 6], "raw_outcomes": ["terminal", "terminal", "reuse"], "per_tool_value_ttls_ms": [0.0, 0.0, 20.0], "conditional_value_ttls_ms": [0.0, 0.0, 20.0]},
+    {"workflow_id": "e1h-workflow-0043", "workflow_index": 43, "workflow_type": "race", "value_profile": "uniform", "team_profile": "light", "prefix_tokens": [1024, 1024, 1024], "query_patterns": ["E1H_SPARSE_BETA", "E1H_ABSENT_GAMMA", "E1H_COMMON_ALPHA"], "scope_profiles": ["medium", "small", "small"], "raw_match_counts": [5, 0, 1], "raw_outcomes": ["terminal", "terminal", "reuse"], "per_tool_value_ttls_ms": [0.0, 20.0, 20.0], "conditional_value_ttls_ms": [10.0, 0.0, 20.0]},
+    {"workflow_id": "e1h-workflow-0033", "workflow_index": 33, "workflow_type": "screen", "value_profile": "aligned", "team_profile": "heavy", "prefix_tokens": [2048, 1024, 512], "query_patterns": ["E1H_COMMON_ALPHA", "E1H_SPARSE_BETA", "E1H_ABSENT_GAMMA"], "scope_profiles": ["large", "medium", "large"], "raw_match_counts": [113, 3, 0], "raw_outcomes": ["reuse", "reuse", "terminal"], "per_tool_value_ttls_ms": [20.0, 0.0, 0.0], "conditional_value_ttls_ms": [40.0, 0.0, 0.0]},
+    {"workflow_id": "e1h-workflow-0156", "workflow_index": 156, "workflow_type": "screen", "value_profile": "crossed", "team_profile": "heavy", "prefix_tokens": [1024, 512, 2048], "query_patterns": ["E1H_ABSENT_ALPHA", "E1H_COMMON_BETA", "E1H_SPARSE_GAMMA"], "scope_profiles": ["medium", "large", "large"], "raw_match_counts": [0, 179, 69], "raw_outcomes": ["terminal", "reuse", "reuse"], "per_tool_value_ttls_ms": [0.0, 0.0, 20.0], "conditional_value_ttls_ms": [0.0, 0.0, 20.0]},
+    {"workflow_id": "e1h-workflow-0073", "workflow_index": 73, "workflow_type": "screen", "value_profile": "uniform", "team_profile": "heavy", "prefix_tokens": [1024, 1024, 1024], "query_patterns": ["E1H_SPARSE_BETA", "E1H_ABSENT_GAMMA", "E1H_COMMON_ALPHA"], "scope_profiles": ["large", "large", "medium"], "raw_match_counts": [49, 0, 14], "raw_outcomes": ["reuse", "terminal", "reuse"], "per_tool_value_ttls_ms": [0.0, 20.0, 20.0], "conditional_value_ttls_ms": [20.0, 0.0, 20.0]}
+  ],
+  "gates": {
+    "min_optimistic_relative_gain_fraction": 0.01,
+    "max_p95_jct_ratio": 1.05
+  },
+  "claim_boundary": [
+    "E1i-1 is a low-cost futility screen over nine stratified E1h holdout templates and two order-reversed repeats.",
+    "The physical lease equals the frozen model output of 10, 20, or 40 ms; no canary TTL expansion is applied.",
+    "Local rg work, GPU pressure, and continuation arrivals execute concurrently under join, screen, and race semantics.",
+    "The primary endpoint is paired semantic workflow completion time; computed continuation tokens and p95 JCT are guardrails.",
+    "The frozen policy action is retrieved by lookup, so the reported decision overhead excludes online feature extraction and model inference.",
+    "The pilot is underpowered for a final superiority claim and has no CPU offload, network tools, task-quality endpoint, or multi-model comparison."
+  ]
+}

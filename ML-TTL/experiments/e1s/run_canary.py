@@ -1,0 +1,49 @@
+"""Preflight or execute the E1s real-workflow concurrency canary."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shlex
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+sys.path.insert(0, str(PROJECT_ROOT.parent))
+
+from ml_ttl.e1s_concurrency_canary import execute, load_config, preflight  # noqa: E402
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument(
+        "--output-root", type=Path, default=PROJECT_ROOT / "results" / "e1s"
+    )
+    parser.add_argument("--execute", action="store_true")
+    args = parser.parse_args()
+    config = load_config(args.config)
+    check = preflight(config, PROJECT_ROOT)
+    print(json.dumps(check, indent=2, sort_keys=True))
+    if not check["passed"]:
+        raise SystemExit(2)
+    if not args.execute:
+        print("status=PREFLIGHT_ONLY")
+        return
+    command = " ".join(shlex.quote(value) for value in (sys.executable, *sys.argv))
+    sources = (
+        Path(__file__),
+        PROJECT_ROOT / "src" / "ml_ttl" / "e1s_concurrency_canary.py",
+        PROJECT_ROOT / "tests" / "test_e1s_concurrency_canary.py",
+        PROJECT_ROOT / "docs" / "e1" / "E1S_CONCURRENCY_CANARY_PROTOCOL.md",
+    )
+    run_dir, result = execute(
+        args.config, args.output_root, command, source_paths=sources
+    )
+    print(f"run_dir={run_dir}")
+    print(f"status={result['decision']['status']}")
+
+
+if __name__ == "__main__":
+    main()

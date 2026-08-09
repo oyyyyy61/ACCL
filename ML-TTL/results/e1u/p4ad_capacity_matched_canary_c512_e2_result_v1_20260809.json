@@ -1,0 +1,1463 @@
+{
+  "arm_roles": {
+    "aware": "accl_v5_adaptive_headroom_c768",
+    "capacity_matched_blind": "accl_v5_adaptive_headroom_criticality_capacity_matched_c768"
+  },
+  "arms": {
+    "aware": {
+      "arm_key": "accl_v5_adaptive_headroom_c768",
+      "artifact_directory": "p4ad_20260809_qwen3_8b_accl_aware_c512_v1__E2",
+      "decision_passed": true,
+      "decision_status": "BASELINE_CELL_VALID",
+      "descriptive_metrics": {
+        "actual_victim_mapping": {
+          "actions": [
+            {
+              "action_id": "3862:30:chatcmpl-p4z-w1-0013-8ebe7226",
+              "actual_reclaimed_blocks": 90,
+              "actual_victim_generation_ids": [
+                "hard-kv:de1c293f5d6047e7af34463a2c530706:19",
+                "hard-kv:de1c293f5d6047e7af34463a2c530706:26"
+              ],
+              "reclaimed_block_value_conflict": false,
+              "repeat_block_id": "E2"
+            },
+            {
+              "action_id": "4239:41:chatcmpl-p4z-w2-0008-9110c82d",
+              "actual_reclaimed_blocks": 126,
+              "actual_victim_generation_ids": [
+                "hard-kv:de1c293f5d6047e7af34463a2c530706:35",
+                "hard-kv:de1c293f5d6047e7af34463a2c530706:36"
+              ],
+              "reclaimed_block_value_conflict": false,
+              "repeat_block_id": "E2"
+            }
+          ],
+          "actual_reclaimed_blocks": 216,
+          "actual_victim_count": 4,
+          "identified_victim_count": 4,
+          "mapped_program_count": 4,
+          "path_class_counts": {
+            "critical_backbone_or_fan_in": 1,
+            "critical_winner_branch": 1,
+            "off_critical_branch": 2
+          },
+          "unit": "retained_owner_victim_generation",
+          "unmapped_program_count": 0,
+          "victims": [
+            {
+              "path_class": "critical_backbone_or_fan_in",
+              "program_id": "p4z-odr-1-cdc1c975323c:supervisor",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:de1c293f5d6047e7af34463a2c530706:19"
+            },
+            {
+              "path_class": "off_critical_branch",
+              "program_id": "p4z-odr-1-cdc1c975323c:branch:ff4198c7bf89",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:de1c293f5d6047e7af34463a2c530706:26"
+            },
+            {
+              "path_class": "off_critical_branch",
+              "program_id": "p4z-odr-1-cdc1c975323c:branch:b2fce0f09ace",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:de1c293f5d6047e7af34463a2c530706:35"
+            },
+            {
+              "path_class": "critical_winner_branch",
+              "program_id": "p4z-odr-1-cdc1c975323c:branch:c3b98cddefd9",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:de1c293f5d6047e7af34463a2c530706:36"
+            }
+          ]
+        },
+        "analysis_role": "descriptive_mechanism_and_serving_diagnostic",
+        "computed_tokens_by_path": {
+          "all_computed_prompt_tokens": 32950,
+          "critical_computed_prompt_tokens": 20606,
+          "off_critical_computed_prompt_tokens": 10911,
+          "setup_or_unclassified_computed_prompt_tokens": 1433,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "endpoint_inclusion_gate": false,
+        "eviction_conditioned_recomputation": {
+          "computed_prompt_tokens": 2006,
+          "computed_token_telemetry_missing_count": 0,
+          "critical_computed_prompt_tokens": 2006,
+          "critical_request_count": 2,
+          "definition": "is_continuation is true and prior_kv_evicted is true; computed prompt tokens are attributed with the frozen realized-DAG path classification",
+          "off_critical_computed_prompt_tokens": 0,
+          "off_critical_request_count": 0,
+          "path_buckets": {
+            "critical_backbone_or_fan_in": {
+              "computed_prompt_tokens": 1016,
+              "request_count": 1
+            },
+            "critical_winner_branch": {
+              "computed_prompt_tokens": 990,
+              "request_count": 1
+            }
+          },
+          "prior_eviction_telemetry_missing_count": 0,
+          "prior_outcome_counts": {
+            "unprotected": 2
+          },
+          "request_count": 2,
+          "setup_or_unclassified_computed_prompt_tokens": 0,
+          "setup_or_unclassified_request_count": 0,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "gpu": {
+          "allocated_gpu_seconds_per_workflow": 31.555333296457928,
+          "energy_j": 27384.92447240114,
+          "energy_j_per_workflow": 9128.308157467047,
+          "energy_kwh": 0.007606923464555873,
+          "gpu_equivalent_seconds": 85.72801960706711,
+          "gpu_equivalent_seconds_per_workflow": 28.576006535689036,
+          "mean_gpu_utilization_percent": 90.55840503163591,
+          "mean_power_w": 289.27940870431866,
+          "observation_s": 94.66599988937378,
+          "peak_memory_mib": 18143.0,
+          "sample_count": 473
+        },
+        "metric_coverage": {
+          "computed_tokens_by_path": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "eviction_conditioned_recomputation": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "gpu": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "request_timing": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "scheduler_service": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "workflow_stage_times": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          }
+        },
+        "request_timing": {
+          "aggregate_decode_throughput_tps": 86.03459829988364,
+          "decode_transition_tokens": 7976,
+          "decode_union_span_ms_sum": 92706.88952598721,
+          "mean_admission_wait_ms": 583.1273117168039,
+          "mean_decode_ms": 4060.0334547517264,
+          "mean_request_tpot_ms": 32.581855207091806,
+          "mean_ttft_ms": 702.3841832813464,
+          "mean_wall_ms": 4772.627287982456,
+          "request_count": 57,
+          "telemetry_coverage": {
+            "complete": true,
+            "fields": {
+              "admission_wait_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "computed_prompt_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "decode_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "first_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "last_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "output_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "tpot_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "ttft_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "wall_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              }
+            },
+            "request_count": 57
+          },
+          "total_computed_prompt_tokens": 32950,
+          "total_output_tokens": 8033,
+          "weighted_tpot_ms": 29.01478271324579
+        },
+        "scheduler_service": {
+          "active_sequence_occupancy_mean": 0.5779136690647482,
+          "active_sequences_max": 4,
+          "active_sequences_mean": 2.3116546762589927,
+          "adaptive_headroom_events": 2,
+          "adaptive_headroom_extra_blocks": 92,
+          "adaptive_headroom_extra_leases": 2,
+          "admission_probe_overhead_ms": 17.976119,
+          "batch_token_occupancy_mean": 0.0007195298448741007,
+          "batch_tokens_max": 2152,
+          "batch_tokens_mean": 5.894388489208633,
+          "retained_block_ms": {
+            "hard_block_ms": 8323172.050403198,
+            "live_hard_block_ms": 0.0,
+            "live_soft_block_ms": 0.0,
+            "settled_hard_block_ms": 8323172.050403198,
+            "settled_soft_block_ms": 0.0,
+            "soft_block_ms": 0.0,
+            "total_block_ms": 8323172.050403198
+          },
+          "schedule_steps": 6950,
+          "scheduled_sequences_max": 3,
+          "scheduled_sequences_mean": 1.1558273381294963
+        },
+        "validity_gate": false,
+        "workflow_stage_times": {
+          "request_stage_by_task_node": {
+            "coastal-flood-adaptation-four-way": {
+              "compress_research": {
+                "admission_wait_ms_mean": 0.7462368812412024,
+                "admission_wait_ms_sum": 0.7462368812412024,
+                "decode_ms_mean": 6320.880092913285,
+                "decode_ms_sum": 6320.880092913285,
+                "request_count": 1.0,
+                "ttft_ms_mean": 177.15144157409668,
+                "ttft_ms_sum": 177.15144157409668,
+                "wall_ms_mean": 6502.692048,
+                "wall_ms_sum": 6502.692048
+              },
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.41978806257247925,
+                "admission_wait_ms_sum": 0.41978806257247925,
+                "decode_ms_mean": 15851.002366980538,
+                "decode_ms_sum": 15851.002366980538,
+                "request_count": 1.0,
+                "ttft_ms_mean": 180.84216117858887,
+                "ttft_ms_sum": 180.84216117858887,
+                "wall_ms_mean": 16035.373137,
+                "wall_ms_sum": 16035.373137
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 976.9302009461591,
+                "admission_wait_ms_sum": 12700.092612300068,
+                "decode_ms_mean": 2613.5441533898793,
+                "decode_ms_sum": 33976.07399406843,
+                "request_count": 13.0,
+                "ttft_ms_mean": 1085.5629994319036,
+                "ttft_ms_sum": 14112.318992614746,
+                "wall_ms_mean": 3705.7168136923074,
+                "wall_ms_sum": 48174.318578
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.4351444076746702,
+                "admission_wait_ms_sum": 1.3054332230240107,
+                "decode_ms_mean": 5637.199220790838,
+                "decode_ms_sum": 16911.597662372515,
+                "request_count": 3.0,
+                "ttft_ms_mean": 64.36761220296223,
+                "ttft_ms_sum": 193.10283660888672,
+                "wall_ms_mean": 5705.499784,
+                "wall_ms_sum": 17116.499352
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 0.48497901298105717,
+                "admission_wait_ms_sum": 0.48497901298105717,
+                "decode_ms_mean": 6637.982495129108,
+                "decode_ms_sum": 6637.982495129108,
+                "request_count": 1.0,
+                "ttft_ms_mean": 62.5462532043457,
+                "ttft_ms_sum": 62.5462532043457,
+                "wall_ms_mean": 6768.138248,
+                "wall_ms_sum": 6768.138248
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "compress_research": {
+                "admission_wait_ms_mean": 0.8208889048546553,
+                "admission_wait_ms_sum": 0.8208889048546553,
+                "decode_ms_mean": 3761.894105002284,
+                "decode_ms_sum": 3761.894105002284,
+                "request_count": 1.0,
+                "ttft_ms_mean": 224.5471477508545,
+                "ttft_ms_sum": 224.5471477508545,
+                "wall_ms_mean": 3992.643074,
+                "wall_ms_sum": 3992.643074
+              },
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.6712861359119415,
+                "admission_wait_ms_sum": 0.6712861359119415,
+                "decode_ms_mean": 19398.265548050404,
+                "decode_ms_sum": 19398.265548050404,
+                "request_count": 1.0,
+                "ttft_ms_mean": 184.78775024414062,
+                "ttft_ms_sum": 184.78775024414062,
+                "wall_ms_mean": 19586.257844,
+                "wall_ms_sum": 19586.257844
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 1576.9157092480991,
+                "admission_wait_ms_sum": 20499.90422022529,
+                "decode_ms_mean": 2870.357667722811,
+                "decode_ms_sum": 37314.64968039654,
+                "request_count": 13.0,
+                "ttft_ms_mean": 1683.5256356459397,
+                "ttft_ms_sum": 21885.833263397217,
+                "wall_ms_mean": 4568.800277692308,
+                "wall_ms_sum": 59394.40361
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.5111369925240675,
+                "admission_wait_ms_sum": 1.5334109775722027,
+                "decode_ms_mean": 3847.175272414461,
+                "decode_ms_sum": 11541.525817243382,
+                "request_count": 3.0,
+                "ttft_ms_mean": 71.59336407979329,
+                "ttft_ms_sum": 214.78009223937988,
+                "wall_ms_mean": 3924.904702,
+                "wall_ms_sum": 11774.714106
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 0.44751306995749474,
+                "admission_wait_ms_sum": 0.44751306995749474,
+                "decode_ms_mean": 4706.504093948752,
+                "decode_ms_sum": 4706.504093948752,
+                "request_count": 1.0,
+                "ttft_ms_mean": 66.36452674865723,
+                "ttft_ms_sum": 66.36452674865723,
+                "wall_ms_mean": 4776.535722,
+                "wall_ms_sum": 4776.535722
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "compress_research": {
+                "admission_wait_ms_mean": 0.8459810633212328,
+                "admission_wait_ms_sum": 0.8459810633212328,
+                "decode_ms_mean": 8638.550237054005,
+                "decode_ms_sum": 8638.550237054005,
+                "request_count": 1.0,
+                "ttft_ms_mean": 205.40785789489746,
+                "ttft_ms_sum": 205.40785789489746,
+                "wall_ms_mean": 8855.592721,
+                "wall_ms_sum": 8855.592721
+              },
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.0,
+                "admission_wait_ms_sum": 0.0,
+                "decode_ms_mean": 21748.2029190287,
+                "decode_ms_sum": 21748.2029190287,
+                "request_count": 1.0,
+                "ttft_ms_mean": 213.09471130371094,
+                "ttft_ms_sum": 213.09471130371094,
+                "wall_ms_mean": 21965.068856,
+                "wall_ms_sum": 21965.068856
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 1.3776655273082166,
+                "admission_wait_ms_sum": 17.909651855006814,
+                "decode_ms_mean": 2512.5620818087973,
+                "decode_ms_sum": 32663.307063514367,
+                "request_count": 13.0,
+                "ttft_ms_mean": 136.4739307990441,
+                "ttft_ms_sum": 1774.1611003875732,
+                "wall_ms_mean": 2656.5407206923073,
+                "wall_ms_sum": 34535.029368999996
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.7427323920031389,
+                "admission_wait_ms_sum": 2.2281971760094166,
+                "decode_ms_mean": 2672.9488739899048,
+                "decode_ms_sum": 8018.846621969715,
+                "request_count": 3.0,
+                "ttft_ms_mean": 91.06564521789551,
+                "ttft_ms_sum": 273.1969356536865,
+                "wall_ms_mean": 2777.442911,
+                "wall_ms_sum": 8332.328733
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 10.846568970009685,
+                "admission_wait_ms_sum": 10.846568970009685,
+                "decode_ms_mean": 3932.62422317639,
+                "decode_ms_sum": 3932.62422317639,
+                "request_count": 1.0,
+                "ttft_ms_mean": 267.7633762359619,
+                "ttft_ms_sum": 267.7633762359619,
+                "wall_ms_mean": 4230.160017,
+                "wall_ms_sum": 4230.160017
+              }
+            }
+          },
+          "tool_stage_by_task": {
+            "coastal-flood-adaptation-four-way": {
+              "frozen_fetch": {
+                "call_count": 4,
+                "wall_ms_mean": 530.9171547414735,
+                "wall_ms_sum": 2123.668618965894
+              },
+              "frozen_search": {
+                "call_count": 4,
+                "wall_ms_mean": 320.8994617452845,
+                "wall_ms_sum": 1283.597846981138
+              },
+              "think_tool": {
+                "call_count": 5,
+                "wall_ms_mean": 0.34177200868725777,
+                "wall_ms_sum": 1.7088600434362888
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "frozen_fetch": {
+                "call_count": 4,
+                "wall_ms_mean": 473.1552427401766,
+                "wall_ms_sum": 1892.6209709607065
+              },
+              "frozen_search": {
+                "call_count": 4,
+                "wall_ms_mean": 412.4099342734553,
+                "wall_ms_sum": 1649.6397370938212
+              },
+              "think_tool": {
+                "call_count": 5,
+                "wall_ms_mean": 0.39249579422175884,
+                "wall_ms_sum": 1.9624789711087942
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "frozen_fetch": {
+                "call_count": 4,
+                "wall_ms_mean": 394.0039937151596,
+                "wall_ms_sum": 1576.0159748606384
+              },
+              "frozen_search": {
+                "call_count": 4,
+                "wall_ms_mean": 337.1768482029438,
+                "wall_ms_sum": 1348.7073928117752
+              },
+              "think_tool": {
+                "call_count": 5,
+                "wall_ms_mean": 0.3693731501698494,
+                "wall_ms_sum": 1.846865750849247
+              }
+            }
+          }
+        }
+      },
+      "mode": "accl-v5-adaptive-headroom-c768",
+      "point_metrics": {
+        "admission_wait_ms": {
+          "all": {
+            "count": 57,
+            "p50_ms": 0.9227900300174952,
+            "p95_ms": 2882.267329143358
+          },
+          "kv_blocked": {
+            "count": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "telemetry_missing_count": 0,
+          "uncensored": {
+            "count": 57,
+            "p50_ms": 0.9227900300174952,
+            "p95_ms": 2882.267329143358
+          }
+        },
+        "observation_wall_s": 93.05141418310814,
+        "recomputation": {
+          "compute_amplification": {
+            "computed_prompt_tokens": 32950,
+            "defined": true,
+            "effective_prompt_token_telemetry_complete": true,
+            "effective_prompt_tokens": 86694,
+            "ratio": 0.3800724386924124,
+            "token_telemetry_complete": true
+          },
+          "computed_prompt_tokens_observed": 32950,
+          "continuation_computed_prompt_tokens_observed": 20487,
+          "token_telemetry_complete": true,
+          "token_telemetry_missing_count": 0
+        },
+        "slo": {
+          "good_workflows": 3,
+          "goodput_workflows_per_s": 0.032240240799527774,
+          "jct_ms": 75000.0
+        },
+        "throughput_workflows_per_s": 0.032240240799527774,
+        "victim_accounting": {
+          "actual_reclaimed_blocks": 216,
+          "actual_victim_count": 4,
+          "unit": "retained_owner_victim_generation"
+        },
+        "workflows": {
+          "cancelled": 0,
+          "completed": 3,
+          "deadline_missed": 0,
+          "failed": 0,
+          "failure_inclusive_jct_ms_mean": 61767.79740001075,
+          "failure_inclusive_jct_ms_p95": 66049.61655810475,
+          "invalid_completed": 0,
+          "submitted": 3,
+          "timed_out": 0,
+          "truncated": 0,
+          "valid_completed": 3
+        }
+      },
+      "victim_accounting_source": "result.decision.victim_accounting"
+    },
+    "capacity_matched": {
+      "arm_key": "accl_v5_adaptive_headroom_criticality_capacity_matched_c768",
+      "artifact_directory": "p4ad_20260809_qwen3_8b_capacity_matched_c512_v1__E2",
+      "decision_passed": true,
+      "decision_status": "BASELINE_CELL_VALID",
+      "descriptive_metrics": {
+        "actual_victim_mapping": {
+          "actions": [
+            {
+              "action_id": "3789:29:chatcmpl-p4z-w1-0011-80bc6124",
+              "actual_reclaimed_blocks": 76,
+              "actual_victim_generation_ids": [
+                "hard-kv:9758050de1bf49879eb4081cc7638d01:24",
+                "hard-kv:9758050de1bf49879eb4081cc7638d01:25"
+              ],
+              "reclaimed_block_value_conflict": false,
+              "repeat_block_id": "E2"
+            },
+            {
+              "action_id": "4134:40:chatcmpl-p4z-w2-0008-8ac74495",
+              "actual_reclaimed_blocks": 122,
+              "actual_victim_generation_ids": [
+                "hard-kv:9758050de1bf49879eb4081cc7638d01:28",
+                "hard-kv:9758050de1bf49879eb4081cc7638d01:31"
+              ],
+              "reclaimed_block_value_conflict": false,
+              "repeat_block_id": "E2"
+            },
+            {
+              "action_id": "4629:47:chatcmpl-p4z-w1-0017-b75c7779",
+              "actual_reclaimed_blocks": 127,
+              "actual_victim_generation_ids": [
+                "hard-kv:9758050de1bf49879eb4081cc7638d01:41",
+                "hard-kv:9758050de1bf49879eb4081cc7638d01:44"
+              ],
+              "reclaimed_block_value_conflict": false,
+              "repeat_block_id": "E2"
+            }
+          ],
+          "actual_reclaimed_blocks": 325,
+          "actual_victim_count": 6,
+          "identified_victim_count": 6,
+          "mapped_program_count": 6,
+          "path_class_counts": {
+            "critical_backbone_or_fan_in": 1,
+            "off_critical_branch": 5
+          },
+          "unit": "retained_owner_victim_generation",
+          "unmapped_program_count": 0,
+          "victims": [
+            {
+              "path_class": "critical_backbone_or_fan_in",
+              "program_id": "p4z-odr-2-372c1b60f30c:supervisor",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:9758050de1bf49879eb4081cc7638d01:24"
+            },
+            {
+              "path_class": "off_critical_branch",
+              "program_id": "p4z-odr-1-ea6b2c56ce9b:branch:ff4198c7bf89",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:9758050de1bf49879eb4081cc7638d01:25"
+            },
+            {
+              "path_class": "off_critical_branch",
+              "program_id": "p4z-odr-1-ea6b2c56ce9b:branch:e7f208ad8fac",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:9758050de1bf49879eb4081cc7638d01:28"
+            },
+            {
+              "path_class": "off_critical_branch",
+              "program_id": "p4z-odr-1-ea6b2c56ce9b:branch:ff4198c7bf89",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:9758050de1bf49879eb4081cc7638d01:31"
+            },
+            {
+              "path_class": "off_critical_branch",
+              "program_id": "p4z-odr-2-372c1b60f30c:branch:4d19403d2920",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:9758050de1bf49879eb4081cc7638d01:41"
+            },
+            {
+              "path_class": "off_critical_branch",
+              "program_id": "p4z-odr-2-372c1b60f30c:branch:463e4b84c2b5",
+              "repeat_block_id": "E2",
+              "victim_generation_id": "hard-kv:9758050de1bf49879eb4081cc7638d01:44"
+            }
+          ]
+        },
+        "analysis_role": "descriptive_mechanism_and_serving_diagnostic",
+        "computed_tokens_by_path": {
+          "all_computed_prompt_tokens": 33406,
+          "critical_computed_prompt_tokens": 20388,
+          "off_critical_computed_prompt_tokens": 11585,
+          "setup_or_unclassified_computed_prompt_tokens": 1433,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "endpoint_inclusion_gate": false,
+        "eviction_conditioned_recomputation": {
+          "computed_prompt_tokens": 2119,
+          "computed_token_telemetry_missing_count": 0,
+          "critical_computed_prompt_tokens": 1149,
+          "critical_request_count": 1,
+          "definition": "is_continuation is true and prior_kv_evicted is true; computed prompt tokens are attributed with the frozen realized-DAG path classification",
+          "off_critical_computed_prompt_tokens": 970,
+          "off_critical_request_count": 1,
+          "path_buckets": {
+            "critical_backbone_or_fan_in": {
+              "computed_prompt_tokens": 1149,
+              "request_count": 1
+            },
+            "off_critical_branch": {
+              "computed_prompt_tokens": 970,
+              "request_count": 1
+            }
+          },
+          "prior_eviction_telemetry_missing_count": 0,
+          "prior_outcome_counts": {
+            "unprotected": 2
+          },
+          "request_count": 2,
+          "setup_or_unclassified_computed_prompt_tokens": 0,
+          "setup_or_unclassified_request_count": 0,
+          "telemetry_complete": true,
+          "telemetry_missing_count": 0
+        },
+        "gpu": {
+          "allocated_gpu_seconds_per_workflow": 32.22566668192545,
+          "energy_j": 27558.47622230053,
+          "energy_j_per_workflow": 9186.158740766843,
+          "energy_kwh": 0.007655132283972369,
+          "gpu_equivalent_seconds": 89.51055988788605,
+          "gpu_equivalent_seconds_per_workflow": 29.836853295962015,
+          "mean_gpu_utilization_percent": 92.58723361865074,
+          "mean_power_w": 285.05721329014807,
+          "observation_s": 96.67700004577637,
+          "peak_memory_mib": 18143.0,
+          "sample_count": 483
+        },
+        "metric_coverage": {
+          "computed_tokens_by_path": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "eviction_conditioned_recomputation": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "gpu": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "request_timing": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "scheduler_service": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          },
+          "workflow_stage_times": {
+            "available_cell_count": 1,
+            "cell_count": 1,
+            "complete": true,
+            "missing_cell_count": 0
+          }
+        },
+        "request_timing": {
+          "aggregate_decode_throughput_tps": 86.81594296929677,
+          "decode_transition_tokens": 8232,
+          "decode_union_span_ms_sum": 94821.29339897074,
+          "mean_admission_wait_ms": 635.5228261049967,
+          "mean_decode_ms": 3968.5520905094513,
+          "mean_request_tpot_ms": 30.40834576949935,
+          "mean_ttft_ms": 751.8692560363235,
+          "mean_wall_ms": 4726.506425175439,
+          "request_count": 57,
+          "telemetry_coverage": {
+            "complete": true,
+            "fields": {
+              "admission_wait_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "computed_prompt_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "decode_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "first_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "last_token_mono": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "output_tokens": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "tpot_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "ttft_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              },
+              "wall_ms": {
+                "coverage_fraction": 1.0,
+                "missing_count": 0,
+                "present_count": 57
+              }
+            },
+            "request_count": 57
+          },
+          "total_computed_prompt_tokens": 33406,
+          "total_output_tokens": 8289,
+          "weighted_tpot_ms": 27.479041443031917
+        },
+        "scheduler_service": {
+          "active_sequence_occupancy_mean": 0.5599162388543637,
+          "active_sequences_max": 4,
+          "active_sequences_mean": 2.239664955417455,
+          "adaptive_headroom_events": 3,
+          "adaptive_headroom_extra_blocks": 157,
+          "adaptive_headroom_extra_leases": 3,
+          "admission_probe_overhead_ms": 65.37513,
+          "batch_token_occupancy_mean": 0.000686674367991759,
+          "batch_tokens_max": 2173,
+          "batch_tokens_mean": 5.62523642258849,
+          "retained_block_ms": {
+            "hard_block_ms": 9226284.192197956,
+            "live_hard_block_ms": 0.0,
+            "live_soft_block_ms": 0.0,
+            "settled_hard_block_ms": 9226284.192197956,
+            "settled_soft_block_ms": 0.0,
+            "soft_block_ms": 0.0,
+            "total_block_ms": 9226284.192197956
+          },
+          "schedule_steps": 7402,
+          "scheduled_sequences_max": 4,
+          "scheduled_sequences_mean": 1.1198324777087274
+        },
+        "validity_gate": false,
+        "workflow_stage_times": {
+          "request_stage_by_task_node": {
+            "coastal-flood-adaptation-four-way": {
+              "compress_research": {
+                "admission_wait_ms_mean": 0.8049679454416037,
+                "admission_wait_ms_sum": 0.8049679454416037,
+                "decode_ms_mean": 4238.032468128949,
+                "decode_ms_sum": 4238.032468128949,
+                "request_count": 1.0,
+                "ttft_ms_mean": 181.62059783935547,
+                "ttft_ms_sum": 181.62059783935547,
+                "wall_ms_mean": 4423.827978,
+                "wall_ms_sum": 4423.827978
+              },
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.7631180342286825,
+                "admission_wait_ms_sum": 0.7631180342286825,
+                "decode_ms_mean": 15274.18193500489,
+                "decode_ms_sum": 15274.18193500489,
+                "request_count": 1.0,
+                "ttft_ms_mean": 179.9471378326416,
+                "ttft_ms_sum": 179.9471378326416,
+                "wall_ms_mean": 15456.815382,
+                "wall_ms_sum": 15456.815382
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 1381.9574092765554,
+                "admission_wait_ms_sum": 17965.44632059522,
+                "decode_ms_mean": 1835.364908284436,
+                "decode_ms_sum": 23859.74380769767,
+                "request_count": 13.0,
+                "ttft_ms_mean": 1483.4804901709924,
+                "ttft_ms_sum": 19285.2463722229,
+                "wall_ms_mean": 3323.611515230769,
+                "wall_ms_sum": 43206.949698
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.4615726259847482,
+                "admission_wait_ms_sum": 1.3847178779542446,
+                "decode_ms_mean": 4615.166865366821,
+                "decode_ms_sum": 13845.500596100464,
+                "request_count": 3.0,
+                "ttft_ms_mean": 72.815736134847,
+                "ttft_ms_sum": 218.44720840454102,
+                "wall_ms_mean": 4693.841839,
+                "wall_ms_sum": 14081.525517
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 0.4949062131345272,
+                "admission_wait_ms_sum": 0.4949062131345272,
+                "decode_ms_mean": 8874.664172064513,
+                "decode_ms_sum": 8874.664172064513,
+                "request_count": 1.0,
+                "ttft_ms_mean": 69.42296028137207,
+                "ttft_ms_sum": 69.42296028137207,
+                "wall_ms_mean": 8950.91617,
+                "wall_ms_sum": 8950.91617
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "compress_research": {
+                "admission_wait_ms_mean": 6.706726970151067,
+                "admission_wait_ms_sum": 6.706726970151067,
+                "decode_ms_mean": 9258.674123091623,
+                "decode_ms_sum": 9258.674123091623,
+                "request_count": 1.0,
+                "ttft_ms_mean": 226.4080047607422,
+                "ttft_ms_sum": 226.4080047607422,
+                "wall_ms_mean": 9488.960085,
+                "wall_ms_sum": 9488.960085
+              },
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.419040210545063,
+                "admission_wait_ms_sum": 0.419040210545063,
+                "decode_ms_mean": 19194.79948701337,
+                "decode_ms_sum": 19194.79948701337,
+                "request_count": 1.0,
+                "ttft_ms_mean": 194.3957805633545,
+                "ttft_ms_sum": 194.3957805633545,
+                "wall_ms_mean": 19392.338177,
+                "wall_ms_sum": 19392.338177
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 1400.8361669436383,
+                "admission_wait_ms_sum": 18210.8701702673,
+                "decode_ms_mean": 2854.5736729776345,
+                "decode_ms_sum": 37109.45774870925,
+                "request_count": 13.0,
+                "ttft_ms_mean": 1496.544177715595,
+                "ttft_ms_sum": 19455.074310302734,
+                "wall_ms_mean": 4357.949680923077,
+                "wall_ms_sum": 56653.345852
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.5380250513553619,
+                "admission_wait_ms_sum": 1.6140751540660858,
+                "decode_ms_mean": 3695.764043368399,
+                "decode_ms_sum": 11087.292130105197,
+                "request_count": 3.0,
+                "ttft_ms_mean": 74.26174481709798,
+                "ttft_ms_sum": 222.78523445129395,
+                "wall_ms_mean": 3774.297758,
+                "wall_ms_sum": 11322.893274
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 0.41134399361908436,
+                "admission_wait_ms_sum": 0.41134399361908436,
+                "decode_ms_mean": 8079.424998024479,
+                "decode_ms_sum": 8079.424998024479,
+                "request_count": 1.0,
+                "ttft_ms_mean": 64.16559219360352,
+                "ttft_ms_sum": 64.16559219360352,
+                "wall_ms_mean": 8149.155381,
+                "wall_ms_sum": 8149.155381
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "compress_research": {
+                "admission_wait_ms_mean": 0.844351015985012,
+                "admission_wait_ms_sum": 0.844351015985012,
+                "decode_ms_mean": 13948.752231895924,
+                "decode_ms_sum": 13948.752231895924,
+                "request_count": 1.0,
+                "ttft_ms_mean": 204.87308502197266,
+                "ttft_ms_sum": 204.87308502197266,
+                "wall_ms_mean": 14162.941833,
+                "wall_ms_sum": 14162.941833
+              },
+              "final_report_generation": {
+                "admission_wait_ms_mean": 0.4506870172917843,
+                "admission_wait_ms_sum": 0.4506870172917843,
+                "decode_ms_mean": 16725.000567967072,
+                "decode_ms_sum": 16725.000567967072,
+                "request_count": 1.0,
+                "ttft_ms_mean": 201.59530639648438,
+                "ttft_ms_sum": 201.59530639648438,
+                "wall_ms_mean": 16930.198773,
+                "wall_ms_sum": 16930.198773
+              },
+              "researcher": {
+                "admission_wait_ms_mean": 1.431238497249209,
+                "admission_wait_ms_sum": 18.606100464239717,
+                "decode_ms_mean": 2533.3119579232657,
+                "decode_ms_sum": 32933.05545300245,
+                "request_count": 13.0,
+                "ttft_ms_mean": 138.05750700143668,
+                "ttft_ms_sum": 1794.7475910186768,
+                "wall_ms_mean": 2677.7018646153842,
+                "wall_ms_sum": 34810.12424
+              },
+              "supervisor": {
+                "admission_wait_ms_mean": 0.676789398615559,
+                "admission_wait_ms_sum": 2.030368195846677,
+                "decode_ms_mean": 2620.3508900944144,
+                "decode_ms_sum": 7861.052670283243,
+                "request_count": 3.0,
+                "ttft_ms_mean": 99.20469919840495,
+                "ttft_ms_sum": 297.61409759521484,
+                "wall_ms_mean": 2724.5642046666667,
+                "wall_ms_sum": 8173.6926140000005
+              },
+              "write_research_brief": {
+                "admission_wait_ms_mean": 13.954194029793143,
+                "admission_wait_ms_sum": 13.954194029793143,
+                "decode_ms_mean": 3917.836769949645,
+                "decode_ms_sum": 3917.836769949645,
+                "request_count": 1.0,
+                "ttft_ms_mean": 260.2043151855469,
+                "ttft_ms_sum": 260.2043151855469,
+                "wall_ms_mean": 4207.181261,
+                "wall_ms_sum": 4207.181261
+              }
+            }
+          },
+          "tool_stage_by_task": {
+            "coastal-flood-adaptation-four-way": {
+              "frozen_fetch": {
+                "call_count": 4,
+                "wall_ms_mean": 530.7641517720185,
+                "wall_ms_sum": 2123.056607088074
+              },
+              "frozen_search": {
+                "call_count": 4,
+                "wall_ms_mean": 320.6732772523537,
+                "wall_ms_sum": 1282.693109009415
+              },
+              "think_tool": {
+                "call_count": 5,
+                "wall_ms_mean": 0.2530917525291443,
+                "wall_ms_sum": 1.2654587626457214
+              }
+            },
+            "industrial-process-heat-four-way": {
+              "frozen_fetch": {
+                "call_count": 4,
+                "wall_ms_mean": 470.98499548155814,
+                "wall_ms_sum": 1883.9399819262326
+              },
+              "frozen_search": {
+                "call_count": 4,
+                "wall_ms_mean": 416.90952982753515,
+                "wall_ms_sum": 1667.6381193101406
+              },
+              "think_tool": {
+                "call_count": 5,
+                "wall_ms_mean": 0.289591820910573,
+                "wall_ms_sum": 1.447959104552865
+              }
+            },
+            "municipal-water-resilience-four-way": {
+              "frozen_fetch": {
+                "call_count": 4,
+                "wall_ms_mean": 391.1832992453128,
+                "wall_ms_sum": 1564.7331969812512
+              },
+              "frozen_search": {
+                "call_count": 4,
+                "wall_ms_mean": 332.13955198880285,
+                "wall_ms_sum": 1328.5582079552114
+              },
+              "think_tool": {
+                "call_count": 5,
+                "wall_ms_mean": 0.24980120360851288,
+                "wall_ms_sum": 1.2490060180425644
+              }
+            }
+          }
+        }
+      },
+      "mode": "accl-v5-adaptive-headroom-criticality-capacity-matched-c768",
+      "point_metrics": {
+        "admission_wait_ms": {
+          "all": {
+            "count": 57,
+            "p50_ms": 1.030106097459793,
+            "p95_ms": 3731.0958761256143
+          },
+          "kv_blocked": {
+            "count": 0,
+            "p50_ms": null,
+            "p95_ms": null
+          },
+          "telemetry_missing_count": 0,
+          "uncensored": {
+            "count": 57,
+            "p50_ms": 1.030106097459793,
+            "p95_ms": 3731.0958761256143
+          }
+        },
+        "observation_wall_s": 95.1564780890476,
+        "recomputation": {
+          "compute_amplification": {
+            "computed_prompt_tokens": 33406,
+            "defined": true,
+            "effective_prompt_token_telemetry_complete": true,
+            "effective_prompt_tokens": 87230,
+            "ratio": 0.38296457640719933,
+            "token_telemetry_complete": true
+          },
+          "computed_prompt_tokens_observed": 33406,
+          "continuation_computed_prompt_tokens_observed": 20669,
+          "token_telemetry_complete": true,
+          "token_telemetry_missing_count": 0
+        },
+        "slo": {
+          "good_workflows": 3,
+          "goodput_workflows_per_s": 0.03152701802595715,
+          "jct_ms": 75000.0
+        },
+        "throughput_workflows_per_s": 0.03152701802595715,
+        "victim_accounting": {
+          "actual_reclaimed_blocks": 325,
+          "actual_victim_count": 6,
+          "unit": "retained_owner_victim_generation"
+        },
+        "workflows": {
+          "cancelled": 0,
+          "completed": 3,
+          "deadline_missed": 0,
+          "failed": 0,
+          "failure_inclusive_jct_ms_mean": 62043.787316652015,
+          "failure_inclusive_jct_ms_p95": 69219.72773193847,
+          "invalid_completed": 0,
+          "submitted": 3,
+          "timed_out": 0,
+          "truncated": 0,
+          "valid_completed": 3
+        }
+      },
+      "victim_accounting_source": "result.decision.victim_accounting"
+    }
+  },
+  "aware_vs_capacity_matched": {
+    "descriptive_point_contrasts": {
+      "analysis_role": "descriptive_point_contrast",
+      "endpoint_inclusion_gate": false,
+      "metrics": {
+        "active_sequence_occupancy_mean": {
+          "baseline": 0.5599162388543637,
+          "candidate": 0.5779136690647482,
+          "candidate_minus_baseline": 0.01799743021038447,
+          "percent_delta_vs_baseline": 3.2143075984380705
+        },
+        "all_computed_prompt_tokens": {
+          "baseline": 33406.0,
+          "baseline_telemetry_complete": true,
+          "baseline_telemetry_missing_count": 0,
+          "candidate": 32950.0,
+          "candidate_minus_baseline": -456.0,
+          "candidate_telemetry_complete": true,
+          "candidate_telemetry_missing_count": 0,
+          "comparison_complete": true,
+          "interpretation": "complete_observed_totals",
+          "percent_delta_vs_baseline": -1.3650242471412322
+        },
+        "batch_token_occupancy_mean": {
+          "baseline": 0.000686674367991759,
+          "candidate": 0.0007195298448741007,
+          "candidate_minus_baseline": 3.2855476882341704e-05,
+          "percent_delta_vs_baseline": 4.784724523565734
+        },
+        "critical_computed_prompt_tokens": {
+          "baseline": 20388.0,
+          "baseline_telemetry_complete": true,
+          "baseline_telemetry_missing_count": 0,
+          "candidate": 20606.0,
+          "candidate_minus_baseline": 218.0,
+          "candidate_telemetry_complete": true,
+          "candidate_telemetry_missing_count": 0,
+          "comparison_complete": true,
+          "interpretation": "complete_observed_totals",
+          "percent_delta_vs_baseline": 1.0692564253482442
+        },
+        "eviction_conditioned_recompute_computed_prompt_tokens": {
+          "baseline": 2119,
+          "candidate": 2006,
+          "candidate_minus_baseline": -113,
+          "percent_delta_vs_baseline": -5.332704105710241
+        },
+        "eviction_conditioned_recompute_request_count": {
+          "baseline": 2,
+          "candidate": 2,
+          "candidate_minus_baseline": 0,
+          "percent_delta_vs_baseline": 0.0
+        },
+        "gpu_equivalent_seconds_per_workflow": {
+          "baseline": 29.836853295962015,
+          "candidate": 28.576006535689036,
+          "candidate_minus_baseline": -1.2608467602729796,
+          "percent_delta_vs_baseline": -4.225803397450149
+        },
+        "mean_gpu_utilization_percent": {
+          "baseline": 92.58723361865074,
+          "candidate": 90.55840503163591,
+          "candidate_minus_baseline": -2.0288285870148286,
+          "percent_delta_vs_baseline": -2.191261697450848
+        },
+        "mean_ttft_ms": {
+          "baseline": 751.8692560363235,
+          "candidate": 702.3841832813464,
+          "candidate_minus_baseline": -49.48507275497707,
+          "percent_delta_vs_baseline": -6.58160609144343
+        },
+        "off_critical_computed_prompt_tokens": {
+          "baseline": 11585.0,
+          "baseline_telemetry_complete": true,
+          "baseline_telemetry_missing_count": 0,
+          "candidate": 10911.0,
+          "candidate_minus_baseline": -674.0,
+          "candidate_telemetry_complete": true,
+          "candidate_telemetry_missing_count": 0,
+          "comparison_complete": true,
+          "interpretation": "complete_observed_totals",
+          "percent_delta_vs_baseline": -5.817867932671558
+        },
+        "retained_total_block_ms": {
+          "baseline": 9226284.192197956,
+          "candidate": 8323172.050403198,
+          "candidate_minus_baseline": -903112.1417947579,
+          "percent_delta_vs_baseline": -9.788470883635458
+        },
+        "weighted_tpot_ms": {
+          "baseline": 27.479041443031917,
+          "candidate": 29.01478271324579,
+          "candidate_minus_baseline": 1.5357412702138724,
+          "percent_delta_vs_baseline": 5.588773077829841
+        }
+      },
+      "validity_gate": false
+    },
+    "point_contrasts": {
+      "actual_reclaimed_blocks": {
+        "aware": 216.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": -109.0,
+        "aware_relative_change_percent": -33.53846153846154,
+        "capacity_matched": 325.0,
+        "favorable_direction": null
+      },
+      "actual_victim_count": {
+        "aware": 4.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": -2.0,
+        "aware_relative_change_percent": -33.333333333333336,
+        "capacity_matched": 6.0,
+        "favorable_direction": null
+      },
+      "admission_wait_p95_ms": {
+        "aware": 2882.267329143358,
+        "aware_favorable_improvement_percent": 22.750113509912893,
+        "aware_minus_capacity_matched": -848.8285469822563,
+        "aware_relative_change_percent": -22.750113509912893,
+        "capacity_matched": 3731.0958761256143,
+        "favorable_direction": "lower"
+      },
+      "all_computed_tokens": {
+        "aware": 32950.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": -456.0,
+        "aware_relative_change_percent": -1.3650242471412322,
+        "capacity_matched": 33406.0,
+        "favorable_direction": null
+      },
+      "compute_amplification": {
+        "aware": 0.3800724386924124,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": -0.002892137714786913,
+        "aware_relative_change_percent": -0.7551971887111969,
+        "capacity_matched": 0.38296457640719933,
+        "favorable_direction": null
+      },
+      "continuation_computed_tokens": {
+        "aware": 20487.0,
+        "aware_favorable_improvement_percent": null,
+        "aware_minus_capacity_matched": -182.0,
+        "aware_relative_change_percent": -0.8805457448352605,
+        "capacity_matched": 20669.0,
+        "favorable_direction": null
+      },
+      "failure_inclusive_mean_jct_ms": {
+        "aware": 61767.79740001075,
+        "aware_favorable_improvement_percent": 0.44483086635685093,
+        "aware_minus_capacity_matched": -275.98991664126515,
+        "aware_relative_change_percent": -0.44483086635685093,
+        "capacity_matched": 62043.787316652015,
+        "favorable_direction": "lower"
+      },
+      "failure_inclusive_p95_jct_ms": {
+        "aware": 66049.61655810475,
+        "aware_favorable_improvement_percent": 4.579779894700465,
+        "aware_minus_capacity_matched": -3170.1111738337204,
+        "aware_relative_change_percent": -4.579779894700465,
+        "capacity_matched": 69219.72773193847,
+        "favorable_direction": "lower"
+      },
+      "slo_goodput_workflows_per_s": {
+        "aware": 0.032240240799527774,
+        "aware_favorable_improvement_percent": 2.262258907529427,
+        "aware_minus_capacity_matched": 0.0007132227735706237,
+        "aware_relative_change_percent": 2.262258907529427,
+        "capacity_matched": 0.03152701802595715,
+        "favorable_direction": "higher"
+      },
+      "throughput_workflows_per_s": {
+        "aware": 0.032240240799527774,
+        "aware_favorable_improvement_percent": 2.262258907529427,
+        "aware_minus_capacity_matched": 0.0007132227735706237,
+        "aware_relative_change_percent": 2.262258907529427,
+        "capacity_matched": 0.03152701802595715,
+        "favorable_direction": "higher"
+      }
+    }
+  },
+  "branches_per_workflow": 4,
+  "capacity_matching_contract": {
+    "fallback_to_aware_when_unavailable": true,
+    "force_alternative_identity_when_available": true,
+    "max_absolute_reclaimed_block_delta": 2,
+    "same_admission_flip": true,
+    "same_arrived_lease_count": true,
+    "same_victim_count": true
+  },
+  "failure_inclusive": true,
+  "incomplete_artifact_attempts": [],
+  "matrix_id": "p4ad_accl_capacity_matched_c512_dev_e2_v1",
+  "matrix_manifest": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4ad_capacity_matched_canary_manifest_c512_e2_v1_20260809.json",
+  "matrix_manifest_sha256": "8cc0acd3aac452d07280c2d8bfcb0828c373e332a7a392c313f8a1dbd3b1a455",
+  "results_root": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u_p4ad_four_way_capacity_matched_c512_e2_v1_20260809",
+  "schema_version": "ml_ttl_p4ad_capacity_matched_development_summary_v1",
+  "statistical_scope": "single bounded development block; point estimates only; no confidence interval or paper-level endpoint claim",
+  "study_role": "bounded_development",
+  "top_k": 1,
+  "treatment_evidence": {
+    "action_count": 3,
+    "actions": [
+      {
+        "action_id": "3789:29:chatcmpl-p4z-w1-0011-80bc6124",
+        "actual_victim_count": 2,
+        "alternative_candidate_count": 1,
+        "aware_lease_ids": [
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:19",
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:25"
+        ],
+        "aware_reclaimed_blocks": 75,
+        "aware_tuple": {
+          "arrived_lease_count": 0,
+          "confirmed_pending_lease_count": 1,
+          "critical_path_weight": 273.715349,
+          "critical_pending_lease_count": 1,
+          "lease_ids": [
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:19",
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:25"
+          ],
+          "logical_ttl_token_ms": 112320000.0,
+          "marginal_reclaimable_blocks": 75,
+          "remaining_horizon_token_ms": 98711787.95693815,
+          "retained_tokens": 3072
+        },
+        "candidate_count": 3,
+        "capacity_block_delta": 1,
+        "critical_tuple_contrast": true,
+        "forced_alternative": true,
+        "required_reclaim_blocks": 14,
+        "selected_lease_ids": [
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:24",
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:25"
+        ],
+        "selected_reclaimed_blocks": 76,
+        "selected_tuple": {
+          "arrived_lease_count": 0,
+          "confirmed_pending_lease_count": 1,
+          "critical_path_weight": 275.230888546875,
+          "critical_pending_lease_count": 1,
+          "lease_ids": [
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:24",
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:25"
+          ],
+          "logical_ttl_token_ms": 113280000.0,
+          "marginal_reclaimable_blocks": 76,
+          "remaining_horizon_token_ms": 110704544.33585703,
+          "retained_tokens": 3088
+        },
+        "victim_identity_contrast": true
+      },
+      {
+        "action_id": "4134:40:chatcmpl-p4z-w2-0008-8ac74495",
+        "actual_victim_count": 2,
+        "alternative_candidate_count": 2,
+        "aware_lease_ids": [
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:31",
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:35"
+        ],
+        "aware_reclaimed_blocks": 124,
+        "aware_tuple": {
+          "arrived_lease_count": 0,
+          "confirmed_pending_lease_count": 0,
+          "critical_path_weight": 74.79975997863635,
+          "critical_pending_lease_count": 2,
+          "lease_ids": [
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:31",
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:35"
+          ],
+          "logical_ttl_token_ms": 55680000.0,
+          "marginal_reclaimable_blocks": 124,
+          "remaining_horizon_token_ms": 52648248.42336774,
+          "retained_tokens": 3712
+        },
+        "candidate_count": 8,
+        "capacity_block_delta": -2,
+        "critical_tuple_contrast": true,
+        "forced_alternative": true,
+        "required_reclaim_blocks": 40,
+        "selected_lease_ids": [
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:28",
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:31"
+        ],
+        "selected_reclaimed_blocks": 122,
+        "selected_tuple": {
+          "arrived_lease_count": 0,
+          "confirmed_pending_lease_count": 0,
+          "critical_path_weight": 113.54273770424817,
+          "critical_pending_lease_count": 2,
+          "lease_ids": [
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:28",
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:31"
+          ],
+          "logical_ttl_token_ms": 55200000.0,
+          "marginal_reclaimable_blocks": 122,
+          "remaining_horizon_token_ms": 46741403.3202976,
+          "retained_tokens": 3680
+        },
+        "victim_identity_contrast": true
+      },
+      {
+        "action_id": "4629:47:chatcmpl-p4z-w1-0017-b75c7779",
+        "actual_victim_count": 2,
+        "alternative_candidate_count": 1,
+        "aware_lease_ids": [
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:40",
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:44"
+        ],
+        "aware_reclaimed_blocks": 127,
+        "aware_tuple": {
+          "arrived_lease_count": 0,
+          "confirmed_pending_lease_count": 0,
+          "critical_path_weight": 54.65593952413174,
+          "critical_pending_lease_count": 2,
+          "lease_ids": [
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:40",
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:44"
+          ],
+          "logical_ttl_token_ms": 56400000.0,
+          "marginal_reclaimable_blocks": 127,
+          "remaining_horizon_token_ms": 50369157.83409029,
+          "retained_tokens": 3760
+        },
+        "candidate_count": 5,
+        "capacity_block_delta": 0,
+        "critical_tuple_contrast": true,
+        "forced_alternative": true,
+        "required_reclaim_blocks": 19,
+        "selected_lease_ids": [
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:41",
+          "hard-kv:9758050de1bf49879eb4081cc7638d01:44"
+        ],
+        "selected_reclaimed_blocks": 127,
+        "selected_tuple": {
+          "arrived_lease_count": 0,
+          "confirmed_pending_lease_count": 0,
+          "critical_path_weight": 99.00420610487004,
+          "critical_pending_lease_count": 2,
+          "lease_ids": [
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:41",
+            "hard-kv:9758050de1bf49879eb4081cc7638d01:44"
+          ],
+          "logical_ttl_token_ms": 56400000.0,
+          "marginal_reclaimable_blocks": 127,
+          "remaining_horizon_token_ms": 51118382.627397776,
+          "retained_tokens": 3760
+        },
+        "victim_identity_contrast": true
+      }
+    ],
+    "capacity_match_count": 3,
+    "critical_tuple_contrast_count": 3,
+    "forced_alternative_count": 3,
+    "max_absolute_capacity_block_delta": 2,
+    "tolerance_blocks": 2,
+    "treatment_applied": true,
+    "victim_identity_contrast_count": 3
+  },
+  "workload_profile": "p4ad-heldout-four-way-branching-exposure-v1-c512"
+}

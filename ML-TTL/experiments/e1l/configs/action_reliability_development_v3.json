@@ -1,0 +1,54 @@
+{
+  "schema_version": "ml_ttl_e1l_action_reliability_config_v1",
+  "experiment_id": "e1l_action_reliability",
+  "run_id": "e1l_20260730_utility_weighted_action_reliability_development_v3",
+  "mode": "nested_grouped_development",
+  "inputs": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/events.jsonl",
+    "workflow_decisions_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/workflow_decisions.jsonl",
+    "training_events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl",
+    "collection_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+    "frozen_files": {
+      "e1l_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/events.jsonl", "sha256": "b5c64203f321fd2be63af0c415bb40858255fdaf0a7f193a90bdd18fa1988f5c"},
+      "e1l_workflow_decisions": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/workflow_decisions.jsonl", "sha256": "215a9188f12fdbd5cb4a26ce6c6562b4c8db501e799f2a76be6e9f6982c5107a"},
+      "e1l_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/summary/result.json", "sha256": "8a9b9aba4f6d2880f0dff97bff9195c14c91bfdc2a73eb74003c2d4d34a3b7ee"},
+      "e1l_collection_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json", "sha256": "c821174169b6493ad3f324f7e0373a9cc43321083175720a7ca0930af785ee39"},
+      "e1g_training_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "e1g_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py", "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"},
+      "e1h_prediction_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1h_workflow_holdout.py", "sha256": "9d6d63d8cfcd9227df6f5b52a8c88b6c10b8e9e0ee976f1d4e6bdb3200e4624c"}
+    }
+  },
+  "model": {
+    "family": "utility_weighted_l2_logistic",
+    "sample_weighting": "absolute_fallback_gain",
+    "l2_penalties": [0.001, 0.01, 0.1, 1.0],
+    "thresholds": [0.35, 0.5, 0.65, 0.8],
+    "learning_rate": 0.05,
+    "max_steps": 5000,
+    "tolerance": 1e-8
+  },
+  "cross_validation": {
+    "group_key": ["workflow_type", "value_profile", "team_profile"],
+    "outer_folds": 4,
+    "inner_folds": 3,
+    "outer_seed": 2026073034,
+    "inner_seed": 2026073035,
+    "final_seed": 2026073036
+  },
+  "gates": {
+    "min_harmful_recall": 0.65,
+    "min_beneficial_retention": 0.80,
+    "require_positive_bootstrap_lower_bound": true
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073037
+  },
+  "claim_boundary": [
+    "E1l-1 v3 is a development iteration motivated by v2's costly indistinguishable race conflicts.",
+    "Training weights equal absolute realized fallback value; equal-value conflicts have zero training influence.",
+    "Prediction-risk features expose selected-agent cell support, Conditional-versus-pooled disagreement, and Bernoulli utility uncertainty available at decision time.",
+    "All repetitions from one workflow-type, value-profile, and team-profile cell remain in one cross-validation fold.",
+    "A passing development gate only permits a newly seeded holdout and does not establish physical GPU KV, JCT, throughput, CPU offload, or production superiority."
+  ]
+}

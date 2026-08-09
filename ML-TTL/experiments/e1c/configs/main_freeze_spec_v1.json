@@ -1,0 +1,146 @@
+{
+  "schema_version": "ml_ttl_e1c_main_freeze_spec_v1",
+  "freeze_id": "e1c_20260728_main_freeze_v1",
+  "phase": "preregistered_before_pilot_promotion",
+  "decision_task_counts": {
+    "MAIN_180": 180,
+    "MAIN_225": 225
+  },
+  "inputs": {
+    "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+    "smoke_config": "experiments/e1c/configs/smoke_single_4090.json",
+    "canary_config": "experiments/e1c/configs/canary_single_4090_step10.json",
+    "pilot_configs": [
+      "experiments/e1c/configs/pilot_b0_single_4090_v2.json",
+      "experiments/e1c/configs/pilot_b1_single_4090_v2.json",
+      "experiments/e1c/configs/pilot_b2_single_4090_v2.json"
+    ],
+    "pilot_selection_manifest": "experiments/e1c/configs/pilot_selection_manifest_v2.json"
+  },
+  "metadata_projection": {
+    "record_order": "source_index_ascending",
+    "record_fields": [
+      "source_index",
+      "instance_id",
+      "repo",
+      "problem_statement",
+      "created_at"
+    ],
+    "canonical_json": "one compact JSON array with sorted object keys and one trailing newline",
+    "expected_record_count": 500,
+    "sha256": "ea1c1e88cad3ffab2dad73ece818576fb693a6fae4b1c8df385619e00fef32fd"
+  },
+  "development_exclusion": {
+    "expected_unique_task_count": 35,
+    "sources": [
+      "smoke config",
+      "canary config",
+      "three pilot configs",
+      "three immutable pilot raw selection manifests"
+    ],
+    "require_exact_source_agreement": true
+  },
+  "selection_algorithm": {
+    "benefit_or_duration_fields_used": false,
+    "repository_quota": "closest proportional integer allocation subject to quota >= min(5, eligible repo tasks), quota <= eligible repo tasks, and exact promoted task count; adjustment minimizes exact squared-deviation increment with repository-name tie break",
+    "within_repository_order": [
+      "created_at",
+      "source_index",
+      "instance_id"
+    ],
+    "within_repository_sampling": "for quota q from N eligible tasks, select zero-based rank floor((2*k+1)*N/(2*q)) for k=0..q-1",
+    "planned_split": "within each repository, selected tasks stay in created_at order; train=max(1,floor(0.6*q)), validation=max(1,floor(0.2*q)), and the remainder is test",
+    "split_ratios": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "minimum_tasks_per_repository": 5,
+    "expected_main_repository_count": 10,
+    "expected_source_repository_count": 12
+  },
+  "block_design": {
+    "analysis_block_size": 20,
+    "acquisition_shard_size": 10,
+    "acquisition_shards_per_full_analysis_block": 2,
+    "last_shard_may_be_smaller": true,
+    "assignment": "scarce repositories first; minimize same-repo count in acquisition shard, then analysis block, then normalized shard fill, then cyclic deterministic tie break",
+    "execution_order": "within a shard sort by within-repository selected rank, repository, created_at, source_index, instance_id"
+  },
+  "output_naming": {
+    "run_id_template": "e1c_20260728_main{task_count}_s{shard_index:02d}_qwen3_8b_single_4090_v1",
+    "source_id_template": "e1c_swebench_main{task_count}_s{shard_index:02d}_qwen3_8b_single_4090_v1",
+    "config_filename_template": "main{task_count}_s{shard_index:02d}_single_4090_v1.json"
+  },
+  "collection_template": {
+    "paths": {
+      "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+      "model_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+      "continuum_root": "/home/data/25_oyzx/continuum/vllm-continuum",
+      "vllm_executable": "/home/data/25_oyzx/continuum/continuum/bin/vllm",
+      "mini_extra_executable": "/home/data/25_oyzx/continuum/continuum/bin/mini-extra",
+      "agent_config_path": "/home/data/25_oyzx/continuum/vllm-continuum/mini-swe-agent/src/minisweagent/config/extra/swebench.yaml"
+    },
+    "runtime": {
+      "gpu_index": 0,
+      "gpu_count": 1,
+      "port": 8100,
+      "workers": 4,
+      "minimum_free_disk_gib": 80,
+      "minimum_free_docker_gib": 80,
+      "max_preflight_gpu_memory_used_mib": 1024,
+      "max_preflight_gpu_utilization_pct": 20,
+      "pull_missing_images": true,
+      "docker_pull_timeout_s": 3600,
+      "server_start_timeout_s": 900,
+      "workload_timeout_s": 5400,
+      "server_shutdown_timeout_s": 180
+    },
+    "server": {
+      "scheduling_policy": "fcfs",
+      "tensor_parallel_size": 1,
+      "dtype": "bfloat16",
+      "gpu_memory_utilization": 0.82,
+      "max_model_len": 16384,
+      "max_num_seqs": 4,
+      "max_num_batched_tokens": 8192,
+      "enable_prefix_caching": true,
+      "enforce_eager": true
+    },
+    "agent": {
+      "step_limit": 10,
+      "job_timeout_s": 900,
+      "max_completion_tokens": 2048,
+      "model_retry_attempts": 1,
+      "arrival_mode": "workers",
+      "arrival_seed_base": 2026072900,
+      "jps": 0.01
+    },
+    "integrity": {
+      "min_reuse_events_per_program": 2,
+      "min_valid_actions_per_program": 3,
+      "max_truncated_no_action_fraction": 0.05,
+      "max_invalid_action_fraction_per_program": 0.2,
+      "max_malformed_no_action_responses": 0,
+      "max_multiple_action_responses": 0,
+      "max_unclassified_action_responses": 0,
+      "allowed_exit_statuses": [
+        "Submitted",
+        "LimitsExceeded"
+      ],
+      "max_context_failures": 0,
+      "max_oom_failures": 0,
+      "max_job_or_model_timeouts": 0,
+      "max_unclassified_failures": 0,
+      "require_exact_request_join": true,
+      "require_zero_mismatch": true
+    }
+  },
+  "claim_boundary": [
+    "Main task identities are selected without pilot latency values, TTL benefit labels, predictive metrics, or task outcomes.",
+    "Pilot gap counts determine only the preregistered MAIN_180 or MAIN_225 branch.",
+    "Each raw acquisition run contains at most ten tasks for disk headroom and failure isolation.",
+    "Two acquisition shards form one twenty-task analysis block when enough tasks remain.",
+    "Collection integrity does not establish ML predictive gain; the frozen E1 offline evaluation remains required."
+  ]
+}

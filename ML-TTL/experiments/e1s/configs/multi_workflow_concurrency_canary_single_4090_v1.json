@@ -1,0 +1,49 @@
+{
+  "schema_version": "ml_ttl_e1s_concurrency_canary_config_v1",
+  "experiment_id": "e1s_real_workflow_concurrency_canary",
+  "run_id": "e1s_20260730_qwen3_8b_single_4090_real_workflow_concurrency_v1",
+  "mode": "multi_workflow_concurrency_canary",
+  "base_canary_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1q/configs/immediate_handoff_paced_pressure_canary_single_4090_v2.json",
+  "engine_overrides": {
+    "max_num_seqs": 4
+  },
+  "measurement_overrides": {
+    "repeats": 3,
+    "concurrency_levels": [1, 2, 4],
+    "expected_workflows": 6,
+    "expected_sessions": 27,
+    "expected_workflow_runs": 162,
+    "pressure_tokens": [],
+    "seed": 2026073311
+  },
+  "additional_frozen_files": {
+    "measurement_reliability_v2_config": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1r/configs/powered_measurement_reliability_single_4090_v2.json",
+      "sha256": "60f0aa8155a9d70ffe65d4523c5eb3d8ce7a8171d9de6aa5304c66fa2cd8f0f7"
+    },
+    "measurement_reliability_v2_result": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1r/e1r_20260730_qwen3_8b_single_4090_powered_measurement_reliability_v2/summary/result.json",
+      "sha256": "9335df1525d8daf8c918076bb1cdad02e64a0c53aaf62d392ae047188090ab1f"
+    }
+  },
+  "statistics": {
+    "status": "exploratory_canary",
+    "primary_unit": "six_workflow_session",
+    "primary_interaction": "gated_c4_throughput_gain_minus_gated_c1_throughput_gain"
+  },
+  "gates": {
+    "min_c4_throughput_gain_pct": 1.0,
+    "min_amplification_percentage_points": 0.5,
+    "max_computed_token_increase": 0,
+    "max_p95_jct_increase_pct": 2.0,
+    "max_p95_load_to_tool_start_ms": 5.0
+  },
+  "claim_boundary": [
+    "E1s is an exploratory mechanism-selected canary over the six frozen E1q and E1r workflows.",
+    "It replaces synthetic pressure with overlapping real workflow lifecycles at concurrency one, two, and four.",
+    "All arms process the same six workflows with cyclic arm and workflow ordering.",
+    "A signal only permits a fresh online-load experiment and cannot establish policy superiority.",
+    "A no-signal result bounds the current frozen policy under this cache geometry and workflow set.",
+    "CPU offload, shared-prefix policy changes, network tools, and multi-model generalization remain outside scope."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "ml_ttl_e1j_workflow_ab_config_v1",
+  "experiment_id": "e1j_arrival_claim_workflow_ab",
+  "run_id": "e1j_20260730_qwen3_8b_single_4090_workflow_ab_v1",
+  "mode": "arrival_claim_workflow_ab",
+  "model": {
+    "path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "tokenizer_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B"
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "block_size": 16,
+    "max_model_len": 2304,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 18432,
+    "gpu_memory_utilization": 0.82,
+    "num_gpu_blocks_override": 256
+  },
+  "inputs": {
+    "e1i_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1i/configs/low_cost_pilot_single_4090_v2.json",
+    "frozen_files": {
+      "e1i_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1i/configs/low_cost_pilot_single_4090_v2.json", "sha256": "2f8db4bcc7fb2f32c98ec73db8521aad5de75cddef9d1da6ab1812d705fc682c"},
+      "e1h_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1h/e1h_20260730_frozen_local_search_holdout_v1/raw/events.jsonl", "sha256": "fb0d70631090638e5d6b2f852e143991ceff4cffa52eee884de1ccab06fd5d1b"},
+      "e1h_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1h/configs/confirmatory_holdout_v1.json", "sha256": "54c2007fedb5b84fa4c495d17f4e72ace4b749dff3e95d36dff331deac3e8d31"},
+      "e1h_corpus_manifest": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1h/search_corpus_holdout_v1/CORPUS_MANIFEST.json", "sha256": "d881d31d94a1ca14d92eadb029170fd7bed4345651371e4cbeec4ca1c17333ed"},
+      "current_adapter": {"path": "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py", "sha256": "5b7970e03941f44038e683a69909b1221005316475ce021218686c16daf658c6"},
+      "current_block_pool": {"path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py", "sha256": "b2c14c30004121342cf2fb22cd7ee8766c10ce2deb22284cc74e58c1019128ae"},
+      "current_kv_manager": {"path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/kv_cache_manager.py", "sha256": "5d431899fab4ce8019d6eab040115fe1e279e05c2c5959dba0703ed4ca21839c"}
+    }
+  },
+  "measurement": {
+    "arms": ["current_expiry", "arrival_claim"],
+    "repeats": 2,
+    "expected_trials": 36,
+    "probe_suffix_tokens": 32,
+    "pressure_tokens": [1024, 1024, 1024, 496],
+    "arrival_claim_max_ms": 1000.0,
+    "cpu_offload_enabled": false,
+    "seed": 2026073021
+  },
+  "statistics": {
+    "pairing_unit": "workflow_template_repeat",
+    "cluster_unit": "workflow_template",
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073022,
+    "interval": 0.90
+  },
+  "gates": {
+    "max_p95_jct_ratio": 1.05
+  },
+  "claim_boundary": [
+    "E1j-1 freezes the nine E1i-1 v2 workflows, per-tool value TTL actions, local rg tools, pressure, and continuation branches.",
+    "The only paired intervention is current wall-clock expiry versus bounded arrival-to-admission claim.",
+    "The primary endpoint is paired mean workflow completion time with a workflow-cluster 90 percent bootstrap interval.",
+    "Computed continuation tokens and p95 JCT are performance guardrails; claim ownership, release, branch identity, and final cleanup are integrity gates.",
+    "Two repeats per workflow provide a low-cost workflow signal and cannot establish production superiority.",
+    "CPU offload, conditional policy selection, network tools, quality endpoints, and multi-model comparisons are excluded."
+  ]
+}

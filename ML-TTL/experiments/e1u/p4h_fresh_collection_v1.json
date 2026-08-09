@@ -1,0 +1,100 @@
+{
+  "schema_version": "ml_ttl_e1m_multi_scenario_config_v1",
+  "experiment_id": "p4h_fresh_multi_workflow_collection",
+  "run_id": "p4h_20260802_fresh_scenarios_m_to_p_v1",
+  "mode": "prospective_fresh_multi_scenario_local_tool_collection",
+  "result_namespace": "e1u",
+  "expected_scenarios": 4,
+  "expected_existing_scenarios": 0,
+  "require_scenario_coverage": false,
+  "inputs": {
+    "base_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+    "frozen_files": {
+      "base_config": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+        "sha256": "c821174169b6493ad3f324f7e0373a9cc43321083175720a7ca0930af785ee39"
+      },
+      "e1g_training_events": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl",
+        "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"
+      },
+      "frozen_gate": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_reliability_gate_freeze_v1/model/frozen_gate.json",
+        "sha256": "1f8b4949d98ae7b73405b38875914646a34f856663b0cd8ab1433de99a21536e"
+      },
+      "freeze_result": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_reliability_gate_freeze_v1/summary/result.json",
+        "sha256": "12d720b511a79cc859e68f01221bec95eb872b2191e05c19c84818404ef48b20"
+      },
+      "e1g_model_source": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py",
+        "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"
+      },
+      "e1h_collector_source": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1h_workflow_holdout.py",
+        "sha256": "9d6d63d8cfcd9227df6f5b52a8c88b6c10b8e9e0ee976f1d4e6bdb3200e4624c"
+      },
+      "e1k_decision_source": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1k_conditional_reliability.py",
+        "sha256": "d9ed0ac2de2fefa4d24002799b8c90b94fa138934aeb4f528107d41e2de0dda4"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "scenario_m",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/p4h_scenario_m",
+      "corpus_seed": 2026080211,
+      "order_seed": 2026080212,
+      "target_seed": 2026080213,
+      "query_patterns": {
+        "common": ["P4H_M_COMMON_1", "P4H_M_COMMON_2", "P4H_M_COMMON_3"],
+        "sparse": ["P4H_M_SPARSE_1", "P4H_M_SPARSE_2", "P4H_M_SPARSE_3"],
+        "absent": ["P4H_M_ABSENT_1", "P4H_M_ABSENT_2", "P4H_M_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_n",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/p4h_scenario_n",
+      "corpus_seed": 2026080221,
+      "order_seed": 2026080222,
+      "target_seed": 2026080223,
+      "query_patterns": {
+        "common": ["P4H_N_COMMON_1", "P4H_N_COMMON_2", "P4H_N_COMMON_3"],
+        "sparse": ["P4H_N_SPARSE_1", "P4H_N_SPARSE_2", "P4H_N_SPARSE_3"],
+        "absent": ["P4H_N_ABSENT_1", "P4H_N_ABSENT_2", "P4H_N_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_o",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/p4h_scenario_o",
+      "corpus_seed": 2026080231,
+      "order_seed": 2026080232,
+      "target_seed": 2026080233,
+      "query_patterns": {
+        "common": ["P4H_O_COMMON_1", "P4H_O_COMMON_2", "P4H_O_COMMON_3"],
+        "sparse": ["P4H_O_SPARSE_1", "P4H_O_SPARSE_2", "P4H_O_SPARSE_3"],
+        "absent": ["P4H_O_ABSENT_1", "P4H_O_ABSENT_2", "P4H_O_ABSENT_3"]
+      }
+    },
+    {
+      "scenario_id": "scenario_p",
+      "corpus_root": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/p4h_scenario_p",
+      "corpus_seed": 2026080241,
+      "order_seed": 2026080242,
+      "target_seed": 2026080243,
+      "query_patterns": {
+        "common": ["P4H_P_COMMON_1", "P4H_P_COMMON_2", "P4H_P_COMMON_3"],
+        "sparse": ["P4H_P_SPARSE_1", "P4H_P_SPARSE_2", "P4H_P_SPARSE_3"],
+        "absent": ["P4H_P_ABSENT_1", "P4H_P_ABSENT_2", "P4H_P_ABSENT_3"]
+      }
+    }
+  ],
+  "claim_boundary": [
+    "The reliability gate and its freeze result predate every scenario M-P artifact.",
+    "Scenarios M-P use disjoint corpus, order, target, and query seed blocks.",
+    "Coverage and utility labels cannot exclude scenarios or select prospective GPU workflows.",
+    "GPU workflow selection may use only frozen-model predictions, declared strata, and deterministic hashes.",
+    "This collection alone supports no physical KV, JCT, throughput, or GPU claim."
+  ]
+}

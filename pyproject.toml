@@ -1,0 +1,36 @@
+[project]
+name = "accl-research"
+version = "0.1.0"
+description = "Adaptive critical-path-aware KV cache leasing experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "aiohttp==3.14.1",
+  "httpx==0.28.1",
+  "langchain==1.3.9",
+  "langchain-mcp-adapters==0.2.1",
+  "langchain-openai==1.1.14",
+  "langgraph==1.2.9",
+  "mcp==1.28.1",
+  "openai==2.52.0",
+  "pydantic==2.13.4",
+  "python-dotenv==1.2.2",
+  "requests==2.34.2",
+  "tavily-python==0.7.5",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==9.1.1",
+  "ruff==0.16.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["ML-TTL/src", "."]
+testpaths = ["ML-TTL/tests", "offload/tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"

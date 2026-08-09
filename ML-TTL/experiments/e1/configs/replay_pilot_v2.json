@@ -1,0 +1,107 @@
+{
+  "schema_version": "ml_ttl_e1_predictability_config_v2",
+  "experiment_id": "e1_swebench_replay_negative_control_v2",
+  "run_id": "e1_20260728_swebench_replay_pilot_v2",
+  "mode": "negative_control",
+  "data": {
+    "adapter": "continuum_replay",
+    "source_id": "continuum_swebench_replay",
+    "result_paths": [
+      "../offload/experiments/results/continuum_swebench_v1/pressure_seed0.json",
+      "../offload/experiments/results/continuum_swebench_v1/pressure_seed1.json"
+    ],
+    "metadata_path": "../Agentrix/benchmark/data/swebench_verified.jsonl"
+  },
+  "split": {
+    "group_field": "program_id",
+    "stratify_by": "repo",
+    "ratios": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "order": "within_repo_swebench_created_at",
+    "allow_group_overlap": false,
+    "allow_repo_overlap": true,
+    "estimand": "future_programs_within_observed_repositories"
+  },
+  "methods": {
+    "baseline": {
+      "name": "paper_per_tool_global_fixed_ecdf",
+      "history_threshold": 100,
+      "default_mean_ms": 1000
+    },
+    "conditional": {
+      "name": "permutation_calibrated_depth_one_survival_tree",
+      "feature_family": "task_static_primary",
+      "features": [
+        "problem_chars",
+        "problem_lines",
+        "problem_code_fences"
+      ],
+      "max_numeric_thresholds": 3,
+      "max_categories": 5,
+      "min_branch_samples": 20,
+      "min_branch_programs": 5,
+      "min_branch_repos": 2,
+      "branch_prior_strength": 40,
+      "tool_prior_strength": 20,
+      "min_validation_habs_reduction_fraction": 0.01
+    }
+  },
+  "metrics": {
+    "primary": "horizon_averaged_brier_score",
+    "horizons_ms": [
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      400
+    ],
+    "secondary": [
+      "horizon_nll",
+      "calibration_error",
+      "candidate_class_headroom_diagnostic"
+    ]
+  },
+  "statistics": {
+    "bootstrap_scheme": "repo_program_hierarchical_nonparametric",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20260728,
+    "permutation": {
+      "scheme": "program_trajectory_within_signature",
+      "calibration_repetitions": 199,
+      "evaluation_repetitions": 199,
+      "seed": 20260729,
+      "selection_alpha": 0.05,
+      "test_alpha": 0.05,
+      "min_permutable_validation_programs": 5
+    }
+  },
+  "readiness": {
+    "min_reuse_events": 1000,
+    "min_programs": 100,
+    "min_repos": 10,
+    "min_train_programs": 50,
+    "min_validation_programs": 20,
+    "min_test_programs": 20,
+    "min_validation_repos": 5,
+    "min_test_repos": 10,
+    "required_duration_origin": "measured_server_inter_request"
+  },
+  "gates": {
+    "scientific_decision": false,
+    "max_abs_control_habs_reduction_fraction": 0.05,
+    "min_habs_reduction_fraction": 0.05,
+    "max_calibration_relative_degradation": 0.1,
+    "max_null_selection_rate": 0.06
+  },
+  "claim_boundary": [
+    "This v2 pilot is a post-v1 method-development negative control.",
+    "SWE-Bench task attributes are real and replay gaps are generated.",
+    "The primary feature family contains only static task attributes.",
+    "No result from this run is eligible as evidence about measured TTL gaps."
+  ]
+}

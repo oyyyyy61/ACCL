@@ -1,0 +1,183 @@
+{
+  "schema_version": "ml_ttl_e1c_main_freeze_spec_v2",
+  "freeze_id": "e1c_20260728_main_freeze_v2",
+  "phase": "preregistered_before_pilot_promotion",
+  "decision_task_counts": {
+    "MAIN_180": 180,
+    "MAIN_225": 225
+  },
+  "expected_selection_payload_sha256": {
+    "MAIN_180": "1d5b318cb60d90c5fd42ef8347310d366d366a5f08b014d4f4bb2d608d4bd36b",
+    "MAIN_225": "92ed30890a52bd481fedec1dcd3f8bdc8b5a3d0f7e7c5640a51f556b01bac989"
+  },
+  "inputs": {
+    "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+    "smoke_config": "experiments/e1c/configs/smoke_single_4090.json",
+    "canary_config": "experiments/e1c/configs/canary_single_4090_step10.json",
+    "pilot_configs": [
+      "experiments/e1c/configs/pilot_b0_single_4090_v3.json",
+      "experiments/e1c/configs/pilot_b1_single_4090_v3.json",
+      "experiments/e1c/configs/pilot_b2_single_4090_v3.json"
+    ],
+    "pilot_selection_manifest": "experiments/e1c/configs/pilot_selection_manifest_v2.json"
+  },
+  "development_evidence": {
+    "smoke": {
+      "raw_run": "data/e1/swebench_real/runs/e1c_20260728_smoke_qwen3_8b_single_4090",
+      "result_run": "results/e1c/e1c_20260728_smoke_qwen3_8b_single_4090",
+      "run_id": "e1c_20260728_smoke_qwen3_8b_single_4090",
+      "required_decision": "TRACE_SMOKE_PASS",
+      "result_manifest_sha256": "72680993eba666e7c2368a557e69c5179df51e84dfe5549c486f6b8b98127116",
+      "selection_manifest_sha256": "aa2a4e0710504c5c0e58d4e68abad6aa23945dda70ea730efddf0f9d3f3d4261"
+    },
+    "canary": {
+      "raw_run": "data/e1/swebench_real/runs/e1c_20260728_canary_qwen3_8b_single_4090_step10",
+      "source_result_run": "results/e1c/e1c_20260728_canary_qwen3_8b_single_4090_step10",
+      "reaudit_result_run": "results/e1c/e1c_20260728_canary_qwen3_8b_single_4090_step10_reaudit_v4",
+      "source_run_id": "e1c_20260728_canary_qwen3_8b_single_4090_step10",
+      "reaudit_run_id": "e1c_20260728_canary_qwen3_8b_single_4090_step10_reaudit_v4",
+      "required_decision": "TRACE_CANARY_PASS",
+      "source_result_manifest_sha256": "4bc94a89363bb3ff8572c790f7354e967fe7fd660904e78321d3bfddc659e940",
+      "reaudit_result_manifest_sha256": "6b5be5c990eecbee8fee4971a83ec30b54c71f5a5c0d4d5a104edf45454cd4ce",
+      "selection_manifest_sha256": "06f3041e7d4ae64d0f52802703e1541742f967d5007097b3ee05dff7b0df70c8"
+    }
+  },
+  "metadata_projection": {
+    "record_order": "source_index_ascending",
+    "record_fields": [
+      "source_index",
+      "instance_id",
+      "repo",
+      "problem_statement",
+      "created_at"
+    ],
+    "canonical_json": "one compact JSON array with sorted object keys and one trailing newline",
+    "expected_record_count": 500,
+    "sha256": "ea1c1e88cad3ffab2dad73ece818576fb693a6fae4b1c8df385619e00fef32fd"
+  },
+  "development_exclusion": {
+    "expected_unique_task_count": 35,
+    "sources": [
+      "immutable smoke raw and result manifest",
+      "immutable canary raw, source manifest, and re-audit v4 manifest",
+      "three pilot v3 configs",
+      "three immutable pilot raw and result manifests"
+    ],
+    "require_exact_source_agreement": true
+  },
+  "selection_algorithm": {
+    "benefit_or_duration_fields_used": false,
+    "repository_quota": "closest proportional integer allocation subject to quota >= min(5, eligible repo tasks), quota <= eligible repo tasks, and exact promoted task count; adjustment minimizes exact squared-deviation increment with repository-name tie break",
+    "within_repository_order": [
+      "created_at",
+      "source_index",
+      "instance_id"
+    ],
+    "within_repository_sampling": "for quota q from N eligible tasks, select zero-based rank floor((2*k+1)*N/(2*q)) for k=0..q-1",
+    "planned_split": "within each repository, selected tasks stay in created_at order; train=max(1,floor(0.6*q)), validation=max(1,floor(0.2*q)), and the remainder is test",
+    "split_ratios": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "minimum_tasks_per_repository": 5,
+    "expected_main_repository_count": 10,
+    "expected_source_repository_count": 12
+  },
+  "block_design": {
+    "analysis_block_size": 20,
+    "acquisition_shard_size": 10,
+    "acquisition_shards_per_full_analysis_block": 2,
+    "last_shard_may_be_smaller": true,
+    "assignment": "scarce repositories first; minimize same-repo count in acquisition shard, then analysis block, then normalized shard fill, then cyclic deterministic tie break",
+    "execution_order": "within a shard sort by within-repository selected rank, repository, created_at, source_index, instance_id"
+  },
+  "output_naming": {
+    "run_id_template": "e1c_20260728_main{task_count}_s{shard_index:02d}_qwen3_8b_single_4090_v2",
+    "source_id_template": "e1c_swebench_main{task_count}_s{shard_index:02d}_qwen3_8b_single_4090_v2",
+    "config_filename_template": "main{task_count}_s{shard_index:02d}_single_4090_v2.json"
+  },
+  "collection_template": {
+    "paths": {
+      "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+      "model_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+      "continuum_root": "/home/data/25_oyzx/continuum/vllm-continuum",
+      "vllm_executable": "/home/data/25_oyzx/continuum/continuum/bin/vllm",
+      "mini_extra_executable": "/home/data/25_oyzx/continuum/continuum/bin/mini-extra",
+      "agent_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1c/configs/agents/swebench_qwen3_nothink_obs2k_v3.yaml"
+    },
+    "runtime": {
+      "gpu_index": 0,
+      "gpu_count": 1,
+      "port": 8100,
+      "workers": 4,
+      "minimum_free_disk_gib": 80,
+      "minimum_free_docker_gib": 80,
+      "max_preflight_gpu_memory_used_mib": 1024,
+      "max_preflight_gpu_utilization_pct": 20,
+      "pull_missing_images": true,
+      "docker_pull_timeout_s": 3600,
+      "server_start_timeout_s": 900,
+      "workload_timeout_s": 5400,
+      "server_shutdown_timeout_s": 180
+    },
+    "server": {
+      "scheduling_policy": "fcfs",
+      "tensor_parallel_size": 1,
+      "dtype": "bfloat16",
+      "gpu_memory_utilization": 0.82,
+      "max_model_len": 16384,
+      "max_num_seqs": 4,
+      "max_num_batched_tokens": 8192,
+      "enable_prefix_caching": true,
+      "enforce_eager": true
+    },
+    "agent": {
+      "step_limit": 10,
+      "job_timeout_s": 900,
+      "max_completion_tokens": 2048,
+      "model_retry_attempts": 1,
+      "arrival_mode": "workers",
+      "arrival_seed_base": 2026072900,
+      "jps": 0.01
+    },
+    "integrity": {
+      "min_reuse_events_per_program": 2,
+      "min_valid_actions_per_program": 3,
+      "max_truncated_no_action_fraction": 0.05,
+      "max_invalid_action_fraction_per_program": 0.2,
+      "max_malformed_no_action_responses": 0,
+      "max_multiple_action_responses": 0,
+      "max_unclassified_action_responses": 0,
+      "allowed_exit_statuses": [
+        "Submitted",
+        "LimitsExceeded"
+      ],
+      "max_context_failures": 0,
+      "max_oom_failures": 0,
+      "max_job_or_model_timeouts": 0,
+      "max_unclassified_failures": 0,
+      "require_exact_request_join": true,
+      "require_zero_mismatch": true
+    },
+    "data_generating_process": {
+      "revision_id": "qwen3_soft_nothink_obs2k_v3",
+      "reasoning_control": "system_prompt_soft_switch_/no_think",
+      "normal_observation_output_char_cap": 2000,
+      "timeout_observation_output_char_cap": 2000,
+      "retained_output_head_chars": 1000,
+      "retained_output_tail_chars": 1000,
+      "max_completion_tokens": 2048,
+      "max_model_len": 16384,
+      "validation_status": "requires_passed_repair_canary"
+    }
+  },
+  "claim_boundary": [
+    "Main task identities are selected without pilot latency values, TTL benefit labels, predictive metrics, or task outcomes.",
+    "Pilot gap counts determine only the preregistered MAIN_180 or MAIN_225 branch.",
+    "Each raw acquisition run contains at most ten tasks for disk headroom and failure isolation.",
+    "Two acquisition shards form one twenty-task analysis block when enough tasks remain.",
+    "Main uses the repair-canary-validated qwen3_soft_nothink_obs2k_v3 data-generating process.",
+    "Collection integrity does not establish ML predictive gain; the frozen E1 offline evaluation remains required."
+  ]
+}

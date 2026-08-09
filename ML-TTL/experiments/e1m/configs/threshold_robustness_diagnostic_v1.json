@@ -1,0 +1,17 @@
+{
+  "run_id": "e1m_20260730_fixed_threshold_robustness_diagnostic_v1",
+  "input": {
+    "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_scenario_held_out_action_reliability_exploratory_v1/raw/nested_oof_predictions.jsonl",
+    "sha256": "4ab4f281c1c9236f690567de7f690083207ce2cf3a5f1fbb3eccac2abee9dccb"
+  },
+  "thresholds": [0.35, 0.5, 0.65, 0.8],
+  "event_denominator": 1944,
+  "events_per_scenario": 486,
+  "min_harmful_recall": 0.65,
+  "min_beneficial_retention": 0.80,
+  "claim_boundary": [
+    "This is a post-outcome robustness diagnostic on frozen scenario-held-out probabilities.",
+    "The candidate maximizes worst-scenario total utility among thresholds satisfying recall and retention constraints.",
+    "The selected threshold cannot revise E1m or E1l decisions and requires prospective validation on a new scenario."
+  ]
+}

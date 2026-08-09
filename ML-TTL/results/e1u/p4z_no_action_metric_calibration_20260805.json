@@ -1,0 +1,68 @@
+{
+  "schema_version": "ml_ttl_p4z_no_action_metric_calibration_v1",
+  "created_at": "2026-08-05T16:50:00+08:00",
+  "status": "FROZEN_BEFORE_ACTION_REPEATS",
+  "source_protocol": {
+    "mode": "natural-observe",
+    "run_id": "p4z_20260805_qwen3_8b_single_4090_odr_natural_observe_v1",
+    "result_path": "results/e1u/p4z_natural_observe_20260805_repair1/p4z_20260805_qwen3_8b_single_4090_odr_natural_observe_v1/result.json",
+    "result_sha256": "bd24ee12eac937a8625937a3211c595037056f992023969339d06931b53fc01c",
+    "workflows_path": "results/e1u/p4z_natural_observe_20260805_repair1/p4z_20260805_qwen3_8b_single_4090_odr_natural_observe_v1/workflows.jsonl",
+    "workflows_sha256": "cea2acfd165f985f19ee76c97c87a1d01bf60364d54323d1243d7eab2ae45939",
+    "requests_path": "results/e1u/p4z_natural_observe_20260805_repair1/p4z_20260805_qwen3_8b_single_4090_odr_natural_observe_v1/requests.jsonl",
+    "requests_sha256": "f847ac0ede69f989e948e0290991a8662622b1c72de849aba538d04f6c3c74b5",
+    "arrival_trace_sha256": "5f80b0ff1fbd14ed24a1179fd2b42ad25b4e19e184829965a2f5f20baf2710ca",
+    "protocol_conformance_sha256": "21c180e4e1b79a3a2ee3b6eb6422d1b2fa61e6ac069331e35a27e0dda48c8fec",
+    "gate_status": "GO_NATURAL_OBSERVE",
+    "gate_checks_passed": 16,
+    "gate_checks_total": 16,
+    "request_token_telemetry_complete": true
+  },
+  "primary_workflow_jct_slo": {
+    "selection_population": "all submitted workflows in the frozen no-action natural-observe trace",
+    "failure_rule": "use drain_deadline_mono for failed, truncated, cancelled, or timed-out workflows",
+    "percentile_method": "linear_interpolation",
+    "percentile_probability": 0.95,
+    "rounding_rule": "ceil(no_action_empirical_p95_ms / 5000) * 5000",
+    "rounding_quantum_ms": 5000,
+    "workflow_count": 2,
+    "workflow_jct_ms_by_task": {
+      "grid-long-duration": 64675.54589302745,
+      "semiconductor-leading-edge": 71722.80418302398
+    },
+    "no_action_empirical_p95_ms": 71370.44126852416,
+    "threshold_ms": 75000,
+    "sensitivity_grid": null
+  },
+  "effective_prompt_token_lower_bound": {
+    "definition": "sum of prompt_tokens_local over all requests in each frozen workflow",
+    "request_count": 32,
+    "workflow_count": 2,
+    "tokens_by_task": {
+      "grid-long-duration": 23942,
+      "semiconductor-leading-edge": 25163
+    },
+    "total_tokens": 49105
+  },
+  "no_action_reference_metrics": {
+    "valid_completed_workflows": 2,
+    "failed_workflows": 0,
+    "truncated_workflows": 0,
+    "timed_out_workflows": 0,
+    "mean_workflow_jct_ms": 68199.17503802571,
+    "p95_workflow_jct_ms": 71370.44126852416,
+    "observation_wall_s": 71.7239329260774,
+    "throughput_workflows_per_s": 0.02788469508582734,
+    "slo_good_workflows": 2,
+    "slo_goodput_workflows_per_s": 0.02788469508582734,
+    "admission_wait_all_p50_ms": 0.8254409185610712,
+    "admission_wait_all_p95_ms": 2108.747244783444,
+    "kv_blocked_request_count": 1,
+    "admission_wait_kv_blocked_p95_ms": 2631.3351809512824,
+    "cached_prompt_tokens": 30288,
+    "computed_prompt_tokens": 18817,
+    "continuation_cached_prompt_tokens": 29664,
+    "continuation_computed_prompt_tokens": 10712,
+    "compute_amplification": 0.3831992668771001
+  }
+}

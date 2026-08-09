@@ -1,0 +1,110 @@
+{
+  "schema_version": "ml_ttl_e1c_collection_config_v3",
+  "run_id": "e1c_20260728_pilot_b2_qwen3_8b_single_4090_v3",
+  "stage": "pilot",
+  "source_id": "e1c_swebench_pilot_b2_qwen3_8b_single_4090_v3",
+  "paths": {
+    "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+    "model_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "continuum_root": "/home/data/25_oyzx/continuum/vllm-continuum",
+    "vllm_executable": "/home/data/25_oyzx/continuum/continuum/bin/vllm",
+    "mini_extra_executable": "/home/data/25_oyzx/continuum/continuum/bin/mini-extra",
+    "agent_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1c/configs/agents/swebench_qwen3_nothink_obs2k_v3.yaml"
+  },
+  "selection": {
+    "instance_ids": [
+      "pydata__xarray-4356",
+      "mwaskom__seaborn-3187",
+      "pydata__xarray-6938",
+      "scikit-learn__scikit-learn-12682",
+      "scikit-learn__scikit-learn-26194",
+      "pytest-dev__pytest-5631",
+      "matplotlib__matplotlib-24627",
+      "psf__requests-1766",
+      "sphinx-doc__sphinx-7985",
+      "psf__requests-1724"
+    ],
+    "block_id": "pilot_b2",
+    "selection_manifest": "experiments/e1c/configs/pilot_selection_manifest_v2.json",
+    "allowed_field_projection_sha256": "8375c5ccb0fe9764f644bde561724945f005c04d3ce2052380c069a1d555b6a6",
+    "selection_payload_sha256": "dcdc80ee84a04b449267f6583d8a342e03bcfd10a705c4d883c460fb448d5554",
+    "method_development_only": true,
+    "benefit_labels_blinded": true,
+    "exclude_from_confirmatory_main": true
+  },
+  "runtime": {
+    "gpu_index": 0,
+    "gpu_count": 1,
+    "port": 8100,
+    "workers": 4,
+    "minimum_free_disk_gib": 80,
+    "minimum_free_docker_gib": 80,
+    "max_preflight_gpu_memory_used_mib": 1024,
+    "max_preflight_gpu_utilization_pct": 20,
+    "pull_missing_images": true,
+    "docker_pull_timeout_s": 3600,
+    "server_start_timeout_s": 900,
+    "workload_timeout_s": 5400,
+    "server_shutdown_timeout_s": 180
+  },
+  "server": {
+    "scheduling_policy": "fcfs",
+    "tensor_parallel_size": 1,
+    "dtype": "bfloat16",
+    "gpu_memory_utilization": 0.82,
+    "max_model_len": 16384,
+    "max_num_seqs": 4,
+    "max_num_batched_tokens": 8192,
+    "enable_prefix_caching": true,
+    "enforce_eager": true
+  },
+  "agent": {
+    "step_limit": 10,
+    "job_timeout_s": 900,
+    "max_completion_tokens": 2048,
+    "model_retry_attempts": 1,
+    "arrival_mode": "workers",
+    "arrival_seed": 2026072812,
+    "jps": 0.01
+  },
+  "integrity": {
+    "expected_task_count": 10,
+    "min_repo_count": 7,
+    "min_reuse_events_per_program": 2,
+    "min_reuse_events": 20,
+    "min_valid_actions_per_program": 3,
+    "max_truncated_no_action_fraction": 0.05,
+    "max_invalid_action_fraction_per_program": 0.2,
+    "max_malformed_no_action_responses": 0,
+    "max_multiple_action_responses": 0,
+    "max_unclassified_action_responses": 0,
+    "allowed_exit_statuses": [
+      "Submitted",
+      "LimitsExceeded"
+    ],
+    "max_context_failures": 0,
+    "max_oom_failures": 0,
+    "max_job_or_model_timeouts": 0,
+    "max_unclassified_failures": 0,
+    "require_exact_request_join": true,
+    "require_zero_mismatch": true
+  },
+  "data_generating_process": {
+    "revision_id": "qwen3_soft_nothink_obs2k_v3",
+    "reasoning_control": "system_prompt_soft_switch_/no_think",
+    "normal_observation_output_char_cap": 2000,
+    "timeout_observation_output_char_cap": 2000,
+    "retained_output_head_chars": 1000,
+    "retained_output_tail_chars": 1000,
+    "max_completion_tokens": 2048,
+    "max_model_len": 16384,
+    "validation_status": "requires_passed_repair_canary"
+  },
+  "claim_boundary": [
+    "All pilot tasks are excluded from confirmatory main.",
+    "TTL-benefit labels and predictive metrics remain blinded during pilot collection and promotion.",
+    "Promotion requires all three pilot blocks to pass integrity and produce at least 150 measured reuse gaps in aggregate.",
+    "Pilot v3 uses the frozen qwen3_soft_nothink_obs2k_v3 data-generating process after a passed repair canary.",
+    "This block validates bounded four-worker single-GPU trace collection only."
+  ]
+}

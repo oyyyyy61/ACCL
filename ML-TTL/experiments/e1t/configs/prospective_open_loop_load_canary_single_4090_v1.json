@@ -1,0 +1,195 @@
+{
+  "schema_version": "ml_ttl_e1t_online_load_canary_config_v1",
+  "experiment_id": "e1t_prospective_open_loop_contextual_ttl_canary",
+  "run_id": "e1t_20260730_qwen3_8b_single_4090_open_loop_load_canary_v1",
+  "mode": "prospective_open_loop_load_canary",
+  "model": {
+    "path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "tokenizer_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B"
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "block_size": 16,
+    "max_model_len": 2304,
+    "max_num_seqs": 4,
+    "max_num_batched_tokens": 18432,
+    "gpu_memory_utilization": 0.82,
+    "num_gpu_blocks_override": 256
+  },
+  "inputs": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/events.jsonl",
+    "decisions_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/workflow_decisions.jsonl",
+    "predictions_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_frozen_gate_confirmatory_evaluation_v1/raw/frozen_gate_predictions.jsonl",
+    "collection_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1n/configs/confirmatory_collection_v1.json",
+    "frozen_files": {
+      "holdout_events": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/events.jsonl",
+        "sha256": "5da6aa29e56cfc95e7763c66810c49c1606fd49283600c454e1af99d0f07eae6"
+      },
+      "holdout_decisions": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/workflow_decisions.jsonl",
+        "sha256": "47040168aec8c81cf7fd4504e29120de500a9a7b00134e5345f7935ceb35c206"
+      },
+      "frozen_predictions": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_frozen_gate_confirmatory_evaluation_v1/raw/frozen_gate_predictions.jsonl",
+        "sha256": "a710d4cac5eac50fd0efb56c930b793233e5175aefe15a69c990891480316b01"
+      },
+      "collection_config": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1n/configs/confirmatory_collection_v1.json",
+        "sha256": "9a473cb79b814d19fd0e5caecbaf22d355d29687ff6595e2eac04217fc44c372"
+      },
+      "base_config": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+        "sha256": "c821174169b6493ad3f324f7e0373a9cc43321083175720a7ca0930af785ee39"
+      },
+      "physical_ab_result": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1p/e1p_20260730_qwen3_8b_single_4090_confirmatory_physical_ab_v1/summary/result.json",
+        "sha256": "e1b35823667bfc5cc7b72f12912f5392994e91b5f62599b3df9d2ba453d44963"
+      },
+      "e1s_v2_result": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1s/e1s_20260730_qwen3_8b_single_4090_real_workflow_concurrency_v2/summary/result.json",
+        "sha256": "f9daf04f6c1345f382b2295b037cf636c2c14c54273131c616682b957c924125"
+      },
+      "scenario_e_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_e/CORPUS_MANIFEST.json",
+        "sha256": "10ded4053ca57043260b2b487f5aff2df1eac6105deacce0810c40e8e00004f8"
+      },
+      "scenario_f_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_f/CORPUS_MANIFEST.json",
+        "sha256": "afbf7e5f54ce455605528dc36ef8dadf0a30754678c7509a00217bda94289e05"
+      },
+      "scenario_g_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_g/CORPUS_MANIFEST.json",
+        "sha256": "285d8e1982af822e17983bffa8e868e3f6f39690e470a57302cce4905046d3a0"
+      },
+      "scenario_h_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_h/CORPUS_MANIFEST.json",
+        "sha256": "f3d2ec5d0b799d717af4e0f5ce429deaf7955cc7cbbf3d6b075d79a53fd30f82"
+      },
+      "scenario_i_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_i/CORPUS_MANIFEST.json",
+        "sha256": "db48def30afb1b037fa8ae1a881cc7660e4fe8eb1c9cd2997c89880517b2c26d"
+      },
+      "scenario_j_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_j/CORPUS_MANIFEST.json",
+        "sha256": "2a2bbc40f8b7fd5b86f0792fc332d2771eb61768ed66f5f5d8847eb3d24f9bb5"
+      },
+      "scenario_k_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_k/CORPUS_MANIFEST.json",
+        "sha256": "bb484f30e90ff52630da7da4ab2e3b77d63db8a6be31878d051e068a0f3867da"
+      },
+      "scenario_l_manifest": {
+        "path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1n/confirmatory_scenario_l/CORPUS_MANIFEST.json",
+        "sha256": "305ccd403148b061af8728516d3eb278bcbbe926846001b7587a8eed12c79fbf"
+      },
+      "current_adapter": {
+        "path": "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py",
+        "sha256": "5b7970e03941f44038e683a69909b1221005316475ce021218686c16daf658c6"
+      },
+      "current_block_pool": {
+        "path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py",
+        "sha256": "b2c14c30004121342cf2fb22cd7ee8766c10ce2deb22284cc74e58c1019128ae"
+      },
+      "current_kv_manager": {
+        "path": "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/kv_cache_manager.py",
+        "sha256": "5d431899fab4ce8019d6eab040115fe1e279e05c2c5959dba0703ed4ca21839c"
+      }
+    }
+  },
+  "selection": {
+    "source_population": "E1n frozen selection-conflict population excluding all E1p physical workflows",
+    "selection_seed": 2026073410,
+    "threshold": 0.65,
+    "label_blind_to_physical_outcomes": true,
+    "selection_rule": "three minimum sha256(selection_seed:workflow_id) per supported topology and gate-action stratum",
+    "excluded_workflow_ids": [
+      "scenario_g::e1h-workflow-0053",
+      "scenario_g::e1h-workflow-0061",
+      "scenario_g::e1h-workflow-0075",
+      "scenario_g::e1h-workflow-0145",
+      "scenario_h::e1h-workflow-0020",
+      "scenario_h::e1h-workflow-0115",
+      "scenario_i::e1h-workflow-0058",
+      "scenario_i::e1h-workflow-0066",
+      "scenario_i::e1h-workflow-0110",
+      "scenario_i::e1h-workflow-0131",
+      "scenario_j::e1h-workflow-0049",
+      "scenario_j::e1h-workflow-0069",
+      "scenario_j::e1h-workflow-0124",
+      "scenario_k::e1h-workflow-0032",
+      "scenario_k::e1h-workflow-0094",
+      "scenario_k::e1h-workflow-0160",
+      "scenario_l::e1h-workflow-0002",
+      "scenario_l::e1h-workflow-0054",
+      "scenario_l::e1h-workflow-0135",
+      "scenario_l::e1h-workflow-0150"
+    ],
+    "strata_targets": [
+      {"workflow_type": "join", "gate_action": "fallback", "count": 3},
+      {"workflow_type": "join", "gate_action": "retain", "count": 3},
+      {"workflow_type": "race", "gate_action": "fallback", "count": 3},
+      {"workflow_type": "race", "gate_action": "retain", "count": 3},
+      {"workflow_type": "screen", "gate_action": "retain", "count": 3}
+    ],
+    "resolved_workflow_ids": [
+      "scenario_e::e1h-workflow-0133",
+      "scenario_i::e1h-workflow-0105",
+      "scenario_l::e1h-workflow-0083",
+      "scenario_g::e1h-workflow-0161",
+      "scenario_j::e1h-workflow-0135",
+      "scenario_e::e1h-workflow-0115",
+      "scenario_l::e1h-workflow-0129",
+      "scenario_g::e1h-workflow-0009",
+      "scenario_e::e1h-workflow-0067",
+      "scenario_k::e1h-workflow-0127",
+      "scenario_f::e1h-workflow-0010",
+      "scenario_g::e1h-workflow-0026",
+      "scenario_e::e1h-workflow-0090",
+      "scenario_j::e1h-workflow-0007",
+      "scenario_f::e1h-workflow-0014"
+    ]
+  },
+  "measurement": {
+    "arms": [
+      "unprotected_lru",
+      "per_tool_value",
+      "raw_conditional",
+      "gated_conditional"
+    ],
+    "load_levels": [
+      {"name": "moderate", "interarrival_ms": 300},
+      {"name": "high", "interarrival_ms": 150}
+    ],
+    "repeats": 3,
+    "expected_workflows": 15,
+    "expected_sessions": 24,
+    "expected_workflow_runs": 360,
+    "probe_suffix_tokens": 32,
+    "arrival_claim_max_ms": 1000,
+    "session_timeout_s": 90,
+    "cpu_offload_enabled": false,
+    "seed": 2026073411
+  },
+  "statistics": {
+    "status": "exploratory_prospective_canary",
+    "primary_unit": "fifteen_workflow_open_loop_session",
+    "primary_comparison": "raw_conditional_vs_per_tool_at_high_load"
+  },
+  "gates": {
+    "min_raw_high_throughput_gain_pct": 1,
+    "max_computed_token_increase": 0,
+    "max_p95_jct_increase_pct": 2,
+    "max_p95_arrival_lag_ms": 25,
+    "max_p95_load_to_tool_start_ms": 5,
+    "min_overlap_by_load": {"moderate": 2, "high": 4}
+  },
+  "claim_boundary": [
+    "E1t prospectively executes fifteen E1n conflict workflows excluded from every E1p-E1s physical result.",
+    "The open-loop arrival targets are fixed before execution and do not wait for prior workflow completion.",
+    "Unprotected LRU, per-tool value, raw contextual, and gated contextual arms share the same runtime and workflow population.",
+    "The primary signal is raw contextual throughput relative to per-tool TTL at high offered load.",
+    "The unprotected arm attributes physical TTL protection value while preserving native vLLM prefix caching.",
+    "The conflict-enriched canary cannot estimate natural workload prevalence or statistical superiority.",
+    "CPU offload, shared-prefix policy changes, network tools, and multi-model generalization remain outside scope."
+  ]
+}

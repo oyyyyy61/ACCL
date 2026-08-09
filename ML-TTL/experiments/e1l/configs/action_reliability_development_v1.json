@@ -1,0 +1,49 @@
+{
+  "schema_version": "ml_ttl_e1l_action_reliability_config_v1",
+  "experiment_id": "e1l_action_reliability",
+  "run_id": "e1l_20260730_grouped_action_reliability_development_v1",
+  "mode": "nested_grouped_development",
+  "inputs": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/events.jsonl",
+    "workflow_decisions_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/workflow_decisions.jsonl",
+    "frozen_files": {
+      "e1l_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/events.jsonl", "sha256": "b5c64203f321fd2be63af0c415bb40858255fdaf0a7f193a90bdd18fa1988f5c"},
+      "e1l_workflow_decisions": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/raw/workflow_decisions.jsonl", "sha256": "215a9188f12fdbd5cb4a26ce6c6562b4c8db501e799f2a76be6e9f6982c5107a"},
+      "e1l_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1l/e1l_20260730_local_reliability_stress_development_v1/summary/result.json", "sha256": "8a9b9aba4f6d2880f0dff97bff9195c14c91bfdc2a73eb74003c2d4d34a3b7ee"},
+      "e1l_collection_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json", "sha256": "c821174169b6493ad3f324f7e0373a9cc43321083175720a7ca0930af785ee39"},
+      "e1l_collection_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1l_reliability_stress.py", "sha256": "cdf16daf743e1073be319ff98652c60c1550852639af1a25c3d4b0b69cbb2366"}
+    }
+  },
+  "model": {
+    "family": "balanced_l2_logistic",
+    "l2_penalties": [0.01, 0.1, 1.0],
+    "thresholds": [0.35, 0.5, 0.65, 0.8],
+    "learning_rate": 0.05,
+    "max_steps": 5000,
+    "tolerance": 1e-8
+  },
+  "cross_validation": {
+    "group_key": ["workflow_type", "value_profile", "team_profile"],
+    "outer_folds": 4,
+    "inner_folds": 3,
+    "outer_seed": 2026073034,
+    "inner_seed": 2026073035,
+    "final_seed": 2026073036
+  },
+  "gates": {
+    "min_harmful_recall": 0.65,
+    "min_beneficial_retention": 0.80,
+    "require_positive_bootstrap_lower_bound": true
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073037
+  },
+  "claim_boundary": [
+    "E1l-1 trains only on E1l-0 development conflicts and never reads E1h outcomes.",
+    "The reliability label is the realized per-tool minus Conditional utility at the next continuation boundary.",
+    "All repetitions from one workflow-type, value-profile, and team-profile cell remain in one cross-validation fold.",
+    "Nested out-of-fold predictions select regularization and fallback threshold without evaluating an example with a model trained on that example.",
+    "A passing development gate only permits a newly seeded holdout and does not establish physical GPU KV, JCT, throughput, CPU offload, or production superiority."
+  ]
+}

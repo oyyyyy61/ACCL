@@ -1,0 +1,48 @@
+{
+  "schema_version": "ml_ttl_e1l_action_reliability_config_v1",
+  "experiment_id": "e1n_confirmatory_feature_view",
+  "run_id": "e1n_confirmatory_feature_view_v1",
+  "mode": "nested_grouped_development",
+  "inputs": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/events.jsonl",
+    "workflow_decisions_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/workflow_decisions.jsonl",
+    "training_events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl",
+    "collection_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+    "frozen_files": {
+      "holdout_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/events.jsonl", "sha256": "5da6aa29e56cfc95e7763c66810c49c1606fd49283600c454e1af99d0f07eae6"},
+      "holdout_decisions": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1n/e1n_20260730_confirmatory_scenarios_e_to_l_v1/raw/workflow_decisions.jsonl", "sha256": "47040168aec8c81cf7fd4504e29120de500a9a7b00134e5345f7935ceb35c206"},
+      "training_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "collection_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json", "sha256": "c821174169b6493ad3f324f7e0373a9cc43321083175720a7ca0930af785ee39"}
+    }
+  },
+  "model": {
+    "family": "frozen_utility_weighted_l2_logistic",
+    "sample_weighting": "absolute_fallback_gain",
+    "l2_penalties": [0.001],
+    "thresholds": [0.65],
+    "learning_rate": 0.05,
+    "max_steps": 5000,
+    "tolerance": 1e-8
+  },
+  "cross_validation": {
+    "group_key": ["scenario_id"],
+    "outer_folds": 8,
+    "inner_folds": 3,
+    "outer_seed": 2026073151,
+    "inner_seed": 2026073152,
+    "final_seed": 2026073153
+  },
+  "gates": {
+    "min_harmful_recall": 0.65,
+    "min_beneficial_retention": 0.80,
+    "allow_freeze": false
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 2026073154
+  },
+  "claim_boundary": [
+    "This config only materializes decision-time features for frozen E-L evaluation.",
+    "No fit, cross-validation, model selection, or threshold selection may run on E-L."
+  ]
+}

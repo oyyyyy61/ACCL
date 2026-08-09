@@ -1,0 +1,55 @@
+{
+  "schema_version": "ml_ttl_e1l_action_reliability_config_v1",
+  "experiment_id": "e1m_scenario_held_out_action_reliability",
+  "run_id": "e1m_20260730_scenario_held_out_action_reliability_exploratory_v1",
+  "mode": "nested_grouped_development",
+  "inputs": {
+    "events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_multi_scenario_reliability_development_v1/raw/events.jsonl",
+    "workflow_decisions_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_multi_scenario_reliability_development_v1/raw/workflow_decisions.jsonl",
+    "training_events_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl",
+    "collection_config_path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1l/configs/reliability_stress_development_v1.json",
+    "frozen_files": {
+      "e1m_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_multi_scenario_reliability_development_v1/raw/events.jsonl", "sha256": "a8bae62d11a19af85ab7caaabb21c723c65ea0d6a6965241efe2d1719b38e5ba"},
+      "e1m_workflow_decisions": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_multi_scenario_reliability_development_v1/raw/workflow_decisions.jsonl", "sha256": "f9a5fb5df92cd06e03a9bd265bf239753ceeff2610d643102ff22cac8dacd8ba"},
+      "e1m_result": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1m/e1m_20260730_multi_scenario_reliability_development_v1/summary/result.json", "sha256": "20eee55341cfccc6a32f3f79a2c917683265114731937fda7c6dfe3bf9e90e09"},
+      "e1m_config": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1m/configs/multi_scenario_development_v1.json", "sha256": "e45eb3ef568456d9d7ce5d994b442c479112138483195d43e347ede35c645054"},
+      "e1g_training_events": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1g/e1g_20260730_controlled_multi_agent_search_development_v1/raw/events.jsonl", "sha256": "8db7636f66944a3b012ed3d77570b71a355ffbae8046f1a0cb0329330c1c5619"},
+      "e1g_model_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1g_feature_value_workflow.py", "sha256": "56762847feeed24515c4aaca5c7b5438a44ab5a3846c69587e43d0a10ed9e221"},
+      "e1h_prediction_source": {"path": "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/e1h_workflow_holdout.py", "sha256": "9d6d63d8cfcd9227df6f5b52a8c88b6c10b8e9e0ee976f1d4e6bdb3200e4624c"}
+    }
+  },
+  "model": {
+    "family": "utility_weighted_l2_logistic",
+    "sample_weighting": "absolute_fallback_gain",
+    "l2_penalties": [0.001, 0.01, 0.1, 1.0],
+    "thresholds": [0.35, 0.5, 0.65, 0.8],
+    "learning_rate": 0.05,
+    "max_steps": 5000,
+    "tolerance": 1e-8
+  },
+  "cross_validation": {
+    "group_key": ["scenario_id"],
+    "outer_folds": 4,
+    "inner_folds": 3,
+    "outer_seed": 2026073064,
+    "inner_seed": 2026073065,
+    "final_seed": 2026073066
+  },
+  "gates": {
+    "min_harmful_recall": 0.65,
+    "min_beneficial_retention": 0.80,
+    "require_positive_bootstrap_lower_bound": true,
+    "allow_freeze": false
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "bootstrap_seed": 2026073067
+  },
+  "claim_boundary": [
+    "This exploratory analysis retains all four E1m scenarios after scenario B narrowly missed one topology coverage cell.",
+    "Each outer fold holds out one complete corpus, query, order, and target seed scenario.",
+    "Utility weighting and prediction-risk features were fixed by E1l-1 v3 before this combined analysis.",
+    "The bootstrap population includes all 648 workflows, with zero gate gain assigned to non-conflict workflows.",
+    "Freeze is disabled regardless of statistical outcome; a prospective coverage-complete development expansion remains required."
+  ]
+}

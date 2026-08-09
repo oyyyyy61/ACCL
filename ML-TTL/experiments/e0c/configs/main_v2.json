@@ -1,0 +1,81 @@
+{
+  "schema_version": "ml_ttl_e0c_config_v1",
+  "experiment_id": "e0c_selective_real_search_main_v2",
+  "run_id": "e0c_20260729_main_v2",
+  "mode": "main",
+  "question": "Can a policy-level permutation-calibrated selective ML-TTL exploit observable search scope and fall back safely when scope is unavailable?",
+  "corpus": {
+    "root": "data/e0c/search_corpus_main_v2",
+    "seed": 20260738,
+    "pattern": "SHARED_NEEDLE_E0C",
+    "lines_per_file": 512,
+    "line_padding_chars": 48,
+    "profiles": {
+      "small": 1,
+      "medium": 32,
+      "large": 256
+    }
+  },
+  "collection": {
+    "tool_name": "search",
+    "executable": "rg",
+    "threads": 1,
+    "warmup_blocks": 3,
+    "measured_blocks": 120,
+    "order_seed": 20260739,
+    "timeout_seconds": 20,
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2
+  },
+  "feature_availability": {
+    "keep_probabilities": [1.0, 0.75, 0.5, 0.25, 0.0],
+    "mask_seed": 20260740,
+    "unknown_label": "unknown"
+  },
+  "decision": {
+    "candidate_quantiles": [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0],
+    "benefit_median_multipliers": [0.5, 1.0, 2.0, 4.0],
+    "pressure_cost_multipliers": [0.5, 1.0, 2.0],
+    "primary_keep_probability": 0.5,
+    "primary_benefit_multiplier": 2.0,
+    "primary_pressure_cost_multiplier": 1.0,
+    "tie_break": "shortest_ttl"
+  },
+  "gate": {
+    "selection_statistic": "coverage_weighted_policy_gain",
+    "alpha": 0.05,
+    "calibration_permutations": 499,
+    "evaluation_permutations": 999,
+    "seed": 20260741,
+    "min_train_events_per_scope": 24,
+    "min_validation_events_per_scope": 8
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260742,
+    "bootstrap_scheme": "test_block_nonparametric"
+  },
+  "gates": {
+    "scientific_decision": true,
+    "duration_large_small_median_ratio_ge": 1.5,
+    "primary_oracle_headroom_normalized_ge": 0.05,
+    "primary_selective_gain_normalized_ge": 0.025,
+    "primary_selective_gain_ci_lower_gt_ms": 0.0,
+    "primary_headroom_capture_ge": 0.4,
+    "primary_gate_coverage_ge": 0.15,
+    "primary_gate_coverage_le": 0.85,
+    "null_activation_rate_le": 0.06,
+    "zero_keep_abs_gain_normalized_le": 0.01,
+    "zero_keep_ci_contains_zero": true,
+    "keep_monotonic_fraction_ge": 0.75,
+    "unknown_exact_fallback": true,
+    "all_required": true
+  },
+  "claim_boundary": [
+    "V2 is a prospectively frozen independent-corpus revision after v1 exposed an underpowered per-scope maximum-gain gate.",
+    "A pass establishes selective decision value for controlled real local search operations only.",
+    "The pressure multiplier is an offline retention-cost sensitivity and is not measured GPU pressure.",
+    "The run does not establish gains on sealed SWE-Bench traces, GPU KV capacity, throughput, JCT, or CPU offload."
+  ]
+}
+

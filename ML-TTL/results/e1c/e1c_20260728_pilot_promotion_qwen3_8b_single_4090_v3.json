@@ -1,0 +1,136 @@
+{
+  "aggregate_counts": {
+    "canonical_events": 296,
+    "observed_programs": 30,
+    "reuse_gaps": 266,
+    "scheduled_tasks": 30,
+    "unique_repositories": 12
+  },
+  "blinding": {
+    "gap_associations_by_tool_repo_or_feature_emitted": false,
+    "latency_values_or_statistics_emitted": false,
+    "static_feature_unit": "scheduled_task"
+  },
+  "decision": "MAIN_180",
+  "diagnostic_counts": {
+    "exit_statuses": {
+      "LimitsExceeded": 28,
+      "Submitted": 2
+    },
+    "failure_categories": {
+      "tool_execution_timeout": 2
+    },
+    "static_feature_availability": {
+      "problem_chars": {
+        "missing": 0,
+        "present": 30,
+        "scheduled_tasks": 30
+      },
+      "problem_code_fences": {
+        "missing": 0,
+        "present": 30,
+        "scheduled_tasks": 30
+      },
+      "problem_lines": {
+        "missing": 0,
+        "present": 30,
+        "scheduled_tasks": 30
+      }
+    },
+    "tool_event_frequencies": {
+      "cat": 70,
+      "chmod": 1,
+      "echo": 3,
+      "find": 6,
+      "grep": 89,
+      "head": 1,
+      "ls": 37,
+      "mkdir": 2,
+      "pip": 1,
+      "pylint": 13,
+      "pytest": 1,
+      "python": 13,
+      "python3": 6,
+      "rm": 2,
+      "sed": 51
+    }
+  },
+  "frozen_evidence": {
+    "agent_config": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1c/configs/agents/swebench_qwen3_nothink_obs2k_v3.yaml",
+      "sha256": "d8f377bce75ff7ca67a5f83ed839843bd2c6b5f38fa002f6310c77f3769054e5"
+    },
+    "data_generating_process_revision": "qwen3_soft_nothink_obs2k_v3",
+    "selection_manifest": {
+      "path": "/home/data/25_oyzx/cagent-work/ML-TTL/experiments/e1c/configs/pilot_selection_manifest_v2.json",
+      "projection_sha256": "8375c5ccb0fe9764f644bde561724945f005c04d3ce2052380c069a1d555b6a6",
+      "selection_payload_sha256": "dcdc80ee84a04b449267f6583d8a342e03bcfd10a705c4d883c460fb448d5554",
+      "sha256": "1f6de496897d456815832b8dc16d2e783764d74e43797baf3e5f8c4bc37c3b73"
+    }
+  },
+  "gap_count_statistics": {
+    "confidence_bound_method": {
+      "confidence_level": 0.9,
+      "critical_value": 1.3114336473015582,
+      "degrees_of_freedom": 29,
+      "formula": "mean - t_ppf(0.90, n - 1) * s / sqrt(n)",
+      "implementation": "standard-library regularized incomplete beta and bisection",
+      "name": "one_sample_student_t_lower_bound"
+    },
+    "mean": 8.866666666666667,
+    "n_scheduled_tasks": 30,
+    "one_sided_90pct_mean_lower_bound": 8.729866937218512,
+    "quantile_method": "linear interpolation at h=(n-1)*p",
+    "quantiles": {
+      "p00": 6.0,
+      "p10": 9.0,
+      "p100": 9.0,
+      "p25": 9.0,
+      "p50": 9.0,
+      "p75": 9.0,
+      "p90": 9.0
+    },
+    "sample_variance": 0.3264367816091954
+  },
+  "hard_gate_checks": {
+    "all_blocks_hard_integrity_verified": true,
+    "at_least_one_hundred_fifty_reuse_gaps": true,
+    "at_least_ten_repositories": true,
+    "exactly_thirty_observed_programs": true,
+    "exactly_thirty_scheduled_tasks": true,
+    "exactly_three_blocks": true,
+    "frozen_pilot_definition_verified": true,
+    "frozen_pilot_evidence_unchanged": true,
+    "program_sets_pairwise_disjoint": true,
+    "resolved_config_invariants_match": true
+  },
+  "hard_gate_passed": true,
+  "inputs": [
+    {
+      "block_index": 0,
+      "manifest_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1c/e1c_20260728_pilot_b0_qwen3_8b_single_4090_v3/hashes/MANIFEST.json",
+      "manifest_sha256": "074e1b281c04a3b2bef23bc5287d37794f5d5e5963fc5ffe58fc9fe164740fe9",
+      "raw_run": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1/swebench_real/runs/e1c_20260728_pilot_b0_qwen3_8b_single_4090_v3",
+      "resolved_config_sha256": "ecd417db386698b1b2daa293398e5390e0ae7f8c39b1758666019abff8303f50",
+      "result_run": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1c/e1c_20260728_pilot_b0_qwen3_8b_single_4090_v3"
+    },
+    {
+      "block_index": 1,
+      "manifest_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1c/e1c_20260728_pilot_b1_qwen3_8b_single_4090_v3_retry2/hashes/MANIFEST.json",
+      "manifest_sha256": "d4443b2ed4e80c6748fbdad1555ebfac4b78d1cbf7f59bda6ac3bb99a39988a8",
+      "raw_run": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1/swebench_real/runs/e1c_20260728_pilot_b1_qwen3_8b_single_4090_v3_retry2",
+      "resolved_config_sha256": "2932c6345d5993a8faf67ef9c6c3d60680053ddb482ff6104e22301102cc5519",
+      "result_run": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1c/e1c_20260728_pilot_b1_qwen3_8b_single_4090_v3_retry2"
+    },
+    {
+      "block_index": 2,
+      "manifest_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1c/e1c_20260728_pilot_b2_qwen3_8b_single_4090_v3/hashes/MANIFEST.json",
+      "manifest_sha256": "92a3277310de2b407bf53352ab8facc9128f5eab7e2cce7e2886949885ce5d32",
+      "raw_run": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1/swebench_real/runs/e1c_20260728_pilot_b2_qwen3_8b_single_4090_v3",
+      "resolved_config_sha256": "8751111a9c75b22468bf92fd1f5dc5138e5b214f7ea03ea89e8fb90459324bc1",
+      "result_run": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1c/e1c_20260728_pilot_b2_qwen3_8b_single_4090_v3"
+    }
+  ],
+  "schema_version": "ml_ttl_e1c_pilot_promotion_v1",
+  "validation_errors": []
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "ml_ttl_e1c_collection_config_v2",
+  "run_id": "e1c_20260728_canary_qwen3_8b_single_4090_step10",
+  "stage": "canary",
+  "source_id": "e1c_swebench_canary_qwen3_8b_single_4090_step10",
+  "paths": {
+    "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+    "model_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "continuum_root": "/home/data/25_oyzx/continuum/vllm-continuum",
+    "vllm_executable": "/home/data/25_oyzx/continuum/continuum/bin/vllm",
+    "mini_extra_executable": "/home/data/25_oyzx/continuum/continuum/bin/mini-extra",
+    "agent_config_path": "/home/data/25_oyzx/continuum/vllm-continuum/mini-swe-agent/src/minisweagent/config/extra/swebench.yaml"
+  },
+  "selection": {
+    "instance_ids": [
+      "django__django-11603",
+      "sympy__sympy-23534",
+      "astropy__astropy-12907",
+      "pydata__xarray-7233",
+      "sphinx-doc__sphinx-10466"
+    ],
+    "algorithm": "lock the smoke anchor, then choose unused-repo rank-nearest tasks at P10, P30, P70, and P90 after sorting by problem_chars and source_index",
+    "allowed_field_projection_sha256": "2fe1b7086359100daf7205dc836f07422b962d7b1cc7e3cae70832cec3353690",
+    "method_development_only": true,
+    "exclude_from_confirmatory_main": true
+  },
+  "runtime": {
+    "gpu_index": 0,
+    "gpu_count": 1,
+    "port": 8100,
+    "workers": 1,
+    "minimum_free_disk_gib": 100,
+    "minimum_free_docker_gib": 100,
+    "max_preflight_gpu_memory_used_mib": 1024,
+    "max_preflight_gpu_utilization_pct": 20,
+    "pull_missing_images": true,
+    "docker_pull_timeout_s": 3600,
+    "server_start_timeout_s": 900,
+    "workload_timeout_s": 5400,
+    "server_shutdown_timeout_s": 180
+  },
+  "server": {
+    "scheduling_policy": "fcfs",
+    "tensor_parallel_size": 1,
+    "dtype": "bfloat16",
+    "gpu_memory_utilization": 0.82,
+    "max_model_len": 16384,
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 8192,
+    "enable_prefix_caching": true,
+    "enforce_eager": true
+  },
+  "agent": {
+    "step_limit": 10,
+    "job_timeout_s": 900,
+    "max_completion_tokens": 2048,
+    "model_retry_attempts": 1,
+    "arrival_mode": "workers",
+    "arrival_seed": 2026072802,
+    "jps": 0.01
+  },
+  "integrity": {
+    "expected_task_count": 5,
+    "min_repo_count": 5,
+    "min_reuse_events_per_program": 2,
+    "min_reuse_events": 20,
+    "allowed_exit_statuses": [
+      "Submitted",
+      "LimitsExceeded"
+    ],
+    "max_context_failures": 0,
+    "max_oom_failures": 0,
+    "max_job_or_model_timeouts": 0,
+    "max_unclassified_failures": 0,
+    "require_exact_request_join": true,
+    "require_zero_mismatch": true
+  },
+  "claim_boundary": [
+    "Canary validates five-task, five-repository trace integrity only.",
+    "Task selection deliberately covers problem-length quantiles and is not representative sampling.",
+    "The Astropy smoke anchor and all canary tasks are excluded from confirmatory main.",
+    "No duration values or ML metrics are used for pilot promotion."
+  ]
+}

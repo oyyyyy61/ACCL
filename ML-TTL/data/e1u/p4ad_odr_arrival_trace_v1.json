@@ -1,0 +1,33 @@
+{
+  "schema_version": "ml_ttl_p4z_odr_arrival_trace_v1",
+  "trace_id": "p4ad-heldout-three-workflow-staggered-four-way-v1",
+  "time_unit": "ms",
+  "clock_origin": "session_start_mono",
+  "dispatch_mode": "open_loop",
+  "tie_break": "arrival_index",
+  "seed": 23,
+  "model": "Qwen3-8B",
+  "tokenizer": "Qwen3-8B",
+  "researcher_max_tokens": 224,
+  "frozen_mcp_snapshot_id": "p4ad-heldout-odr-20260809-v1",
+  "task_specs_sha256": "16aa0474dbc100b0c6c6ed8da0a0b705bfa961d8949884b5f38ad00cbf63c444",
+  "odr_commit": "d337ae32ed4ff8f4c6fbe192ba3bf1b2d6610799",
+  "frozen_mcp_script_sha256": "3581cb570eeadcababa14daebd83771a149e2c9c5f7d18cfeaf0100f5e8f8185",
+  "arrivals": [
+    {
+      "arrival_index": 0,
+      "offset_ms": 0.0,
+      "task_id": "municipal-water-resilience-four-way"
+    },
+    {
+      "arrival_index": 1,
+      "offset_ms": 25000.0,
+      "task_id": "industrial-process-heat-four-way"
+    },
+    {
+      "arrival_index": 2,
+      "offset_ms": 29000.0,
+      "task_id": "coastal-flood-adaptation-four-way"
+    }
+  ]
+}

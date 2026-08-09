@@ -1,0 +1,81 @@
+{
+  "schema_version": "ml_ttl_e1_selective_stage_a_config_v1",
+  "experiment_id": "e1_selective_ml_ttl_stage_a",
+  "run_id": "e1_20260729_selective_stage_a_main_s00_s02_v1",
+  "mode": "sealed_stage_a",
+  "frozen_from": "e1_20260729_selective_stage_a_pilot_dev_v2",
+  "input": {
+    "pressure_active_requests_ge": 2,
+    "bundles": [
+      {
+        "raw_run": "data/e1/swebench_real/runs/e1c_20260728_main180_s00_qwen3_8b_single_4090_v3_retry1",
+        "result_run": "results/e1c/e1c_20260728_main180_s00_qwen3_8b_single_4090_v3_retry1",
+        "manifest_sha256": "6b899ddd8b2c67242bbb126e0fbd21a4ea1aeb2c4c53aa0b8f504dfa69903692",
+        "collection_config_path": "experiments/e1c/configs/main_20260729_v5/main180_s00_single_4090_v3_retry1.json",
+        "collection_config_sha256": "218a5518783796ab6cadd0c54d3414afc842848ba9098e5f49ce331e766793fd"
+      },
+      {
+        "raw_run": "data/e1/swebench_real/runs/e1c_20260728_main180_s01_qwen3_8b_single_4090_v3",
+        "result_run": "results/e1c/e1c_20260728_main180_s01_qwen3_8b_single_4090_v3",
+        "manifest_sha256": "136513911364b7e9e060f5a1358f3c5988e16b88ff1178e0ec626e8673cbd84f",
+        "collection_config_path": "experiments/e1c/configs/main_20260729_v5/main180_s01_single_4090_v3.json",
+        "collection_config_sha256": "b550dc5cd6f76103abe613e4191654a31d563770a3d32a60a43bfa07c14fa382"
+      },
+      {
+        "raw_run": "data/e1/swebench_real/runs/e1c_20260728_main180_s02_qwen3_8b_single_4090_v3",
+        "result_run": "results/e1c/e1c_20260728_main180_s02_qwen3_8b_single_4090_v3",
+        "manifest_sha256": "0a1844a6e11d371d64755516ccc942ef0e92c64ecccf204672991df2de65b59d",
+        "collection_config_path": "experiments/e1c/configs/main_20260729_v5/main180_s02_single_4090_v3.json",
+        "collection_config_sha256": "0ffc9bcfe118442bf94bb933aaf136a5ada5a510bf0e86ec93d114f0c0325508"
+      }
+    ]
+  },
+  "split": {
+    "method": "planned_manifest"
+  },
+  "baseline": {
+    "history_threshold": 100,
+    "default_mean_ms": 1000
+  },
+  "model": {
+    "min_train_events_per_profile": 8,
+    "min_validation_events_per_profile": 3,
+    "min_validation_programs_per_profile": 2,
+    "profile_prior_strength": 20,
+    "horizons_ms": [100, 250, 500, 1000, 2000, 5000, 10000, 30000]
+  },
+  "utility": {
+    "ttl_candidates_ms": [0, 50, 100, 150, 200, 250, 300, 400, 500, 750, 1000, 2000, 5000, 10000, 30000],
+    "benefit_grid_ms": [200, 500, 1000, 2000, 5000],
+    "primary_benefit_ms": 1000,
+    "base_pressure_cost_multiplier": 1.0,
+    "low_pressure_cost_multiplier": 1.0,
+    "high_pressure_cost_multiplier": 2.0
+  },
+  "statistics": {
+    "alpha": 0.05,
+    "calibration_permutations": 499,
+    "calibration_seed": 2026075000,
+    "evaluation_permutations": 999,
+    "evaluation_seed": 2026076000,
+    "min_permutable_programs": 20,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20260770
+  },
+  "gates": {
+    "min_oracle_headroom_normalized": 0.05,
+    "min_selective_gain_ms_per_event": 0.0,
+    "max_upper_tail_p_value": 0.10,
+    "max_null_activation_rate": 0.10,
+    "max_habs_degradation_fraction": 0.10,
+    "min_gate_coverage": 0.05
+  },
+  "claim_boundary": [
+    "The parser, action profiles, support rules, model, utility grid, primary benefit, pressure multipliers, permutation, bootstrap, and gates were frozen before reading s00-s02 latency-action associations.",
+    "This non-binding Stage-A run uses only the first three previously collected main shards.",
+    "The estimand is offline TTL utility conditional on observed continuation reuse.",
+    "Pressure multipliers and benefit values are cost sensitivities, not measured GPU KV pressure or recomputation savings.",
+    "The test split contains few programs; all inference is an early screen.",
+    "Any post-unseal method change converts s00-s02 to development data."
+  ]
+}

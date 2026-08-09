@@ -1,0 +1,64 @@
+{
+  "schema_version": "ml_ttl_e1c_collection_config_v1",
+  "run_id": "e1c_20260728_smoke_qwen3_8b_single_4090",
+  "stage": "smoke",
+  "source_id": "e1c_swebench_smoke_qwen3_8b_single_4090",
+  "paths": {
+    "metadata_path": "/home/data/25_oyzx/Agentrix/benchmark/data/swebench_verified.jsonl",
+    "model_path": "/home/data/25_oyzx/moqae_runtime_gpu/modelscope/Qwen/Qwen3-8B",
+    "continuum_root": "/home/data/25_oyzx/continuum/vllm-continuum",
+    "vllm_executable": "/home/data/25_oyzx/continuum/continuum/bin/vllm",
+    "mini_extra_executable": "/home/data/25_oyzx/continuum/continuum/bin/mini-extra",
+    "agent_config_path": "/home/data/25_oyzx/continuum/vllm-continuum/mini-swe-agent/src/minisweagent/config/extra/swebench.yaml"
+  },
+  "selection": {
+    "instance_ids": [
+      "astropy__astropy-12907"
+    ]
+  },
+  "runtime": {
+    "gpu_index": 0,
+    "gpu_count": 1,
+    "port": 8100,
+    "workers": 1,
+    "minimum_free_disk_gib": 100,
+    "max_preflight_gpu_memory_used_mib": 1024,
+    "max_preflight_gpu_utilization_pct": 20,
+    "pull_missing_images": true,
+    "docker_pull_timeout_s": 3600,
+    "server_start_timeout_s": 900,
+    "workload_timeout_s": 2400,
+    "server_shutdown_timeout_s": 180
+  },
+  "server": {
+    "scheduling_policy": "fcfs",
+    "tensor_parallel_size": 1,
+    "dtype": "bfloat16",
+    "gpu_memory_utilization": 0.82,
+    "max_model_len": 16384,
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 8192,
+    "enable_prefix_caching": true,
+    "enforce_eager": true
+  },
+  "agent": {
+    "step_limit": 6,
+    "job_timeout_s": 900,
+    "max_completion_tokens": 2048,
+    "model_retry_attempts": 1,
+    "arrival_mode": "workers",
+    "arrival_seed": 2026072801,
+    "jps": 0.01
+  },
+  "integrity": {
+    "min_reuse_events": 1,
+    "require_exact_request_join": true,
+    "require_zero_mismatch": true
+  },
+  "claim_boundary": [
+    "Smoke validates collection and exact request alignment only.",
+    "The task comes from local SWE-Bench Verified metadata.",
+    "The model runs on one RTX 4090 with bounded concurrency.",
+    "Predictive gain remains an E1 offline evaluation question."
+  ]
+}
