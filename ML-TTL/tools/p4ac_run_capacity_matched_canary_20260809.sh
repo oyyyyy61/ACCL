@@ -29,13 +29,25 @@ workload_profile=${P4AC_WORKLOAD_PROFILE:-p4ab-heldout-branching-pressure-v1-c51
 matrix_id=${P4AC_MATRIX_ID:-p4ab_accl_capacity_matched_c512_dev_c2_v1}
 capacity=${P4AC_CAPACITY:-512}
 repeat_id=${P4AC_REPEAT_ID:-C2}
-order_id="accl-v5-adaptive-headroom-c768>accl-v5-adaptive-headroom-criticality-capacity-matched-c768"
-
-positions=(1 2)
-modes=(
-  accl-v5-adaptive-headroom-c768
-  accl-v5-adaptive-headroom-criticality-capacity-matched-c768
-)
+reverse_order=${P4AC_REVERSE_ORDER:-0}
+if [[ "$reverse_order" == 1 ]]; then
+  order_id="accl-v5-adaptive-headroom-criticality-capacity-matched-c768>accl-v5-adaptive-headroom-c768"
+  positions=(1 2)
+  modes=(
+    accl-v5-adaptive-headroom-criticality-capacity-matched-c768
+    accl-v5-adaptive-headroom-c768
+  )
+elif [[ "$reverse_order" == 0 ]]; then
+  order_id="accl-v5-adaptive-headroom-c768>accl-v5-adaptive-headroom-criticality-capacity-matched-c768"
+  positions=(1 2)
+  modes=(
+    accl-v5-adaptive-headroom-c768
+    accl-v5-adaptive-headroom-criticality-capacity-matched-c768
+  )
+else
+  echo "P4AC_REVERSE_ORDER must be 0 or 1" >&2
+  exit 2
+fi
 
 log_root="$output_root/server_logs"
 mkdir -p "$log_root"
@@ -179,6 +191,7 @@ for ((index = start_cell - 1; index < end_cell; index++)); do
   fi
 
   nvidia-smi \
+    --id="$gpu_id" \
     --query-gpu=timestamp,utilization.gpu,power.draw,memory.used \
     --format=csv,noheader,nounits \
     --loop-ms=200 \
@@ -213,7 +226,7 @@ for ((index = start_cell - 1; index < end_cell; index++)); do
 
   gpu_clear=0
   for _ in $(seq 1 60); do
-    used_mib=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
+    used_mib=$(nvidia-smi --id="$gpu_id" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
     if [[ "$used_mib" =~ ^[0-9]+$ ]] && ((used_mib < 1024)); then
       gpu_clear=1
       break

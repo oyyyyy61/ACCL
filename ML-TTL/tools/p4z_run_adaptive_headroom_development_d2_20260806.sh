@@ -164,6 +164,7 @@ for ((index = start_position - 1; index < 3; index++)); do
   fi
 
   nvidia-smi \
+    --id="$gpu_id" \
     --query-gpu=timestamp,utilization.gpu,power.draw,memory.used \
     --format=csv,noheader,nounits \
     --loop-ms=200 \
@@ -197,7 +198,7 @@ for ((index = start_position - 1; index < 3; index++)); do
 
   gpu_clear=0
   for _ in $(seq 1 60); do
-    used_mib=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
+    used_mib=$(nvidia-smi --id="$gpu_id" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
     if [[ "$used_mib" =~ ^[0-9]+$ ]] && (( used_mib < 1024 )); then
       gpu_clear=1
       break
@@ -213,7 +214,7 @@ done
 
 echo "block_complete repeat=$repeat_id order_id=$order_id"
 
-summary_output="$project_root/results/e1u/p4z_adaptive_headroom_development_result_d2_retry2_20260806.json"
+summary_output=${P4Z_SUMMARY_OUTPUT:-"$output_root/summary.json"}
 current_dir="$output_root/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__D2"
 adaptive_dir="$output_root/p4z_20260806_qwen3_8b_development_accl_v5_adaptive_headroom_c768_d2__D2"
 continuum_dir="$output_root/p4z_20260806_qwen3_8b_baseline_continuum_v6_c768_v4__D2"

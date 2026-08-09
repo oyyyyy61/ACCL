@@ -5,16 +5,23 @@ description = "Adaptive critical-path-aware KV cache leasing experiments"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "aiohttp==3.14.1",
+  "cffi==2.1.0",
   "httpx==0.28.1",
   "langchain==1.3.9",
   "langchain-mcp-adapters==0.2.1",
   "langchain-openai==1.1.14",
   "langgraph==1.2.9",
+  "langgraph-checkpoint==4.1.1",
+  "langsmith==0.10.15",
   "mcp==1.28.1",
   "openai==2.52.0",
+  "packaging==26.2",
   "pydantic==2.13.4",
+  "pydantic-settings==2.14.2",
   "python-dotenv==1.2.2",
   "requests==2.34.2",
+  "sse-starlette==3.4.6",
+  "starlette==1.3.1",
   "tavily-python==0.7.5",
 ]
 

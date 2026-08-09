@@ -10,7 +10,7 @@ if ! command -v nvidia-smi >/dev/null 2>&1; then
   echo "nvidia-smi is required for GPU experiments" >&2
   exit 1
 fi
-nvidia-smi --query-gpu=index,name,memory.total,driver_version \
+nvidia-smi --id="$gpu_id" --query-gpu=index,name,memory.total,driver_version \
   --format=csv,noheader
 
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$runner_pythonpath" \
@@ -44,14 +44,25 @@ for name in (
 print("custom vLLM and hard-lease API: OK")
 PY
 
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH= "$vllm_python" - <<'PY'
+CUDA_VISIBLE_DEVICES="$gpu_id" \
+  ACCL_EXPECTED_TORCH_VERSION="${ACCL_EXPECTED_TORCH_VERSION:-2.11.0+cu130}" \
+  ACCL_EXPECTED_TORCH_CUDA="${ACCL_EXPECTED_TORCH_CUDA:-13.0}" \
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH= "$vllm_python" - <<'PY'
 import importlib
+import os
 
 import torch
 
+expected_version = os.environ["ACCL_EXPECTED_TORCH_VERSION"]
+expected_cuda = os.environ["ACCL_EXPECTED_TORCH_CUDA"]
+assert torch.__version__ == expected_version, (torch.__version__, expected_version)
+assert torch.version.cuda == expected_cuda, (torch.version.cuda, expected_cuda)
 assert torch.cuda.is_available(), "PyTorch cannot access a CUDA device"
-importlib.import_module("vllm._C_stable_libtorch")
-print("CUDA and compiled vLLM extension: OK")
+extension = importlib.import_module("vllm._C_stable_libtorch")
+print(
+    "CUDA and compiled vLLM extension: OK "
+    f"(torch={torch.__version__}, cuda={torch.version.cuda}, extension={extension.__file__})"
+)
 PY
 
 manifest_dir=$(mktemp -d)

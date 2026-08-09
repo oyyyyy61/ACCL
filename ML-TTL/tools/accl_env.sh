@@ -40,12 +40,43 @@ accl_require_runtime() {
     echo "model config is missing: $model_path/config.json" >&2
     missing=1
   else
+    if [[ ! -f $model_path/tokenizer_config.json ]]; then
+      echo "tokenizer config is missing: $model_path/tokenizer_config.json" >&2
+      missing=1
+    fi
+    if [[ ! -f $model_path/tokenizer.json && ! -f $model_path/tokenizer.model ]]; then
+      echo "tokenizer data is missing under: $model_path" >&2
+      missing=1
+    fi
     shopt -s nullglob
     model_weights=("$model_path"/*.safetensors "$model_path"/*.bin)
     shopt -u nullglob
     if ((${#model_weights[@]} == 0)); then
       echo "model weights are missing under: $model_path" >&2
       missing=1
+    fi
+    if [[ -f $model_path/model.safetensors.index.json ]]; then
+      if ! PYTHONDONTWRITEBYTECODE=1 "$odr_python" - "$model_path" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+model_root = Path(sys.argv[1])
+index = json.loads(
+    model_root.joinpath("model.safetensors.index.json").read_text(encoding="utf-8")
+)
+weight_map = index.get("weight_map")
+if not isinstance(weight_map, dict) or not weight_map:
+    raise SystemExit("model.safetensors.index.json has no weight_map")
+missing = sorted(
+    name for name in set(weight_map.values()) if not model_root.joinpath(name).is_file()
+)
+if missing:
+    raise SystemExit("missing model shards: " + ", ".join(missing))
+PY
+      then
+        missing=1
+      fi
     fi
   fi
   if [[ ! -f $vllm_root/vllm/v1/core/block_pool.py ]]; then

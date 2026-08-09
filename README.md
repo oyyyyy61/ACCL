@@ -1,119 +1,534 @@
 # ACCL
 
-ACCL studies dependency-aware KV-cache leasing for overloaded multi-workflow LLM
-systems. The implementation combines an experiment/workload layer (`ML-TTL`), a
-scheduler and policy layer (`offload`), a frozen Open Deep Research workflow, and
-the exact customized vLLM source snapshot used by the current experiments.
+ACCL is a dependency-aware KV-cache leasing system for overloaded,
+multi-workflow LLM serving. This repository contains the experiment layer, the
+ACCL scheduler and lease implementation, frozen Open Deep Research (ODR)
+workflows, a customized vLLM source snapshot, portable manifests, and compact
+evidence artifacts.
 
-## Current evidence boundary
+The instructions below are the supported path for cloning ACCL onto a new
+single-GPU server and continuing the current Qwen3-8B experiments.
 
-- P4aa provides scoped end-to-end evidence under its frozen overload workload:
-  throughput and SLO goodput improved over the fixed policy and the frozen
-  topology-TTL Continuum reproduction; mean and P95 JCT remain inconclusive.
-- P4ab is retained as a boundary result. Its adaptive-Continuum comparison did
-  not show endpoint gains, and its aware/blind actions selected identical victims
-  in all comparable actions. It cannot identify the independent effect of
-  criticality ranking.
-- P4ac/P4ad are development canaries for capacity-matched victim selection and
-  branching exposure. Their artifacts do not authorize a paper-level performance
-  claim.
+## Table of contents
 
-Selected compact formal artifacts retain their original bytes under
-`ML-TTL/results/e1u`; multi-gigabyte raw traces and server logs are excluded.
-Current source has advanced beyond the formal P4ab v1.1 snapshot, so these
-artifacts are evidence records rather than manifests for a new execution.
-Portable manifests under `ML-TTL/configs/runtime` are generated from this
-repository state.
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Validation](#validation)
+- [Usage](#usage)
+  - [Server smoke test](#server-smoke-test)
+  - [Experiment runners](#experiment-runners)
+  - [Segmented and repeated runs](#segmented-and-repeated-runs)
+- [Result summaries](#result-summaries)
+- [Outputs and artifacts](#outputs-and-artifacts)
+- [Troubleshooting](#troubleshooting)
+- [Provenance and evidence boundary](#provenance-and-evidence-boundary)
 
-Historical freeze manifests and research ledgers retain original-machine paths
-as provenance fields. Current runners, setup scripts, and runtime manifests use
-clone-relative paths or the `ACCL_*` environment variables.
+## Prerequisites
 
-## Repository layout
+The frozen experiment environment used:
 
-```text
-ACCL/
-├── ML-TTL/                    experiment code, tests, workloads, data, artifacts
-├── offload/                   ACCL policy, scheduler integration, runtime support
-├── third_party/vllm/          customized vLLM source snapshot
-├── third_party/open_deep_research/
-│                               pinned ODR workflow source
-├── datasets/                  compact Agentrix/SWE-Bench inputs
-├── scripts/                   setup, manifest generation, and preflight checks
-└── pyproject.toml             locked CPU/ODR environment definition
-```
+- Linux and Bash;
+- Python 3.12;
+- one 24 GB NVIDIA RTX 4090;
+- Qwen3-8B in bfloat16;
+- PyTorch `2.11.0+cu130` and CUDA runtime `13.0`;
+- one GPU per experiment process.
 
-Models, virtual environments, compiled extensions, server logs, scheduler
-snapshots, and multi-gigabyte raw traces are intentionally excluded. They are not
-required to inspect the implementation or rerun the current workload family.
+A new server needs `git`, Git LFS, `curl`,
+[`uv`](https://docs.astral.sh/uv/) (validated with `0.10.11`), `nvidia-smi`, a compatible NVIDIA driver,
+and enough local storage for the Python environments and model. The default
+precompiled installation carries CUDA 13 runtime packages. A source build also
+needs a CUDA 13 build toolchain and a compatible host compiler.
 
-## Hardware and software
+Model weights are external to this repository. The original runs used the
+Qwen3-8B ModelScope snapshot at commit
+`26028140be3ee69b82b1d1450179ab71bb1121b9`. The selected model directory must
+contain:
 
-The frozen experiments used Linux, Python 3.12, one 24 GB RTX 4090, Qwen3-8B,
-CUDA 13, and bfloat16. A new machine needs:
+- `config.json` and `tokenizer_config.json`;
+- `tokenizer.json` or `tokenizer.model`;
+- `.safetensors` or `.bin` weights;
+- every shard named by `model.safetensors.index.json`, when that index exists.
 
-- an NVIDIA GPU with enough memory for the selected experiment geometry;
-- a compatible NVIDIA driver and CUDA toolchain;
-- `git`, `curl`, and `uv`;
-- a local Qwen3-8B model directory.
+The current runners assume the single-GPU geometry frozen in their manifests.
+Changing GPU count, model identity, KV-block capacity, output caps, or launch
+flags creates a new experiment configuration.
 
-The model snapshot used in the original runs was ModelScope commit
-`26028140be3ee69b82b1d1450179ab71bb1121b9`. Model weights are external to Git.
+## Installation
 
-## Setup
+Clone the repository:
 
 ```bash
 git clone https://github.com/oyyyyy61/ACCL.git
 cd ACCL
-export ACCL_MODEL_PATH=/absolute/path/to/Qwen3-8B
-./scripts/setup.sh
-./scripts/preflight.sh
 ```
 
-`setup.sh` creates two environments:
+Download the frozen Qwen3-8B snapshot into the ignored `models/` directory.
+Git LFS must be installed through the host operating system first:
 
-- `.venv` for ODR, MCP, summaries, and tests;
-- `third_party/vllm/.venv` for the customized server.
+```bash
+git lfs install
+GIT_LFS_SKIP_SMUDGE=1 git clone \
+  https://www.modelscope.cn/Qwen/Qwen3-8B.git models/Qwen3-8B
+GIT_LFS_SKIP_SMUDGE=1 git -C models/Qwen3-8B checkout \
+  26028140be3ee69b82b1d1450179ab71bb1121b9
+git -C models/Qwen3-8B lfs pull
+```
 
-The default vLLM install pins a currently available precompiled extension to the
-public source ancestor `0ca39c4f1fc450339f57ceca6bddc2af1abe84a5`. The
-original environment used `0.1.dev18192+g173016d22`, PyTorch 2.11.0, and CUDA
-13.0; its old extension wheel is no longer present in the public wheel index.
-Use `ACCL_VLLM_INSTALL_MODE=source` for strict source/runtime alignment or when
-the precompiled wheel does not support the target machine. Set
-`ACCL_SKIP_VLLM_INSTALL=1` to use an existing environment and provide
-`ACCL_VLLM_PYTHON` explicitly.
+That revision was verified against the ModelScope repository during packaging.
+An existing byte-complete copy at the same revision can be used instead. Create
+the local environment file:
 
-## CPU validation
+```bash
+cp .env.example .env
+```
 
-The current P4aa-P4ad/P4z gate is:
+Edit `.env` and set `ACCL_MODEL_PATH` to the absolute Qwen3-8B directory. Load
+the file into every new shell before using ACCL:
+
+```bash
+set -a
+source .env
+set +a
+```
+
+`.env` is ignored by Git and is not loaded automatically by the shell runners.
+
+Install both environments:
+
+```bash
+./scripts/setup.sh
+```
+
+The setup script creates:
+
+- `.venv` for ODR, MCP, result summaries, and tests, locked by `uv.lock`;
+- `third_party/vllm/.venv` for the customized server, constrained by
+  `third_party/vllm/requirements/accl-cu130-runtime.txt` at runtime and build
+  time.
+
+The default vLLM installation is editable and uses the available cu130
+precompiled extension from public ancestor
+`0ca39c4f1fc450339f57ceca6bddc2af1abe84a5`. Re-running `setup.sh` reuses the
+existing environments.
+
+For strict compiled-extension alignment with the vendored source, build from
+source:
+
+```bash
+ACCL_VLLM_INSTALL_MODE=source ./scripts/setup.sh
+```
+
+To prepare only the CPU/ODR environment, or to supply a previously prepared
+vLLM environment:
+
+```bash
+ACCL_SKIP_VLLM_INSTALL=1 ./scripts/setup.sh
+export ACCL_VLLM_PYTHON=/absolute/path/to/vllm-python
+```
+
+The final preflight still checks that the supplied Python can import the custom
+hard-lease API and compiled CUDA extension.
+
+## Configuration
+
+The common settings are defined in `.env.example`:
+
+| Variable | Default or purpose |
+|---|---|
+| `ACCL_MODEL_PATH` | Required absolute path to Qwen3-8B; clone-local fallback is `models/Qwen3-8B` |
+| `ACCL_GPU_ID` | GPU index, default `0` |
+| `ACCL_SERVER_HOST` | vLLM bind host, default `127.0.0.1` |
+| `ACCL_SERVER_PORT` | vLLM port, default `8100` |
+| `ACCL_VLLM_INSTALL_MODE` | `precompiled` by default; `source` builds the vendored snapshot |
+| `ACCL_TORCH_BACKEND` | Default `cu130` |
+| `ACCL_VLLM_MAIN_CUDA_VERSION` | Default `13.0` |
+| `ACCL_VLLM_WHEEL_VARIANT` | Default `cu130` |
+| `VLLM_PRECOMPILED_WHEEL_COMMIT` | Default public wheel ancestor shown above |
+| `ACCL_VLLM_CONSTRAINTS` | Required custom constraints file for a non-cu130 stack |
+| `ACCL_ODR_PYTHON` | Override `.venv/bin/python` |
+| `ACCL_VLLM_PYTHON` | Override `third_party/vllm/.venv/bin/python` |
+| `ACCL_DATA_ROOT` | Optional data root for the lower-level `offload` benchmarks |
+| `ACCL_OUTPUT_ROOT` | Optional output root for the lower-level `offload` benchmarks |
+
+Current P4 runners have their own output variables, including
+`P4AA_OUTPUT_ROOT`, `P4AB_OUTPUT_ROOT`, `P4AC_OUTPUT_ROOT`,
+`P4AD_OUTPUT_ROOT`, and `P4Z_OUTPUT_ROOT`. Their defaults are under `runs/`.
+
+The packaged and validated stack is cu130. A different CUDA/PyTorch stack must
+provide a matching constraints file and set the backend, CUDA version, wheel
+variant, and preflight expectations explicitly:
+
+```bash
+export ACCL_TORCH_BACKEND=<uv-torch-backend>
+export ACCL_VLLM_MAIN_CUDA_VERSION=<cuda-version>
+export ACCL_VLLM_WHEEL_VARIANT=<wheel-variant>
+export ACCL_VLLM_CONSTRAINTS=/absolute/path/to/constraints.txt
+export ACCL_EXPECTED_TORCH_VERSION=<torch-version>
+export ACCL_EXPECTED_TORCH_CUDA=<torch-cuda-version>
+```
+
+This alternate path needs its own server validation before producing comparable
+performance evidence.
+
+## Validation
+
+Run the CPU/source gate after installation:
 
 ```bash
 ./scripts/test_mainline.sh
 ```
 
-The source environment used during packaging passed 150 focused tests. The full
-historical suite contains frozen-hash tests tied to earlier source states and is
-kept outside the default gate.
+The packaging environment passes 150 focused P4aa-P4ad/P4z tests. This gate is
+useful on a host without a free GPU.
 
-## GPU entry points
-
-Every runner derives paths from the clone location and accepts environment
-overrides from `.env.example`.
+Before any GPU experiment, load `.env` and run the complete preflight:
 
 ```bash
-# Current capacity-matched branching canary.
-./ML-TTL/tools/p4ad_run_four_way_capacity_matched_c480_e3_20260809.sh
-
-# Earlier prospective and boundary matrices.
-./ML-TTL/tools/p4aa_run_prospective_matrix_20260806.sh
-./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh established
+set -a
+source .env
+set +a
+./scripts/preflight.sh
 ```
 
-New outputs go to `runs/`, which is ignored by Git. Historical result JSON files
-are never overwritten by the default commands.
+Preflight checks the selected GPU, model and tokenizer files, vendored ODR
+identity, customized hard-lease API, exact default Torch/CUDA versions, compiled
+vLLM extension, portable manifest hashes, and the focused test gate. A valid
+default installation ends with:
 
-Read `ML-TTL/docs/e1/ACCL_RESEARCH_HANDOFF_20260731.md` for the research ledger,
-`ML-TTL/docs/e1/P4AA_BASELINE_PROVENANCE_20260807.md` for baseline provenance,
-and `ML-TTL/docs/e1/P4AA_P4AB_PAPER_RESULTS_20260809.md` for the current paper
-claim boundary.
+```text
+ACCL preflight passed
+```
+
+The preflight imports CUDA code but does not load Qwen3-8B or measure serving
+performance. Use the server smoke test next.
+
+## Usage
+
+### Server smoke test
+
+The following foreground command uses the same c512 server contract as the
+current runners. Start it from the repository root after loading `.env`:
+
+```bash
+source ML-TTL/tools/accl_env.sh
+accl_require_runtime
+
+/usr/bin/env \
+  HF_HUB_OFFLINE=1 \
+  TRANSFORMERS_OFFLINE=1 \
+  CUDA_VISIBLE_DEVICES="$gpu_id" \
+  PYTHONPATH="$server_pythonpath" \
+  "$vllm_python" -m vllm.entrypoints.openai.api_server \
+  --model "$model_path" \
+  --served-model-name qwen3-8b \
+  --host "$server_host" \
+  --port "$server_port" \
+  --dtype bfloat16 \
+  --max-model-len 4096 \
+  --max-num-seqs 4 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.82 \
+  --num-gpu-blocks-override 512 \
+  --enforce-eager \
+  --enable-prefix-caching \
+  --disable-hybrid-kv-cache-manager \
+  --generation-config vllm \
+  --scheduling-policy priority \
+  --scheduler-cls offload.integrations.vllm_current_continuum.CurrentVLLMContinuumScheduler \
+  --middleware ml_ttl.accl_control_middleware.accl_control_middleware \
+  --enable-auto-tool-choice \
+  --tool-call-parser hermes \
+  --reasoning-parser qwen3 \
+  --structured-outputs-config.backend xgrammar \
+  --enable-prompt-tokens-details \
+  --trust-remote-code
+```
+
+In a second shell, load the environment and check readiness:
+
+```bash
+set -a
+source .env
+set +a
+source ML-TTL/tools/accl_env.sh
+curl -fsS "$server_url/health"
+```
+
+An HTTP 200 and exit status 0 confirm that the model and customized server
+loaded. Stop the foreground server with `Ctrl+C` before launching an experiment;
+each experiment runner manages its own fresh server.
+
+### Experiment runners
+
+Run one matrix at a time on an otherwise idle GPU. Each runner starts the frozen
+MCP service, starts a fresh customized vLLM server for every cell, waits for
+health, executes the workload, records telemetry, stops the server, and checks
+that GPU memory returns below 1024 MiB.
+
+The paper-facing system matrix is P4aa:
+
+```bash
+./ML-TTL/tools/p4aa_run_prospective_matrix_20260806.sh
+```
+
+The stronger adaptive-Continuum boundary matrix is P4ab. `established` uses 512
+KV blocks and `tight` uses 480:
+
+```bash
+./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh established
+./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh tight
+```
+
+The current packaged capacity-matched branching runner is reverse-order P4ad
+E4 at c512:
+
+```bash
+./ML-TTL/tools/p4ad_run_four_way_capacity_matched_c512_e4_20260809.sh
+```
+
+This command reproduces the packaged E4 block. E4 found no alternative victim
+tuple inside the frozen capacity-matching contract, so another identical E4 run
+is an operational reproduction and does not resolve the next research question.
+
+Available runner interfaces are:
+
+| Experiment | Runner interface | Cells | Role |
+|---|---|---:|---|
+| P4aa | `p4aa_run_prospective_matrix_20260806.sh [start-cell [end-cell]]` | 9 | ACCL, Fixed, and Continuum-topology system matrix |
+| P4ab | `p4ab_run_branching_pressure_matrix_20260807.sh {established\|tight} [start-cell [end-cell]]` | 16 | Four-arm stronger-baseline boundary matrix |
+| P4ac C2 | `p4ac_run_capacity_matched_canary_20260809.sh [start-cell [end-cell]]` | 2 | Capacity-matching development canary |
+| P4ad E1 | `p4ad_run_capacity_matched_canary_20260809.sh [start-cell [end-cell]]` | 2 | Four-way branching exposure |
+| P4ad E2 | `p4ad_run_four_way_capacity_matched_e2_20260809.sh [start-cell [end-cell]]` | 2 | Exposure-qualified repeat |
+| P4ad E3 | `p4ad_run_four_way_capacity_matched_c480_e3_20260809.sh [start-cell [end-cell]]` | 2 | Tight-capacity repeat |
+| P4ad E4 | `p4ad_run_four_way_capacity_matched_c512_e4_20260809.sh [start-cell [end-cell]]` | 2 | Reverse-order c512 repeat |
+| P4z D1 | `p4z_run_ttft_development_d1_20260806.sh [start-position]` | 2 | TTFT development comparison |
+| P4z D2 | `p4z_run_adaptive_headroom_development_d2_20260806.sh [start-position]` | 3 | Adaptive-headroom development comparison |
+
+All paths in the table are under `ML-TTL/tools/`. P4ac/P4ad and P4z are bounded
+development experiments. Their point estimates do not replace the P4aa system
+matrix.
+
+### Segmented and repeated runs
+
+P4aa accepts a closed cell interval from 1 to 9. For example:
+
+```bash
+./ML-TTL/tools/p4aa_run_prospective_matrix_20260806.sh 1 3
+./ML-TTL/tools/p4aa_run_prospective_matrix_20260806.sh 4 6
+./ML-TTL/tools/p4aa_run_prospective_matrix_20260806.sh 7 9
+```
+
+P4ab accepts a closed interval from 1 to 16:
+
+```bash
+./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh established 1 4
+```
+
+Use the same output root for non-overlapping segments of one matrix. Every run
+directory is created with an absence check, so a completed cell cannot be
+silently overwritten. Give an independent repetition a new output root:
+
+```bash
+P4AD_OUTPUT_ROOT="$PWD/runs/p4ad_capacity_matched_c512_e4_trial02" \
+  ./ML-TTL/tools/p4ad_run_four_way_capacity_matched_c512_e4_20260809.sh
+```
+
+Do not run two matrices against the same GPU, server port, or frozen MCP port
+(`18765`) concurrently.
+
+## Result summaries
+
+A full P4aa run writes the endpoint `summary.json` after cell 9. Generate its
+enriched resource, timing, token, and exposure summary with:
+
+```bash
+PYTHONPATH=ML-TTL/src:. .venv/bin/python \
+  -m ml_ttl.p4aa_prospective_enriched_summary \
+  --results-root runs/p4aa_prospective_v1 \
+  --matrix-manifest ML-TTL/configs/runtime/p4aa_prospective_matrix.json \
+  --output runs/p4aa_prospective_v1/enriched_summary.json
+```
+
+A one-shot P4ab run writes `summary.json` automatically. After all 16 cells are
+run in segments, aggregate the established matrix with:
+
+```bash
+PYTHONPATH=ML-TTL/src:. .venv/bin/python \
+  -m ml_ttl.p4ab_branching_pressure_summary \
+  --results-root runs/p4ab_branching_pressure_established \
+  --matrix-manifest ML-TTL/configs/runtime/p4ab_branching_pressure_established_matrix.json \
+  --output runs/p4ab_branching_pressure_established/summary.json
+```
+
+P4ac and P4ad preserve their two raw cells and require explicit aggregation.
+For the current E4 runner:
+
+```bash
+PYTHONPATH=ML-TTL/src:. .venv/bin/python \
+  -m ml_ttl.p4ad_capacity_matched_summary \
+  --results-root runs/p4ad_capacity_matched_c512_e4 \
+  --matrix-manifest ML-TTL/configs/runtime/p4ad_capacity_matched_c512_e4.json \
+  --output runs/p4ad_capacity_matched_c512_e4/summary.json
+```
+
+Use `ml_ttl.p4ac_capacity_matched_summary` with
+`runs/p4ac_capacity_matched_c512_c2` and
+`ML-TTL/configs/runtime/p4ac_capacity_matched_c512_c2.json` for P4ac. E1, E2,
+and E3 have matching result-root and manifest names under `runs/` and
+`ML-TTL/configs/runtime/`.
+
+P4z D2 writes its summary automatically. After both D1 cells complete, run:
+
+```bash
+PYTHONPATH=ML-TTL/src:. .venv/bin/python \
+  -m ml_ttl.p4z_ttft_development_summary \
+  --accl-dir runs/p4z_ttft_development_d1/p4z_20260806_qwen3_8b_baseline_accl_v5_action_c768_v4__D1 \
+  --continuum-dir runs/p4z_ttft_development_d1/p4z_20260806_qwen3_8b_baseline_continuum_v6_c768_v4__D1 \
+  --output runs/p4z_ttft_development_d1/summary.json
+```
+
+When an output variable changes the result root, pass that same root to the
+summary command.
+
+## Outputs and artifacts
+
+New executions write under `runs/`, which is ignored by Git. A matrix root
+contains:
+
+```text
+runs/<matrix>/
+├── server_logs/
+│   ├── *_server.log
+│   ├── *_runner.log
+│   └── *_gpu_samples.csv
+├── p4z_*__<repeat>/
+│   ├── manifest.json
+│   ├── source_hashes.json
+│   ├── result.json
+│   ├── requests.jsonl
+│   ├── workflows.jsonl
+│   ├── actions.jsonl
+│   ├── state_events.jsonl
+│   ├── tool_events.jsonl
+│   └── scheduler_snapshot.json
+└── summary.json
+```
+
+GPU sample files and `summary.json` appear when the selected runner or summary
+step enables them. A failed cell records `failure.json` in its run directory.
+
+`ML-TTL/results/e1u/` contains compact historical evidence records. Current
+runners never target that directory by default. Keep new raw output in `runs/`
+and retain the runtime manifest, source commit, server and runner logs, and
+summary together when moving a run between machines.
+
+Multi-gigabyte raw traces, old server logs, virtual environments, compiled
+extensions, model weights, and scheduler snapshots from earlier machines are
+excluded from Git.
+
+## Troubleshooting
+
+### Model preflight fails
+
+Confirm that `ACCL_MODEL_PATH` is absolute, exported in the current shell, and
+contains the model, tokenizer, index, and every indexed shard. Reload `.env`
+after changing it.
+
+### Torch, CUDA, or compiled-extension check fails
+
+The default preflight expects Torch `2.11.0+cu130` with `torch.version.cuda ==
+"13.0"`. Re-run `./scripts/setup.sh` with the default constraints. If the
+precompiled extension cannot support the target driver or GPU architecture, use
+`ACCL_VLLM_INSTALL_MODE=source` with a CUDA 13 toolchain. Alternate CUDA stacks
+need a complete custom constraints file and matching preflight expectations.
+
+### Server health times out
+
+Read the `*_server.log` named by the runner. Common causes include an occupied
+GPU, port `8100` already in use, insufficient memory, an incomplete model
+snapshot, or a compiled-extension mismatch. `ACCL_SERVER_PORT` can move the
+vLLM port. The frozen MCP service uses port `18765`, which must also be free.
+
+### GPU does not return to the fresh-server baseline
+
+The runners require memory usage below 1024 MiB after each cell. Use
+`nvidia-smi` to identify other jobs and wait for an exclusive GPU. The runners
+should not share a GPU with an unrelated process.
+
+### A run directory already exists
+
+The absence check protects completed evidence from replacement. Continue from
+the next unexecuted cell when resuming a segmented matrix, or set the matching
+`P4*_OUTPUT_ROOT` variable to a fresh directory for a new repetition.
+
+### Runtime manifests differ from source
+
+Preflight generates manifests in a temporary directory and compares them with
+`ML-TTL/configs/runtime/`. First inspect `git status` for a mixed source state.
+When source changes intentionally define a new experiment state, regenerate and
+review the manifest diff:
+
+```bash
+./scripts/generate_manifests.sh
+git diff -- ML-TTL/configs/runtime
+```
+
+Do not regenerate a historical artifact under `ML-TTL/results/e1u/`.
+
+## Provenance and evidence boundary
+
+Repository layout:
+
+```text
+ACCL/
+├── ML-TTL/                       workloads, runners, tests, manifests, evidence
+├── offload/                      policy, scheduler integration, runtime support
+├── third_party/vllm/             customized source-only vLLM snapshot
+├── third_party/open_deep_research/
+│                                  ODR source at frozen commit d337ae32...
+├── datasets/                     compact Agentrix/SWE-Bench reference inputs
+├── scripts/                      setup, validation, and manifest generation
+├── pyproject.toml                CPU/ODR dependency definition
+└── uv.lock                       locked CPU/ODR dependency graph
+```
+
+The vendored ODR commit is
+`d337ae32ed4ff8f4c6fbe192ba3bf1b2d6610799`. Detailed vLLM source and extension
+lineage is recorded in
+[`third_party/vllm/ACCL_PROVENANCE.md`](third_party/vllm/ACCL_PROVENANCE.md).
+Third-party licenses and origins are listed in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+The current evidence boundary is:
+
+- P4aa supports workload-scoped throughput and 75 s SLO-goodput gains over the
+  internal Fixed control and a local, paper-derived Continuum-topology
+  reproduction. Mean and P95 JCT remain inconclusive at three matched blocks.
+- P4ab retains its role as a stronger-baseline boundary result. It does not show
+  a repeatable endpoint gain over the adaptive Continuum reproduction, and its
+  formal aware/blind runs did not expose a victim-identity contrast.
+- P4ad E2 shows that frozen online criticality can change a capacity-matched
+  victim tuple. E3 and reverse-order E4 had valid pressure actions with no
+  alternative tuple inside the frozen matching contract. P4ad currently
+  supports a bounded component claim, with no stable criticality-attributed
+  endpoint claim.
+
+Fixed is an internal hard-retention control. Both Continuum baselines are local,
+paper-derived reproductions; the Continuum authors' implementation was not used.
+
+Selected compact formal artifacts retain their original bytes under
+`ML-TTL/results/e1u/`. Portable manifests under `ML-TTL/configs/runtime/` describe
+the current repository state. Historical manifests may contain absolute paths
+from the original machine as provenance fields; current setup scripts and
+runners use clone-relative paths and `ACCL_*` overrides. The formal artifacts
+are evidence records from their frozen source states; use the portable runtime
+manifests for new executions from the current source.
+
+Start with these research records before changing the experiment design:
+
+- [`ACCL_RESEARCH_HANDOFF_20260731.md`](ML-TTL/docs/e1/ACCL_RESEARCH_HANDOFF_20260731.md)
+- [`P4AA_BASELINE_PROVENANCE_20260807.md`](ML-TTL/docs/e1/P4AA_BASELINE_PROVENANCE_20260807.md)
+- [`P4AA_P4AB_PAPER_RESULTS_20260809.md`](ML-TTL/docs/e1/P4AA_P4AB_PAPER_RESULTS_20260809.md)
+- [`P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md`](ML-TTL/docs/e1/P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md)

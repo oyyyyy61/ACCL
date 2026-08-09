@@ -101,6 +101,10 @@ DEVELOPMENT_P4AD_CAPACITY_MATCHED_C480_E3_MATRIX_ID = (
     "p4ad_accl_capacity_matched_c480_dev_e3_v1"
 )
 DEVELOPMENT_P4AD_CAPACITY_MATCHED_C480_E3_REPEAT_ID = "E3"
+DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID = (
+    "p4ad_accl_capacity_matched_c512_dev_e4_v1"
+)
+DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_REPEAT_ID = "E4"
 CAPACITY_MATCHED_MODE = (
     "accl-v5-adaptive-headroom-criticality-capacity-matched-c768"
 )
@@ -111,6 +115,10 @@ DEVELOPMENT_CAPACITY_MATCHED_ORDER = (
     "accl-v5-adaptive-headroom-c768",
     CAPACITY_MATCHED_MODE,
 )
+DEVELOPMENT_CAPACITY_MATCHED_REVERSE_ORDER = (
+    CAPACITY_MATCHED_MODE,
+    "accl-v5-adaptive-headroom-c768",
+)
 DEVELOPMENT_MATRIX_IDS = frozenset(
     {
         DEVELOPMENT_BLOCK_MATRIX_ID,
@@ -119,6 +127,7 @@ DEVELOPMENT_MATRIX_IDS = frozenset(
         DEVELOPMENT_P4AD_CAPACITY_MATCHED_MATRIX_ID,
         DEVELOPMENT_P4AD_CAPACITY_MATCHED_E2_MATRIX_ID,
         DEVELOPMENT_P4AD_CAPACITY_MATCHED_C480_E3_MATRIX_ID,
+        DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID,
     }
 )
 DEVELOPMENT_ONLY_MODE_NAMES = frozenset({"accl-v5-adaptive-headroom-c768"})
@@ -5828,6 +5837,9 @@ def development_block_spec(matrix_id: str) -> dict[str, Any]:
     elif matrix_id == DEVELOPMENT_P4AD_CAPACITY_MATCHED_C480_E3_MATRIX_ID:
         repeat_block_id = DEVELOPMENT_P4AD_CAPACITY_MATCHED_C480_E3_REPEAT_ID
         order = DEVELOPMENT_CAPACITY_MATCHED_ORDER
+    elif matrix_id == DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID:
+        repeat_block_id = DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_REPEAT_ID
+        order = DEVELOPMENT_CAPACITY_MATCHED_REVERSE_ORDER
     else:
         raise ValueError(f"unsupported development matrix: {matrix_id}")
     return {
@@ -5865,6 +5877,7 @@ def development_block_manifest(
         in {
             DEVELOPMENT_P4AD_CAPACITY_MATCHED_MATRIX_ID,
             DEVELOPMENT_P4AD_CAPACITY_MATCHED_E2_MATRIX_ID,
+            DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID,
         }
         and WORKLOAD_PROFILE
         != "p4ad-heldout-four-way-branching-exposure-v1-c512"
@@ -5886,6 +5899,7 @@ def development_block_manifest(
             DEVELOPMENT_CAPACITY_MATCHED_MATRIX_ID,
             DEVELOPMENT_P4AD_CAPACITY_MATCHED_MATRIX_ID,
             DEVELOPMENT_P4AD_CAPACITY_MATCHED_E2_MATRIX_ID,
+            DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID,
         }
         and BASELINE_SERVER_NUM_GPU_BLOCKS_OVERRIDE != 512
     ):
@@ -5955,6 +5969,7 @@ def development_block_manifest(
         DEVELOPMENT_P4AD_CAPACITY_MATCHED_MATRIX_ID,
         DEVELOPMENT_P4AD_CAPACITY_MATCHED_E2_MATRIX_ID,
         DEVELOPMENT_P4AD_CAPACITY_MATCHED_C480_E3_MATRIX_ID,
+        DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID,
     }:
         manifest.update(
             {

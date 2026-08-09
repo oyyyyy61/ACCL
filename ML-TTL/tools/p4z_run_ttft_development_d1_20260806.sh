@@ -175,7 +175,7 @@ for ((index = start_position - 1; index < 2; index++)); do
 
   gpu_clear=0
   for _ in $(seq 1 60); do
-    used_mib=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
+    used_mib=$(nvidia-smi --id="$gpu_id" --query-gpu=memory.used --format=csv,noheader,nounits | tr -d ' ')
     if [[ "$used_mib" =~ ^[0-9]+$ ]] && (( used_mib < 1024 )); then
       gpu_clear=1
       break

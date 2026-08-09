@@ -5,9 +5,10 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Stage: evidence synthesis for manuscript drafting
 - Origin Date: 2026-08-09
-- Version Label: p4aa_p4ab_paper_results_v1
+- Version Label: p4aa_p4ab_p4ad_paper_results_v2
 - Verification Status: ANALYZED
-- Evidence Boundary: P4aa and P4ab c512 only; P4ab c480 has no matched matrix
+- Evidence Boundary: P4aa/P4ab system matrices and the bounded P4ad E2/E3/E4
+  victim-identity diagnosis
 - Claim Boundary: comparisons use an internal hard-retention control and local,
   paper-derived Continuum reproductions; no author implementation was available
 
@@ -118,6 +119,25 @@ release capacity. P4ab therefore provides a stronger baseline stress test and a
 mechanism diagnosis; it does not yet provide the paper's criticality-treatment
 contrast.
 
+## P4ad: capacity-matched victim-identity diagnosis
+
+P4ad followed P4ab with a two-block capacity-matching contract. E2 is the only
+exposure-qualified block: all three comparator actions selected a different
+victim tuple from the aware shadow while keeping victim count, admission flip,
+and released capacity within two KV blocks. The selected tuple had greater
+critical-path loss weight in all three actions. E2's descriptive point estimates
+favor aware by 0.45%/4.58% on mean/P95 JCT and 2.26% on throughput/SLO goodput.
+
+E3 at c480 and reverse-order E4 at c512 completed successfully but found no
+alternative tuple inside the frozen matching contract, so no victim-identity
+treatment was applied. Both no-exposure blocks produced endpoint differences
+larger than E2. They show that independent serving trajectories can create
+large point-estimate variation without a criticality treatment. P4ad therefore
+supports the component claim that online criticality can change a
+capacity-matched victim tuple. It does not yet identify a stable causal effect
+on critical-path recomputation or workflow endpoints. The complete diagnosis is
+recorded in `docs/e1/P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md`.
+
 ## Current claim hierarchy
 
 1. P4aa supports a workload-specific throughput and SLO-goodput gain relative
@@ -126,8 +146,11 @@ contrast.
    leave the latency-gain claim open.
 3. P4ab c512 shows that the rate advantage does not repeat against the adaptive
    reproduction under the current branching workload.
-4. P4ab mechanism telemetry motivates one capacity-matched victim-identity
-   canary before any larger matrix or cross-workload claim.
+4. P4ad E2 demonstrates an online criticality-driven victim-identity contrast
+   under matched instantaneous admission utility.
+5. P4ad E2 endpoint estimates are favorable but remain descriptive; E3/E4 no-
+   exposure blocks show that a stable criticality-attributed endpoint gain has
+   not yet been established.
 
 Computed-token direction is descriptive. GPU-hours, energy, and compute
 amplification remain the resource-cost gates.
@@ -137,5 +160,8 @@ amplification remain the resource-cost gates.
 - `results/e1u/p4aa_prospective_matrix_result_v1_20260806.json`
 - `results/e1u/p4aa_prospective_enriched_result_v1_20260806.json`
 - `results/e1u/p4ab_branching_pressure_established_enriched_result_v1_2_20260809.json`
+- `results/e1u/p4ad_capacity_matched_canary_c512_e2_result_v1_20260809.json`
+- `results/e1u/p4ad_capacity_matched_canary_c480_e3_result_v1_20260809.json`
+- `results/e1u/p4ad_capacity_matched_canary_c512_e4_result_v1_20260809.json`
 - `docs/e1/P4AA_BASELINE_PROVENANCE_20260807.md`
-
+- `docs/e1/P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md`

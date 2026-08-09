@@ -186,6 +186,37 @@ def test_p4ad_runner_profile_installs_four_way_development_contract(
             p4z.CAPACITY_MATCHED_MODE,
         ]
 
+        reverse_manifest = p4z.development_block_manifest(
+            p4z.DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID
+        )
+        assert reverse_manifest["repeat_block_id"] == "E4"
+        assert reverse_manifest["order_id"] == ">".join(
+            (p4z.CAPACITY_MATCHED_MODE, p4ad.AWARE_MODE)
+        )
+        assert [cell["mode"] for cell in reverse_manifest["cells"]] == [
+            p4z.CAPACITY_MATCHED_MODE,
+            p4ad.AWARE_MODE,
+        ]
+        reverse_manifest_path = tmp_path / "p4ad-e4-manifest.json"
+        reverse_manifest_path.write_text(
+            json.dumps(reverse_manifest), encoding="utf-8"
+        )
+        for position, mode_name in enumerate(
+            (p4z.CAPACITY_MATCHED_MODE, p4ad.AWARE_MODE),
+            start=1,
+        ):
+            checks = p4z._development_block_checks(
+                reverse_manifest_path,
+                p4z.EXPERIMENT_MODES[mode_name],
+                matrix_id=(
+                    p4z.DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID
+                ),
+                repeat_block_id="E4",
+                arm_position=position,
+                order_id=reverse_manifest["order_id"],
+            )
+            assert all(checks.values()), checks
+
         manifest_path = tmp_path / "p4ad-e1-manifest.json"
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         for position, mode_name in enumerate(

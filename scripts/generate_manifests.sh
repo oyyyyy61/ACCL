@@ -65,5 +65,8 @@ generate_development p4ad-heldout-four-way-branching-exposure-v1-c512 \
 generate_development p4ad-heldout-four-way-branching-exposure-v1-c480 \
   p4ad_accl_capacity_matched_c480_dev_e3_v1 \
   "$output_dir/p4ad_capacity_matched_c480_e3.json"
+generate_development p4ad-heldout-four-way-branching-exposure-v1-c512 \
+  p4ad_accl_capacity_matched_c512_dev_e4_v1 \
+  "$output_dir/p4ad_capacity_matched_c512_e4.json"
 
 echo "portable manifests written to $output_dir"
