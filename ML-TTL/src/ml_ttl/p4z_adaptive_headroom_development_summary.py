@@ -252,6 +252,21 @@ def _scheduler_service_summary(requests: Sequence[Mapping[str, Any]]) -> dict[st
         "adaptive_headroom_extra_blocks": int(
             stats.get("hard_admission_adaptive_headroom_extra_blocks", 0)
         ),
+        "ranked_fallback_events": int(
+            stats.get("hard_admission_ranked_fallback_events", 0)
+        ),
+        "ranked_fallback_leases": int(
+            stats.get("hard_admission_ranked_fallback_leases", 0)
+        ),
+        "ranked_fallback_reclaimed_blocks": int(
+            stats.get("hard_admission_ranked_fallback_reclaimed_blocks", 0)
+        ),
+        "ranked_fallback_evaluations": int(
+            stats.get("hard_admission_ranked_fallback_evaluations", 0)
+        ),
+        "ranked_fallback_overshoot_blocks": int(
+            stats.get("hard_admission_ranked_fallback_overshoot_blocks", 0)
+        ),
         "retained_block_ms": dict(retained),
     }
 

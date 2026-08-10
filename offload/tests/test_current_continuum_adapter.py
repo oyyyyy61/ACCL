@@ -16,6 +16,8 @@ from offload.integrations.vllm_current_continuum import (
     CRITICALITY_BLIND_BUDGET_MATCHED_POLICY,
     CRITICALITY_BLIND_CAPACITY_MATCHED_POLICY,
     CRITICALITY_BLIND_DEFICIT_MATCHED_POLICY,
+    HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
+    HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX,
     ContinuumHardAdmissionProbe,
     ContinuumV6PressureAction,
     ContinuumV6PressureVictim,
@@ -44,6 +46,7 @@ def _hard_params(
     episode_min_attempts: int = 2,
     episode_min_blocked_ms: float = 0.0,
     subset_limit: int = 3,
+    overlimit_policy: str = HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
     adaptive_headroom_max_extra_leases: int = 1,
     adaptive_headroom_max_extra_blocks: int = 128,
 ):
@@ -70,6 +73,7 @@ def _hard_params(
         hard_admission_episode_min_attempts=episode_min_attempts,
         hard_admission_episode_min_blocked_ms=episode_min_blocked_ms,
         hard_admission_subset_limit=subset_limit,
+        hard_admission_overlimit_policy=overlimit_policy,
         hard_admission_adaptive_headroom_max_extra_leases=(
             adaptive_headroom_max_extra_leases
         ),
@@ -185,9 +189,8 @@ def _real_scheduler(
     num_blocks=8,
     long_prefill_token_threshold=0,
 ):
-    from vllm.config import DeviceConfig
-
     from tests.v1.core import utils as scheduler_utils
+    from vllm.config import DeviceConfig
 
     monkeypatch.setenv("HF_HUB_OFFLINE", "1")
     monkeypatch.setenv("TRANSFORMERS_OFFLINE", "1")
@@ -1694,22 +1697,22 @@ def test_continuum_v6_pressure_releases_latest_program_owner(
     scheduler.fork_fanout_reserved_blocks = []
     scheduler._continuum_schedule_decision_time = time.monotonic()
     scheduler._continuum_program_retention = {
-        "program-early": {
-            "owner_request_id": source_early.request_id,
-            "program_order": 1,
-            "start_mono": 1.0,
-            "deadline_mono": float("inf"),
-            "block_count": 1,
-            "continuum_v6_mode_enabled": True,
-        },
-        "program-late": {
-            "owner_request_id": source_late.request_id,
-            "program_order": 2,
-            "start_mono": 2.0,
-            "deadline_mono": float("inf"),
-            "block_count": 1,
-            "continuum_v6_mode_enabled": True,
-        },
+            "program-early": {
+                "owner_request_id": source_early.request_id,
+                "program_order": 1,
+                "start_mono": 1.0,
+                "deadline_mono": float("inf"),
+                "block_count": 1,
+                "continuum_v6_mode_enabled": True,
+            },
+            "program-late": {
+                "owner_request_id": source_late.request_id,
+                "program_order": 2,
+                "start_mono": 2.0,
+                "deadline_mono": float("inf"),
+                "block_count": 1,
+                "continuum_v6_mode_enabled": True,
+            },
     }
     monkeypatch.setattr(
         scheduler,
@@ -3571,6 +3574,7 @@ def test_live_hard_admission_probe_matches_non_target_kv_block_and_release(
     from tests.v1.core import utils as scheduler_utils
 
     scheduler = _real_scheduler(monkeypatch, max_num_seqs=2, num_blocks=5)
+    pool = scheduler.kv_cache_manager.block_pool
     assert scheduler._continuum_hard_admission_observation_limit == 16384
     _use_priority_queues(scheduler)
     source, candidate = scheduler_utils.create_requests(
@@ -3585,7 +3589,6 @@ def test_live_hard_admission_probe_matches_non_target_kv_block_and_release(
         program_id="live-nontarget-workflow",
         prompt_tokens=64,
     )
-    pool = scheduler.kv_cache_manager.block_pool
     _, lease, _ = _hold_one_cached_block(scheduler, source)
 
     try:
@@ -3657,7 +3660,6 @@ def test_live_hard_admission_probe_accepts_promoted_structured_output_head(
     )
     candidate.structured_output_request = SimpleNamespace(grammar=object())
     candidate.status = RequestStatus.WAITING_FOR_STRUCTURED_OUTPUT_GRAMMAR
-    pool = scheduler.kv_cache_manager.block_pool
     _, lease, _ = _hold_one_cached_block(scheduler, source)
 
     try:
@@ -4468,5 +4470,101 @@ def test_selective_episode_full_release_fallback_restores_progress(
             if event.event_type == "terminal"
         }
         assert terminal_reasons == {"admission_episode_progress_fallback"}
+    finally:
+        scheduler.shutdown()
+
+
+def test_v5_ranked_overlimit_fallback_releases_bounded_low_loss_prefix(
+    monkeypatch,
+):
+    from tests.v1.core import utils as scheduler_utils
+
+    scheduler = _real_scheduler(monkeypatch, max_num_seqs=2, num_blocks=8)
+    _use_priority_queues(scheduler)
+    *sources, candidate = scheduler_utils.create_requests(
+        5,
+        num_tokens=64,
+        max_tokens=1,
+        same_prompt=False,
+        block_size=16,
+        req_ids=[
+            "ranked-low-a",
+            "ranked-low-b",
+            "ranked-low-c",
+            "ranked-critical",
+            "ranked-candidate",
+        ],
+    )
+    candidate.kv_transfer_params = _hard_params(
+        program_id="ranked-target-workflow",
+        prompt_tokens=64,
+        admission_policy="selective_episode_v5_adaptive_headroom",
+        episode_min_attempts=1,
+        subset_limit=3,
+        overlimit_policy=HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX,
+        adaptive_headroom_max_extra_leases=1,
+        adaptive_headroom_max_extra_blocks=128,
+    )
+    leases = []
+    for source, logical_ttl_ms, critical_weight in zip(
+        sources,
+        (10.0, 20.0, 30.0, 40.0),
+        (0.0, 0.0, 0.0, 100.0),
+        strict=True,
+    ):
+        _, lease, _ = _hold_one_cached_block(scheduler, source)
+        _hard_retention(
+            scheduler,
+            source,
+            _hard_params(
+                program_id=f"{source.request_id}-workflow",
+                logical_ttl_ms=logical_ttl_ms,
+                critical_path_weight=critical_weight,
+            ),
+            lease,
+        )
+        leases.append(lease)
+
+    try:
+        scheduler.add_request(candidate)
+        output = scheduler.schedule()
+        (observation,) = scheduler.take_continuum_hard_admission_observations()
+
+        assert [request.req_id for request in output.scheduled_new_reqs] == [
+            candidate.request_id
+        ]
+        probe = observation.probe
+        assert observation.actual_outcome == "admitted"
+        assert observation.prediction_consistent is True
+        assert probe.overlimit_policy == HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+        assert probe.subset_enumeration_complete is False
+        assert probe.progress_fallback_applied is False
+        assert probe.ranked_fallback_applied is True
+        assert probe.ranked_fallback_order == tuple(
+            lease.lease_id for lease in leases
+        )
+        assert probe.expected_loss_selected_subset_lease_ids == (
+            leases[0].lease_id,
+        )
+        assert probe.adaptive_headroom_selected_subset_lease_ids == (
+            leases[0].lease_id,
+            leases[1].lease_id,
+        )
+        assert probe.revoked_lease_ids == (
+            leases[0].lease_id,
+            leases[1].lease_id,
+        )
+        assert probe.release_overshoot_blocks == 1
+        assert probe.ranked_fallback_evaluations > 0
+        assert [
+            lease.lease_id
+            for lease in scheduler.kv_cache_manager.block_pool.get_hard_kv_leases()
+        ] == [leases[2].lease_id, leases[3].lease_id]
+        counters = scheduler._hard_admission_snapshot()["counters"]
+        assert counters["hard_admission_ranked_fallback_events"] == 1
+        assert counters["hard_admission_ranked_fallback_leases"] == 2
+        assert counters["hard_admission_ranked_fallback_reclaimed_blocks"] == 2
+        assert counters["hard_admission_ranked_fallback_evaluations"] > 0
+        assert counters["hard_admission_ranked_fallback_overshoot_blocks"] == 1
     finally:
         scheduler.shutdown()

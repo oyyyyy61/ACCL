@@ -157,6 +157,11 @@ Current P4 runners have their own output variables, including
 `P4AD_OUTPUT_ROOT`, `P4AE_OUTPUT_ROOT`, and `P4Z_OUTPUT_ROOT`. Their defaults
 are under `runs/`.
 
+The DeepResearchBench runners use `DRB_CANARY_OUTPUT_ROOT` for D1/F1/D2 and
+`DRB_FORMAL_OUTPUT_ROOT` for H1. Their manifest and summary locations can be
+overridden with the matching `DRB_*_MANIFEST` and `DRB_*_SUMMARY_OUTPUT`
+variables. Defaults use `ML-TTL/configs/runtime/` and `runs/`.
+
 The pinned DeepResearch Bench `query.jsonl` is included at
 `datasets/deepresearchbench/query.jsonl`. Set
 `ACCL_DEEPRESEARCHBENCH_QUERY_PATH` only when validating another byte-identical
@@ -187,8 +192,10 @@ Run the CPU/source gate after installation:
 ./scripts/test_mainline.sh
 ```
 
-The packaging environment passes 170 focused P4aa-P4ae/P4z and
-DeepResearchBench tests. This gate is useful on a host without a free GPU.
+The packaging environment passes 201 focused tests covering the
+P4aa-P4ae/P4z paths, DeepResearchBench snapshots and matrices,
+ranked-overlimit scheduling, summary semantics, and frozen-evidence integrity.
+It is useful on a host without a free GPU.
 
 Before any GPU experiment, load `.env` and run the complete preflight:
 
@@ -316,6 +323,28 @@ This command reproduces the packaged E4 block. E4 found no alternative victim
 tuple inside the frozen capacity-matching contract, so another identical E4 run
 is an operational reproduction and does not resolve the next research question.
 
+The DeepResearchBench sequence has four clone-ready entry points:
+
+```bash
+# Eight-task integration canary.
+./ML-TTL/tools/deepresearchbench_run_three_arm_canary_20260810.sh
+
+# Bounded ranked-overlimit controller diagnosis.
+./ML-TTL/tools/deepresearchbench_run_ranked_fallback_development_20260810.sh
+
+# Repaired three-arm mainline validation.
+./ML-TTL/tools/deepresearchbench_run_mainline_validation_20260810.sh
+
+# Frozen disjoint 24-task prospective block.
+./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh
+```
+
+D1, F1, and D2 each run three fresh-server cells. H1 runs four. D1 and F1 are
+diagnostic; D2 is a positive single-repeat validation; H1 is the prospective
+external-validity block and remains marked `powered_comparison=false`. The H1
+runner waits for an idle GPU before starting and can be resumed with a closed
+cell interval.
+
 Available runner interfaces are:
 
 | Experiment | Runner interface | Cells | Role |
@@ -330,6 +359,10 @@ Available runner interfaces are:
 | P4ad E4 | `p4ad_run_four_way_capacity_matched_c512_e4_20260809.sh [start-cell [end-cell]]` | 2 | Reverse-order c512 repeat |
 | P4z D1 | `p4z_run_ttft_development_d1_20260806.sh [start-position]` | 2 | TTFT development comparison |
 | P4z D2 | `p4z_run_adaptive_headroom_development_d2_20260806.sh [start-position]` | 3 | Adaptive-headroom development comparison |
+| DRB D1 | `deepresearchbench_run_three_arm_canary_20260810.sh [start-cell [end-cell]]` | 3 | Eight-task integration and bottleneck canary |
+| DRB F1 | `deepresearchbench_run_ranked_fallback_development_20260810.sh [start-cell [end-cell]]` | 3 | Ranked-overlimit negative controller diagnosis |
+| DRB D2 | `deepresearchbench_run_mainline_validation_20260810.sh [start-cell [end-cell]]` | 3 | Repaired common-protocol mainline validation |
+| DRB H1 | `deepresearchbench_run_formal_h1_20260810.sh [start-cell [end-cell]]` | 4 | Disjoint 24-task prospective formal block |
 
 All paths in the table are under `ML-TTL/tools/`. P4ac/P4ad and P4z are bounded
 development experiments. Their point estimates do not replace the P4aa system
@@ -434,6 +467,12 @@ PYTHONPATH=ML-TTL/src:. .venv/bin/python \
 
 When an output variable changes the result root, pass that same root to the
 summary command.
+
+Each complete DeepResearchBench runner writes `summary.json` automatically.
+For a segmented D1/F1/D2/H1 execution, aggregate the completed cells with
+`ml_ttl.p4ab_branching_pressure_summary`, the matching runtime manifest, and
+the same result root. The runner performs this step when its full cell interval
+is selected.
 
 ## Outputs and artifacts
 
@@ -573,9 +612,26 @@ The current evidence boundary is:
   computed-token telemetry was incomplete. P4ae therefore supplies a complete
   five-arm boundary result and does not establish an endpoint advantage for
   the current online policy.
-- The DeepResearch Bench material currently freezes an 8-task canary and a
-  disjoint 24-task formal selection. It has not yet been wired into the P4ae
-  GPU execution path, so it supports workload preparation and provenance only.
+- DeepResearchBench D1 verifies end-to-end pressure and victim telemetry, while
+  its endpoint ordering is confounded by tool/output drift. F1 is a negative
+  controller result: ranked-prefix fallback reduced one local release and
+  worsened the full-run mechanism profile.
+- Repaired D2 completed all eight workflows in ACCL and blind arms. ACCL reduced
+  failure-inclusive mean/P95 JCT by 7.93%/9.98% relative to blind and by
+  33.39%/32.97% relative to the adaptive-TTL Continuum reproduction. These are
+  single-repeat development point estimates without run-to-run confidence
+  intervals. D2 also records the intended cost transfer: 4.17% more total
+  computed tokens than blind, 10.66% less critical-path recomputation, and
+  essentially equal GPU-equivalent seconds per workflow.
+- H1 completed the disjoint 24-task, four-arm prospective protocol without
+  selector or controller retuning. All four cells are valid and enter the
+  failure-inclusive aggregate. Relative to blind, current ACCL has 14.02%
+  higher mean JCT and 35.21% lower throughput; relative to adaptive Continuum,
+  mean JCT is 0.25% higher and throughput is 15.52% lower. P95 is saturated
+  near the 180 s deadline, token telemetry is incomplete, and H1 has one repeat
+  block, so these are point estimates with no run-to-run confidence interval.
+  H1 is a formal negative boundary for the current policy at this workload
+  scale, while the excluded v1 attempt remains diagnostic provenance.
 
 Fixed is an internal hard-retention control. Both Continuum baselines are local,
 paper-derived reproductions; the Continuum authors' implementation was not used.
@@ -594,3 +650,4 @@ Start with these research records before changing the experiment design:
 - [`P4AA_BASELINE_PROVENANCE_20260807.md`](ML-TTL/docs/e1/P4AA_BASELINE_PROVENANCE_20260807.md)
 - [`P4AA_P4AB_PAPER_RESULTS_20260809.md`](ML-TTL/docs/e1/P4AA_P4AB_PAPER_RESULTS_20260809.md)
 - [`P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md`](ML-TTL/docs/e1/P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md)
+- [`DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md`](ML-TTL/docs/e1/DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md)

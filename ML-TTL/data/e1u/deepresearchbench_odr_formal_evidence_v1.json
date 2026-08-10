@@ -1,0 +1,1627 @@
+{
+  "schema_version": "ml_ttl_deepresearchbench_odr_formal_evidence_v1",
+  "snapshot": {
+    "snapshot_id": "deepresearchbench-odr-formal-20260810-v1",
+    "created_date": "2026-08-10",
+    "scope": "twenty_four_task_prospective_formal_systems_workload",
+    "arm_invariant": true,
+    "task_count": 24,
+    "branches_per_task": 4,
+    "document_count": 96,
+    "card_char_count": 768,
+    "winner_planner_rank_counts": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 6
+    },
+    "search_scorer_version": "candidate_phrase_lexical_v1",
+    "selection_manifest_sha256": "4881b84d01a3f88dc4bbe0d4eed8aac0c5cb76d1ebe40915f2d9e12cfdec3d46",
+    "dataset": {
+      "name": "DeepResearch Bench",
+      "official_repository": "https://github.com/Ayanami0730/deep_research_bench",
+      "official_commit": "469cce54ea7f6a63c163d3d9fec879cf289ec484",
+      "query_artifact_sha256": "62b197a264a027fd4e2e795ff322a82dd6d566f5e350596ccc7572539ec987d1",
+      "license": "Apache-2.0"
+    },
+    "rights_boundary": {
+      "query_prompts": "Loaded from the pinned Apache-2.0 DeepResearch Bench artifact.",
+      "evidence_cards": "Deterministic authored local systems fixtures; no third-party page text or external factual claims are included.",
+      "fixture_urls": "Reserved .invalid locators identify local cards and are not external sources.",
+      "claim_boundary": "This snapshot supports a frozen ODR systems workload and makes no RACE, FACT, content-quality, or official benchmark claim."
+    },
+    "replay_contract": {
+      "same_snapshot_for_all_arms": true,
+      "same_document_order_for_all_arms": true,
+      "same_search_scorer_for_all_arms": true,
+      "live_network_during_run": false,
+      "top_k": 1
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "deepresearchbench-en-053",
+      "dataset_id": 53,
+      "topic": "Finance & Business",
+      "winner_planner_rank": 0,
+      "rank_terms": {
+        "governance": 3.0,
+        "allocation": 3.0,
+        "risk": 2.0,
+        "liquidity": 2.0,
+        "mandate": 2.0,
+        "transparency": 1.0,
+        "horizon": 1.0,
+        "accountability": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb053-formal-1",
+          "candidate_phrase": "sovereign wealth fund governance",
+          "title": "Formal systems fixture: sovereign wealth fund governance",
+          "canonical_url": "https://fixture.invalid/accl/drb053-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 53. Research angle: sovereign wealth fund governance. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: governance allocation risk liquidity mandate transparency horizon accountability. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same charac",
+          "content_char_count": 768,
+          "content_sha256": "e3ac3b7548e6071333a85309602ed1550c763004ad81991cfc7b8ddac929ec3c"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb053-formal-2",
+          "candidate_phrase": "public pension reserve investment",
+          "title": "Formal systems fixture: public pension reserve investment",
+          "canonical_url": "https://fixture.invalid/accl/drb053-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 53. Research angle: public pension reserve investment. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: governance allocation risk. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not d",
+          "content_char_count": 768,
+          "content_sha256": "007debc7a3759cedfd2e0af046c7b07296c40dadfe870380ebffeba334da453d"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb053-formal-3",
+          "candidate_phrase": "central bank foreign reserves",
+          "title": "Formal systems fixture: central bank foreign reserves",
+          "canonical_url": "https://fixture.invalid/accl/drb053-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 53. Research angle: central bank foreign reserves. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: governance allocation risk liquidity. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are",
+          "content_char_count": 768,
+          "content_sha256": "d13c530127f8871a98e918a704a207c0a07bf179482a0704cc3a4e33eecc6997"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb053-formal-4",
+          "candidate_phrase": "state development bank capital",
+          "title": "Formal systems fixture: state development bank capital",
+          "canonical_url": "https://fixture.invalid/accl/drb053-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 53. Research angle: state development bank capital. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: governance allocation. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by",
+          "content_char_count": 768,
+          "content_sha256": "74176240913b5f3d4f0a38f97999ead08e891570daff1cf7782e8b929b2298b0"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-066",
+      "dataset_id": 66,
+      "topic": "Software Development",
+      "winner_planner_rank": 1,
+      "rank_terms": {
+        "table": 3.0,
+        "kanban": 3.0,
+        "calendar": 2.0,
+        "list": 2.0,
+        "query": 2.0,
+        "editing": 1.0,
+        "maintenance": 1.0,
+        "compatibility": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb066-formal-1",
+          "candidate_phrase": "Dataview multi-view workflows",
+          "title": "Formal systems fixture: Dataview multi-view workflows",
+          "canonical_url": "https://fixture.invalid/accl/drb066-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 66. Research angle: Dataview multi-view workflows. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: table kanban. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-",
+          "content_char_count": 768,
+          "content_sha256": "63288d7d13b999528887e0c4c1c221063055a4271569e2f5447cf3e98a7719bb"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb066-formal-2",
+          "candidate_phrase": "Projects plugin database views",
+          "title": "Formal systems fixture: Projects plugin database views",
+          "canonical_url": "https://fixture.invalid/accl/drb066-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 66. Research angle: Projects plugin database views. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: table kanban calendar list query editing maintenance compatibility. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so sc",
+          "content_char_count": 768,
+          "content_sha256": "7b5e7737b8e7d0c3d217acfda368a6922fa66bced1f1e0da2fe476627a29ba93"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb066-formal-3",
+          "candidate_phrase": "Obsidian Bases database views",
+          "title": "Formal systems fixture: Obsidian Bases database views",
+          "canonical_url": "https://fixture.invalid/accl/drb066-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 66. Research angle: Obsidian Bases database views. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: table kanban calendar list. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not drive",
+          "content_char_count": 768,
+          "content_sha256": "b57c66ddf866cf5c24d8844ba90335615dc84e6b3159602d09f3af3ccd2a7b7d"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb066-formal-4",
+          "candidate_phrase": "DB Folder spreadsheet workflows",
+          "title": "Formal systems fixture: DB Folder spreadsheet workflows",
+          "canonical_url": "https://fixture.invalid/accl/drb066-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 66. Research angle: DB Folder spreadsheet workflows. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: table kanban. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidenc",
+          "content_char_count": 768,
+          "content_sha256": "c45f38cec544bb3c9ffce366c2ce313234bed8d74e80eadd270a26f6b31d1036"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-057",
+      "dataset_id": 57,
+      "topic": "Finance & Business",
+      "winner_planner_rank": 2,
+      "rank_terms": {
+        "investment": 3.0,
+        "platform": 3.0,
+        "client": 2.0,
+        "deployment": 2.0,
+        "strategy": 2.0,
+        "talent": 1.0,
+        "governance": 1.0,
+        "outcome": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb057-formal-1",
+          "candidate_phrase": "Big Four AI platforms",
+          "title": "Formal systems fixture: Big Four AI platforms",
+          "canonical_url": "https://fixture.invalid/accl/drb057-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 57. Research angle: Big Four AI platforms. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: investment platform. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-c",
+          "content_char_count": 768,
+          "content_sha256": "ddfe3854a91890846e99a1fd2c4db6d10f28dd5bc79233c730099c2558139fbd"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb057-formal-2",
+          "candidate_phrase": "Accenture AI investments",
+          "title": "Formal systems fixture: Accenture AI investments",
+          "canonical_url": "https://fixture.invalid/accl/drb057-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 57. Research angle: Accenture AI investments. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: investment platform client. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ",
+          "content_char_count": 768,
+          "content_sha256": "f2492bc7f7d443dbe8f2eacc17482e253c4b63ada0e780048dade9c51bfe8bc2"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb057-formal-3",
+          "candidate_phrase": "MBB AI strategy initiatives",
+          "title": "Formal systems fixture: MBB AI strategy initiatives",
+          "canonical_url": "https://fixture.invalid/accl/drb057-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 57. Research angle: MBB AI strategy initiatives. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: investment platform client deployment strategy talent governance outcome. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so",
+          "content_char_count": 768,
+          "content_sha256": "87adc76d3f18c0ee1eb36caa8f5ef48905cd5c99c60448302ea9a36f3f474ea3"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb057-formal-4",
+          "candidate_phrase": "IBM and Capgemini AI delivery",
+          "title": "Formal systems fixture: IBM and Capgemini AI delivery",
+          "canonical_url": "https://fixture.invalid/accl/drb057-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 57. Research angle: IBM and Capgemini AI delivery. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: investment platform. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ev",
+          "content_char_count": 768,
+          "content_sha256": "036326886dbe238588955eb341f1fac692f38f7999d38855e9e9b17944f3ff05"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-092",
+      "dataset_id": 92,
+      "topic": "Sports & Fitness",
+      "winner_planner_rank": 3,
+      "rank_terms": {
+        "tracking": 3.0,
+        "action": 3.0,
+        "intent": 2.0,
+        "prediction": 2.0,
+        "annotation": 2.0,
+        "temporal": 1.0,
+        "evaluation": 1.0,
+        "generalization": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb092-formal-1",
+          "candidate_phrase": "badminton object detection and tracking",
+          "title": "Formal systems fixture: badminton object detection and tracking",
+          "canonical_url": "https://fixture.invalid/accl/drb092-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 92. Research angle: badminton object detection and tracking. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: tracking action. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven",
+          "content_char_count": 768,
+          "content_sha256": "776b3373d6ef0290633c4781a0f4cc0d7743d651e795d677cb1ec3958c7b6efe"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb092-formal-2",
+          "candidate_phrase": "badminton technical action recognition",
+          "title": "Formal systems fixture: badminton technical action recognition",
+          "canonical_url": "https://fixture.invalid/accl/drb092-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 92. Research angle: badminton technical action recognition. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: tracking action intent. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not ",
+          "content_char_count": 768,
+          "content_sha256": "751a913b2419c989dee61e44b0565b58ae629ab4fe74aac55a9ee4a05f8259af"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb092-formal-3",
+          "candidate_phrase": "badminton tactical intent recognition",
+          "title": "Formal systems fixture: badminton tactical intent recognition",
+          "canonical_url": "https://fixture.invalid/accl/drb092-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 92. Research angle: badminton tactical intent recognition. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: tracking action intent prediction. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavio",
+          "content_char_count": 768,
+          "content_sha256": "c71cad9359fe0fd6affb729f72f4f2568f68dceac271f9d9d6e6316b7dc46401"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb092-formal-4",
+          "candidate_phrase": "badminton subsequent action prediction",
+          "title": "Formal systems fixture: badminton subsequent action prediction",
+          "canonical_url": "https://fixture.invalid/accl/drb092-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 92. Research angle: badminton subsequent action prediction. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: tracking action intent prediction annotation temporal evaluation generalization. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same c",
+          "content_char_count": 768,
+          "content_sha256": "df6f2b1dbe8d53d1fae1c0bca17eaeb5110388beaaf695d867f8e0bd117c7162"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-063",
+      "dataset_id": 63,
+      "topic": "Science & Technology",
+      "winner_planner_rank": 0,
+      "rank_terms": {
+        "damage": 3.0,
+        "roughness": 3.0,
+        "defect": 2.0,
+        "loss": 2.0,
+        "selectivity": 2.0,
+        "residue": 1.0,
+        "surface": 1.0,
+        "measurement": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb063-formal-1",
+          "candidate_phrase": "optimized lithium niobate plasma etch chemistry",
+          "title": "Formal systems fixture: optimized lithium niobate plasma etch chemistry",
+          "canonical_url": "https://fixture.invalid/accl/drb063-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 63. Research angle: optimized lithium niobate plasma etch chemistry. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: damage roughness defect loss selectivity residue surface measurement. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same cha",
+          "content_char_count": 768,
+          "content_sha256": "fc2e26901587ed94cf9e8a2de669f07bd9fa37a84227ecd6ce937efdf5070349"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb063-formal-2",
+          "candidate_phrase": "lithium niobate sidewall passivation",
+          "title": "Formal systems fixture: lithium niobate sidewall passivation",
+          "canonical_url": "https://fixture.invalid/accl/drb063-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 63. Research angle: lithium niobate sidewall passivation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: damage roughness defect. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not d",
+          "content_char_count": 768,
+          "content_sha256": "c00831c3afb39ee8f7f3c19ee6b120479f58117126853a4faa52bba6454553f1"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb063-formal-3",
+          "candidate_phrase": "lithium niobate post-etch annealing",
+          "title": "Formal systems fixture: lithium niobate post-etch annealing",
+          "canonical_url": "https://fixture.invalid/accl/drb063-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 63. Research angle: lithium niobate post-etch annealing. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: damage roughness defect loss. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are n",
+          "content_char_count": 768,
+          "content_sha256": "4f38a06e1072912ca8fa494a9a33b67a195721e88d03bd52de5fd689b08261b1"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb063-formal-4",
+          "candidate_phrase": "lithium niobate wet cleanup and surface repair",
+          "title": "Formal systems fixture: lithium niobate wet cleanup and surface repair",
+          "canonical_url": "https://fixture.invalid/accl/drb063-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 63. Research angle: lithium niobate wet cleanup and surface repair. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: damage roughness. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are no",
+          "content_char_count": 768,
+          "content_sha256": "cee6bb8f05f1ded0c71eef02d1ed56de1bdf8cdea8bedd51ee6369fc0292e66c"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-084",
+      "dataset_id": 84,
+      "topic": "Hardware",
+      "winner_planner_rank": 1,
+      "rank_terms": {
+        "margin": 3.0,
+        "variation": 3.0,
+        "mismatch": 2.0,
+        "voltage": 2.0,
+        "leakage": 2.0,
+        "yield": 1.0,
+        "stability": 1.0,
+        "scaling": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb084-formal-1",
+          "candidate_phrase": "gate-all-around SRAM variability control",
+          "title": "Formal systems fixture: gate-all-around SRAM variability control",
+          "canonical_url": "https://fixture.invalid/accl/drb084-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 84. Research angle: gate-all-around SRAM variability control. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: margin variation. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driv",
+          "content_char_count": 768,
+          "content_sha256": "79d2956dec8c40b4e7ca4a19eef3f6b919cbd109e590c513fa0a776458ffadf5"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb084-formal-2",
+          "candidate_phrase": "high-k metal-gate SRAM stability",
+          "title": "Formal systems fixture: high-k metal-gate SRAM stability",
+          "canonical_url": "https://fixture.invalid/accl/drb084-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 84. Research angle: high-k metal-gate SRAM stability. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: margin variation mismatch voltage leakage yield stability scaling. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so s",
+          "content_char_count": 768,
+          "content_sha256": "d88358efec76f84308eaebb691e33ffd21de51283bec207397c84ae07f924641"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb084-formal-3",
+          "candidate_phrase": "FD-SOI body-bias SRAM assist",
+          "title": "Formal systems fixture: FD-SOI body-bias SRAM assist",
+          "canonical_url": "https://fixture.invalid/accl/drb084-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 84. Research angle: FD-SOI body-bias SRAM assist. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: margin variation mismatch voltage. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not",
+          "content_char_count": 768,
+          "content_sha256": "7d6aeef6c32dac71284ac76f312c5b5ee5ddae7731d1a68a9b4d4f73e95fac64"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb084-formal-4",
+          "candidate_phrase": "FinFET process and assist co-design",
+          "title": "Formal systems fixture: FinFET process and assist co-design",
+          "canonical_url": "https://fixture.invalid/accl/drb084-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 84. Research angle: FinFET process and assist co-design. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: margin variation. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by",
+          "content_char_count": 768,
+          "content_sha256": "bee49aa086b29d5baecdd9fc153af6ff09849118b8f8af89e7001c4a6beaf1a4"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-065",
+      "dataset_id": 65,
+      "topic": "Science & Technology",
+      "winner_planner_rank": 2,
+      "rank_terms": {
+        "model": 3.0,
+        "state": 3.0,
+        "sensor": 2.0,
+        "geometry": 2.0,
+        "uncertainty": 2.0,
+        "control": 1.0,
+        "validation": 1.0,
+        "phenotype": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb065-formal-1",
+          "candidate_phrase": "state-space crop grain reconstruction",
+          "title": "Formal systems fixture: state-space crop grain reconstruction",
+          "canonical_url": "https://fixture.invalid/accl/drb065-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 65. Research angle: state-space crop grain reconstruction. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: model state. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ev",
+          "content_char_count": 768,
+          "content_sha256": "e7f33ea7e7ede9fc4b4d2be65c3acdc542820369e8aa4a1ab68c3c54b21fea24"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb065-formal-2",
+          "candidate_phrase": "model-predictive view planning",
+          "title": "Formal systems fixture: model-predictive view planning",
+          "canonical_url": "https://fixture.invalid/accl/drb065-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 65. Research angle: model-predictive view planning. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: model state sensor. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ev",
+          "content_char_count": 768,
+          "content_sha256": "25e9a698fa59880f4476a37a4ccf68e93f4cab78734c576c116d661d69b4c29a"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb065-formal-3",
+          "candidate_phrase": "Kalman multi-sensor fusion",
+          "title": "Formal systems fixture: Kalman multi-sensor fusion",
+          "canonical_url": "https://fixture.invalid/accl/drb065-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 65. Research angle: Kalman multi-sensor fusion. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: model state sensor geometry uncertainty control validation phenotype. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so sche",
+          "content_char_count": 768,
+          "content_sha256": "5b7a44580d22907b82844e683cc7a70818d6d66453d80df7ccd0247f8fb8d0d4"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb065-formal-4",
+          "candidate_phrase": "robust phenotyping control design",
+          "title": "Formal systems fixture: robust phenotyping control design",
+          "canonical_url": "https://fixture.invalid/accl/drb065-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 65. Research angle: robust phenotyping control design. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: model state. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by eviden",
+          "content_char_count": 768,
+          "content_sha256": "374905a8328685fcb035228eced6a26a59c9081c5d29a6ff6507d95c45f7f24e"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-091",
+      "dataset_id": 91,
+      "topic": "Entertainment",
+      "winner_planner_rank": 3,
+      "rank_terms": {
+        "character": 3.0,
+        "armor": 3.0,
+        "technique": 2.0,
+        "power": 2.0,
+        "arc": 2.0,
+        "appearance": 1.0,
+        "fate": 1.0,
+        "continuity": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb091-formal-1",
+          "candidate_phrase": "Athena Cloth hierarchy",
+          "title": "Formal systems fixture: Athena Cloth hierarchy",
+          "canonical_url": "https://fixture.invalid/accl/drb091-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 91. Research angle: Athena Cloth hierarchy. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: character armor. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card",
+          "content_char_count": 768,
+          "content_sha256": "9d6819a9a2bcbdcdff4f80dcf85990de0b086dbbb8909bfbb3cba4f7ac69d345"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb091-formal-2",
+          "candidate_phrase": "Poseidon Scale hierarchy",
+          "title": "Formal systems fixture: Poseidon Scale hierarchy",
+          "canonical_url": "https://fixture.invalid/accl/drb091-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 91. Research angle: Poseidon Scale hierarchy. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: character armor technique. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by e",
+          "content_char_count": 768,
+          "content_sha256": "99c26609af82fef0a77afa765fae8707d032d90182a6ce5d603251f59b6b67ec"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb091-formal-3",
+          "candidate_phrase": "Hades Surplice hierarchy",
+          "title": "Formal systems fixture: Hades Surplice hierarchy",
+          "canonical_url": "https://fixture.invalid/accl/drb091-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 91. Research angle: Hades Surplice hierarchy. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: character armor technique power. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not drive",
+          "content_char_count": 768,
+          "content_sha256": "9899a797d413a4a8721c1a3cae7c400c9b2ee6b4b853372e6aecf9489b02939b"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb091-formal-4",
+          "candidate_phrase": "Asgard God Robe hierarchy",
+          "title": "Formal systems fixture: Asgard God Robe hierarchy",
+          "canonical_url": "https://fixture.invalid/accl/drb091-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 91. Research angle: Asgard God Robe hierarchy. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: character armor technique power arc appearance fate continuity. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling ",
+          "content_char_count": 768,
+          "content_sha256": "13bb49f5ecd726f2d2a930104e009cce9c362514f97508bfcbe4a2fd7d38222f"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-098",
+      "dataset_id": 98,
+      "topic": "Food & Dining",
+      "winner_planner_rank": 0,
+      "rank_terms": {
+        "aroma": 3.0,
+        "balance": 3.0,
+        "texture": 2.0,
+        "dilution": 2.0,
+        "temperature": 2.0,
+        "sweetness": 1.0,
+        "acidity": 1.0,
+        "presentation": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb098-formal-1",
+          "candidate_phrase": "aroma distillation and extraction",
+          "title": "Formal systems fixture: aroma distillation and extraction",
+          "canonical_url": "https://fixture.invalid/accl/drb098-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 98. Research angle: aroma distillation and extraction. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: aroma balance texture dilution temperature sweetness acidity presentation. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character bu",
+          "content_char_count": 768,
+          "content_sha256": "3f5b1c33cac05ab54069a22372ea31cc08e992a96d708e63e15b802014b26df8"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb098-formal-2",
+          "candidate_phrase": "clarified juice and acid balance",
+          "title": "Formal systems fixture: clarified juice and acid balance",
+          "canonical_url": "https://fixture.invalid/accl/drb098-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 98. Research angle: clarified juice and acid balance. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: aroma balance texture. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven ",
+          "content_char_count": 768,
+          "content_sha256": "b750813f7d94d4a0fd565206e6d9fa43cdbb965684451289848bd2bce0deecee"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb098-formal-3",
+          "candidate_phrase": "tea spice and fermentation bases",
+          "title": "Formal systems fixture: tea spice and fermentation bases",
+          "canonical_url": "https://fixture.invalid/accl/drb098-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 98. Research angle: tea spice and fermentation bases. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: aroma balance texture dilution. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are no",
+          "content_char_count": 768,
+          "content_sha256": "c3002679138168b497f605bd3ce8367444e316c3288dae31ba3c45ea2ef46bab"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb098-formal-4",
+          "candidate_phrase": "texture carbonation and layering",
+          "title": "Formal systems fixture: texture carbonation and layering",
+          "canonical_url": "https://fixture.invalid/accl/drb098-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 98. Research angle: texture carbonation and layering. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: aroma balance. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evide",
+          "content_char_count": 768,
+          "content_sha256": "1b2fdf2dd1d47f6906626dc6cb0f232473ceda4ed6082224ad53a63b7ef8550b"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-099",
+      "dataset_id": 99,
+      "topic": "Fashion & Beauty",
+      "winner_planner_rank": 1,
+      "rank_terms": {
+        "wavelength": 3.0,
+        "fluence": 3.0,
+        "pigment": 2.0,
+        "safety": 2.0,
+        "evidence": 2.0,
+        "protocol": 1.0,
+        "response": 1.0,
+        "adverse": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb099-formal-1",
+          "candidate_phrase": "fractional laser skin remodeling",
+          "title": "Formal systems fixture: fractional laser skin remodeling",
+          "canonical_url": "https://fixture.invalid/accl/drb099-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 99. Research angle: fractional laser skin remodeling. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: wavelength fluence. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ",
+          "content_char_count": 768,
+          "content_sha256": "dd3dc782dd92f5b9c4f693693f115b41344a3fe726441322a313662010b222b7"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb099-formal-2",
+          "candidate_phrase": "IPL pigment targeting",
+          "title": "Formal systems fixture: IPL pigment targeting",
+          "canonical_url": "https://fixture.invalid/accl/drb099-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 99. Research angle: IPL pigment targeting. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: wavelength fluence pigment safety evidence protocol response adverse. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so schedulin",
+          "content_char_count": 768,
+          "content_sha256": "390da9c45af4b2663b6074f10d3b6b9864cbf8296e7ddfdf650478825f39a10c"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb099-formal-3",
+          "candidate_phrase": "LED photobiomodulation",
+          "title": "Formal systems fixture: LED photobiomodulation",
+          "canonical_url": "https://fixture.invalid/accl/drb099-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 99. Research angle: LED photobiomodulation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: wavelength fluence pigment safety. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not drive",
+          "content_char_count": 768,
+          "content_sha256": "4857cf9223a68777b23a36cb553bdf7c7f1c923a24e1b10a30ce8979b55c568d"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb099-formal-4",
+          "candidate_phrase": "picosecond laser melasma treatment",
+          "title": "Formal systems fixture: picosecond laser melasma treatment",
+          "canonical_url": "https://fixture.invalid/accl/drb099-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 99. Research angle: picosecond laser melasma treatment. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: wavelength fluence. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven b",
+          "content_char_count": 768,
+          "content_sha256": "01d3ad3c5a2da0f9a2ef0773133fe6b9337c64e29ab0810c5b54902c112e5bd7"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-095",
+      "dataset_id": 95,
+      "topic": "Religion",
+      "winner_planner_rank": 2,
+      "rank_terms": {
+        "emptiness": 3.0,
+        "attachment": 3.0,
+        "compassion": 2.0,
+        "practice": 2.0,
+        "interpretation": 2.0,
+        "ethics": 1.0,
+        "relationship": 1.0,
+        "reflection": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb095-formal-1",
+          "candidate_phrase": "Diamond Sutra non-attachment teaching",
+          "title": "Formal systems fixture: Diamond Sutra non-attachment teaching",
+          "canonical_url": "https://fixture.invalid/accl/drb095-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 95. Research angle: Diamond Sutra non-attachment teaching. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: emptiness attachment. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not dri",
+          "content_char_count": 768,
+          "content_sha256": "ca715e218c71a1d633b88efb1577d872815bccc760d535c6a716e129fd9fe999"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb095-formal-2",
+          "candidate_phrase": "Diamond Sutra workplace ethics",
+          "title": "Formal systems fixture: Diamond Sutra workplace ethics",
+          "canonical_url": "https://fixture.invalid/accl/drb095-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 95. Research angle: Diamond Sutra workplace ethics. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: emptiness attachment compassion. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not",
+          "content_char_count": 768,
+          "content_sha256": "524678474f5a7e313a4e8c5bcfd7715d0019db9e3a56e607793a3aa529554824"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb095-formal-3",
+          "candidate_phrase": "Diamond Sutra family relationships",
+          "title": "Formal systems fixture: Diamond Sutra family relationships",
+          "canonical_url": "https://fixture.invalid/accl/drb095-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 95. Research angle: Diamond Sutra family relationships. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: emptiness attachment compassion practice interpretation ethics relationship reflection. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the sam",
+          "content_char_count": 768,
+          "content_sha256": "56add19ad4db5e54ad391383a611350895c15b4f6d3b72eee47fb3985e0ebadc"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb095-formal-4",
+          "candidate_phrase": "Diamond Sutra emotional wellbeing",
+          "title": "Formal systems fixture: Diamond Sutra emotional wellbeing",
+          "canonical_url": "https://fixture.invalid/accl/drb095-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 95. Research angle: Diamond Sutra emotional wellbeing. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: emptiness attachment. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven ",
+          "content_char_count": 768,
+          "content_sha256": "82630e4aa2bdf730f6347be4d6c7682ee2e31232eae9276ec227e05a9cc9334b"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-068",
+      "dataset_id": 68,
+      "topic": "Software Development",
+      "winner_planner_rank": 3,
+      "rank_terms": {
+        "forecast": 3.0,
+        "capacity": 3.0,
+        "latency": 2.0,
+        "provisioning": 2.0,
+        "node": 2.0,
+        "metric": 1.0,
+        "rollback": 1.0,
+        "cost": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb068-formal-1",
+          "candidate_phrase": "Karpenter event-driven node provisioning",
+          "title": "Formal systems fixture: Karpenter event-driven node provisioning",
+          "canonical_url": "https://fixture.invalid/accl/drb068-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 68. Research angle: Karpenter event-driven node provisioning. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: forecast capacity. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not dri",
+          "content_char_count": 768,
+          "content_sha256": "b4b0d8cea6fe3e5f99b1738dbc1afaa2b86f4fbc5311193b354cb433d6365383"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb068-formal-2",
+          "candidate_phrase": "KEDA external-metric forecasting",
+          "title": "Formal systems fixture: KEDA external-metric forecasting",
+          "canonical_url": "https://fixture.invalid/accl/drb068-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 68. Research angle: KEDA external-metric forecasting. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: forecast capacity latency. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not dri",
+          "content_char_count": 768,
+          "content_sha256": "8167b2b6bff4ab7414e44fd526bda75ecf9ce1f17eee601d6f63d981f154e337"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb068-formal-3",
+          "candidate_phrase": "scheduled Kubernetes node-pool scaling",
+          "title": "Formal systems fixture: scheduled Kubernetes node-pool scaling",
+          "canonical_url": "https://fixture.invalid/accl/drb068-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 68. Research angle: scheduled Kubernetes node-pool scaling. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: forecast capacity latency provisioning. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache b",
+          "content_char_count": 768,
+          "content_sha256": "61e7aa8da1ee3ef3087ccc7e7cda4ed1d87a6c3a0101d68c81d69925cb699e52"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb068-formal-4",
+          "candidate_phrase": "custom predictive Kubernetes autoscaler",
+          "title": "Formal systems fixture: custom predictive Kubernetes autoscaler",
+          "canonical_url": "https://fixture.invalid/accl/drb068-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 68. Research angle: custom predictive Kubernetes autoscaler. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: forecast capacity latency provisioning node metric rollback cost. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budge",
+          "content_char_count": 768,
+          "content_sha256": "0c627be19582da278c95110ee63ef4ff5b41b8786395e4bee386cc55949f70d9"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-087",
+      "dataset_id": 87,
+      "topic": "Art & Design",
+      "winner_planner_rank": 0,
+      "rank_terms": {
+        "creativity": 3.0,
+        "homogenization": 3.0,
+        "authorship": 2.0,
+        "license": 2.0,
+        "consent": 2.0,
+        "provenance": 1.0,
+        "remedy": 1.0,
+        "competition": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb087-formal-1",
+          "candidate_phrase": "training-data style convergence",
+          "title": "Formal systems fixture: training-data style convergence",
+          "canonical_url": "https://fixture.invalid/accl/drb087-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 87. Research angle: training-data style convergence. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: creativity homogenization authorship license consent provenance remedy competition. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same chara",
+          "content_char_count": 768,
+          "content_sha256": "2eed4f0280ce06d9bfab448911a27f51b213e04b5db78ed96b4dd503b77a5034"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb087-formal-2",
+          "candidate_phrase": "independent designer authorship evidence",
+          "title": "Formal systems fixture: independent designer authorship evidence",
+          "canonical_url": "https://fixture.invalid/accl/drb087-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 87. Research angle: independent designer authorship evidence. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: creativity homogenization authorship. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache b",
+          "content_char_count": 768,
+          "content_sha256": "967b2752bf6643f9e36e08158721f6f3ac912f66c5720039842bd4ad3b130935"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb087-formal-3",
+          "candidate_phrase": "fashion model licensing and compensation",
+          "title": "Formal systems fixture: fashion model licensing and compensation",
+          "canonical_url": "https://fixture.invalid/accl/drb087-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 87. Research angle: fashion model licensing and compensation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: creativity homogenization authorship license. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and",
+          "content_char_count": 768,
+          "content_sha256": "4cd5c0b6e1c9ffab8944a0ec61b30b8853610979e89118f64dd5d7f6bb042e1d"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb087-formal-4",
+          "candidate_phrase": "design provenance and watermark governance",
+          "title": "Formal systems fixture: design provenance and watermark governance",
+          "canonical_url": "https://fixture.invalid/accl/drb087-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 87. Research angle: design provenance and watermark governance. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: creativity homogenization. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior a",
+          "content_char_count": 768,
+          "content_sha256": "32f59917c177a79096be89b75815e320f985613ddbdbe45ed86b0f982d2eaa9f"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-079",
+      "dataset_id": 79,
+      "topic": "Literature",
+      "winner_planner_rank": 1,
+      "rank_terms": {
+        "representation": 3.0,
+        "identity": 3.0,
+        "film": 2.0,
+        "theory": 2.0,
+        "region": 2.0,
+        "narrative": 1.0,
+        "reception": 1.0,
+        "context": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb079-formal-1",
+          "candidate_phrase": "trans theory and screen representation",
+          "title": "Formal systems fixture: trans theory and screen representation",
+          "canonical_url": "https://fixture.invalid/accl/drb079-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 79. Research angle: trans theory and screen representation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: representation identity. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not",
+          "content_char_count": 768,
+          "content_sha256": "8b162545dafb5b03bda70f9179383255e3eebd643317c8e91f5a6d6b17d312e7"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb079-formal-2",
+          "candidate_phrase": "MENA film production context",
+          "title": "Formal systems fixture: MENA film production context",
+          "canonical_url": "https://fixture.invalid/accl/drb079-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 79. Research angle: MENA film production context. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: representation identity film theory region narrative reception context. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so ",
+          "content_char_count": 768,
+          "content_sha256": "df465d4238b7482638149db5c20a4e0d53edb012aec610d0d465e9ddd4596b40"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb079-formal-3",
+          "candidate_phrase": "comparative close reading of three films",
+          "title": "Formal systems fixture: comparative close reading of three films",
+          "canonical_url": "https://fixture.invalid/accl/drb079-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 79. Research angle: comparative close reading of three films. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: representation identity film theory. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache be",
+          "content_char_count": 768,
+          "content_sha256": "ec774902e1a85e14b63b095ba686ed6942ce19b4b82056995710007f7315e505"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb079-formal-4",
+          "candidate_phrase": "distribution censorship and reception",
+          "title": "Formal systems fixture: distribution censorship and reception",
+          "canonical_url": "https://fixture.invalid/accl/drb079-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 79. Research angle: distribution censorship and reception. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: representation identity. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not ",
+          "content_char_count": 768,
+          "content_sha256": "2330dbffa9af212ff4a40bca39b4d908af2eb715421a91e9acd5f0ea669c7bfb"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-072",
+      "dataset_id": 72,
+      "topic": "Education & Jobs",
+      "winner_planner_rank": 2,
+      "rank_terms": {
+        "employment": 3.0,
+        "task": 3.0,
+        "wage": 2.0,
+        "productivity": 2.0,
+        "inequality": 2.0,
+        "skill": 1.0,
+        "industry": 1.0,
+        "transition": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb072-formal-1",
+          "candidate_phrase": "AI task displacement exposure",
+          "title": "Formal systems fixture: AI task displacement exposure",
+          "canonical_url": "https://fixture.invalid/accl/drb072-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 72. Research angle: AI task displacement exposure. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: employment task. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by eviden",
+          "content_char_count": 768,
+          "content_sha256": "039558fa56306fd953b9c502c2f6eb53fb84caddccd68a7345281b5c3a70c35a"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb072-formal-2",
+          "candidate_phrase": "AI productivity augmentation",
+          "title": "Formal systems fixture: AI productivity augmentation",
+          "canonical_url": "https://fixture.invalid/accl/drb072-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 72. Research angle: AI productivity augmentation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: employment task wage. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ev",
+          "content_char_count": 768,
+          "content_sha256": "13bc0c073906121247b4fa66413227b0e6cc67ab5366dbebfbe4bfe47285e438"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb072-formal-3",
+          "candidate_phrase": "AI wage polarization and inequality",
+          "title": "Formal systems fixture: AI wage polarization and inequality",
+          "canonical_url": "https://fixture.invalid/accl/drb072-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 72. Research angle: AI wage polarization and inequality. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: employment task wage productivity inequality skill industry transition. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character bud",
+          "content_char_count": 768,
+          "content_sha256": "f33c9ab86e8f8f88c1177e4c165afed036873d118ecdaa95efbbf726a2a68ac3"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb072-formal-4",
+          "candidate_phrase": "AI reskilling and institutional response",
+          "title": "Formal systems fixture: AI reskilling and institutional response",
+          "canonical_url": "https://fixture.invalid/accl/drb072-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 72. Research angle: AI reskilling and institutional response. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: employment task. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not drive",
+          "content_char_count": 768,
+          "content_sha256": "ee0db863a7ca2fc35cfd60d7dce18e104cfd7e7a41d21eebc0bca50b09e1966e"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-083",
+      "dataset_id": 83,
+      "topic": "Hardware",
+      "winner_planner_rank": 3,
+      "rank_terms": {
+        "device": 3.0,
+        "configuration": 3.0,
+        "payment": 2.0,
+        "deployment": 2.0,
+        "price": 2.0,
+        "region": 1.0,
+        "installed": 1.0,
+        "scenario": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb083-formal-1",
+          "candidate_phrase": "payment tablet device landscape",
+          "title": "Formal systems fixture: payment tablet device landscape",
+          "canonical_url": "https://fixture.invalid/accl/drb083-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 83. Research angle: payment tablet device landscape. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: device configuration. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by",
+          "content_char_count": 768,
+          "content_sha256": "760cfa73e2c74280fce2efea45077052d20ee0c5eb09db0d7fd40e9b8c95f672"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb083-formal-2",
+          "candidate_phrase": "SaaS kiosk hardware configurations",
+          "title": "Formal systems fixture: SaaS kiosk hardware configurations",
+          "canonical_url": "https://fixture.invalid/accl/drb083-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 83. Research angle: SaaS kiosk hardware configurations. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: device configuration payment. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are no",
+          "content_char_count": 768,
+          "content_sha256": "60b8f0c2dc3a4b9d8402428194c8c2e24069933510e47de0ebf1839e3198bb00"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb083-formal-3",
+          "candidate_phrase": "regional deployment and pricing",
+          "title": "Formal systems fixture: regional deployment and pricing",
+          "canonical_url": "https://fixture.invalid/accl/drb083-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 83. Research angle: regional deployment and pricing. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: device configuration payment deployment. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavio",
+          "content_char_count": 768,
+          "content_sha256": "a6d86028d934dfa3a1bc9c4e3cd755ea1516166601b5946b010113e7e4c4d5d5"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb083-formal-4",
+          "candidate_phrase": "installed-base and channel estimation",
+          "title": "Formal systems fixture: installed-base and channel estimation",
+          "canonical_url": "https://fixture.invalid/accl/drb083-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 83. Research angle: installed-base and channel estimation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: device configuration payment deployment price region installed scenario. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character ",
+          "content_char_count": 768,
+          "content_sha256": "71c5a59ca3c51ffd02af882afac6994f1ec58ff153da35b50c3b2a91636b301e"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-056",
+      "dataset_id": 56,
+      "topic": "Finance & Business",
+      "winner_planner_rank": 0,
+      "rank_terms": {
+        "equilibrium": 3.0,
+        "bidder": 3.0,
+        "distribution": 2.0,
+        "strategy": 2.0,
+        "boundary": 2.0,
+        "monotonicity": 1.0,
+        "numerical": 1.0,
+        "existence": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb056-formal-1",
+          "candidate_phrase": "asymmetric auction equilibrium ODE",
+          "title": "Formal systems fixture: asymmetric auction equilibrium ODE",
+          "canonical_url": "https://fixture.invalid/accl/drb056-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 56. Research angle: asymmetric auction equilibrium ODE. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: equilibrium bidder distribution strategy boundary monotonicity numerical existence. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same ch",
+          "content_char_count": 768,
+          "content_sha256": "bf97e496fc53046e9d6d41d61af6f407220c16eabc9fff51f5f9e03acbf8614c"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb056-formal-2",
+          "candidate_phrase": "inverse bidding strategy method",
+          "title": "Formal systems fixture: inverse bidding strategy method",
+          "canonical_url": "https://fixture.invalid/accl/drb056-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 56. Research angle: inverse bidding strategy method. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: equilibrium bidder distribution. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are no",
+          "content_char_count": 768,
+          "content_sha256": "4fa5c44ca8e48fccaf05edc34ef74c93b2f15716cd7f97d817bf1713f59c95c9"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb056-formal-3",
+          "candidate_phrase": "numerical boundary shooting",
+          "title": "Formal systems fixture: numerical boundary shooting",
+          "canonical_url": "https://fixture.invalid/accl/drb056-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 56. Research angle: numerical boundary shooting. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: equilibrium bidder distribution strategy. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior a",
+          "content_char_count": 768,
+          "content_sha256": "afe0287c73196b010d169cf22b8565f4b6f011260b1fc9e872863804f53e6854"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb056-formal-4",
+          "candidate_phrase": "distribution-specific comparative statics",
+          "title": "Formal systems fixture: distribution-specific comparative statics",
+          "canonical_url": "https://fixture.invalid/accl/drb056-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 56. Research angle: distribution-specific comparative statics. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: equilibrium bidder. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not d",
+          "content_char_count": 768,
+          "content_sha256": "1dcd62700448a0ac7025e87be2800e05f3e21ad6f435bc78646ace896b06c141"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-093",
+      "dataset_id": 93,
+      "topic": "Software",
+      "winner_planner_rank": 1,
+      "rank_terms": {
+        "market": 3.0,
+        "product": 3.0,
+        "workflow": 2.0,
+        "creator": 2.0,
+        "pricing": 2.0,
+        "platform": 1.0,
+        "region": 1.0,
+        "adoption": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb093-formal-1",
+          "candidate_phrase": "professional nonlinear video editors",
+          "title": "Formal systems fixture: professional nonlinear video editors",
+          "canonical_url": "https://fixture.invalid/accl/drb093-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 93. Research angle: professional nonlinear video editors. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: market product. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ",
+          "content_char_count": 768,
+          "content_sha256": "336119b57fffb5363dd49933c4efb646d6f8597dd9a8c88f853b687aa381ec23"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb093-formal-2",
+          "candidate_phrase": "social mobile video creation tools",
+          "title": "Formal systems fixture: social mobile video creation tools",
+          "canonical_url": "https://fixture.invalid/accl/drb093-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 93. Research angle: social mobile video creation tools. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: market product workflow creator pricing platform region adoption. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so ",
+          "content_char_count": 768,
+          "content_sha256": "359d7e2bdab724e60594d8a1ff703c8b4cd3b7fa899af8c71b67d5630e8e9973"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb093-formal-3",
+          "candidate_phrase": "creator-economy production workflows",
+          "title": "Formal systems fixture: creator-economy production workflows",
+          "canonical_url": "https://fixture.invalid/accl/drb093-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 93. Research angle: creator-economy production workflows. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: market product workflow creator. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior a",
+          "content_char_count": 768,
+          "content_sha256": "c49ad6d74bdf8b5f2eaf6cd2a3d3e688974729490951353a1c67b9f5563dbe0d"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb093-formal-4",
+          "candidate_phrase": "regional video software competition",
+          "title": "Formal systems fixture: regional video software competition",
+          "canonical_url": "https://fixture.invalid/accl/drb093-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 93. Research angle: regional video software competition. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: market product. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by e",
+          "content_char_count": 768,
+          "content_sha256": "6f0282d92668549efa5bc1ff674ec5ef9b9e4e72b8236be0ed55bc8b0bcffa21"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-085",
+      "dataset_id": 85,
+      "topic": "Industrial",
+      "winner_planner_rank": 2,
+      "rank_terms": {
+        "accuracy": 3.0,
+        "sensor": 3.0,
+        "actuator": 2.0,
+        "controller": 2.0,
+        "tolerance": 2.0,
+        "calibration": 1.0,
+        "repeatability": 1.0,
+        "robustness": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb085-formal-1",
+          "candidate_phrase": "vibration sensor noise hardware",
+          "title": "Formal systems fixture: vibration sensor noise hardware",
+          "canonical_url": "https://fixture.invalid/accl/drb085-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 85. Research angle: vibration sensor noise hardware. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: accuracy sensor. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evid",
+          "content_char_count": 768,
+          "content_sha256": "c140e35a667771fdbdbe0c2ffdb02113e685e00b206250a73e790e9d9b23d904"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb085-formal-2",
+          "candidate_phrase": "piezo actuator structural optimization",
+          "title": "Formal systems fixture: piezo actuator structural optimization",
+          "canonical_url": "https://fixture.invalid/accl/drb085-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 85. Research angle: piezo actuator structural optimization. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: accuracy sensor actuator. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are no",
+          "content_char_count": 768,
+          "content_sha256": "56bc3488b6c9b27895aadd22705f8ad550aeb791a6305ff816c31665b335bcd3"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb085-formal-3",
+          "candidate_phrase": "precision manufacturing tolerances",
+          "title": "Formal systems fixture: precision manufacturing tolerances",
+          "canonical_url": "https://fixture.invalid/accl/drb085-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 85. Research angle: precision manufacturing tolerances. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: accuracy sensor actuator controller tolerance calibration repeatability robustness. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same ch",
+          "content_char_count": 768,
+          "content_sha256": "740c97b2baa70aa0b397f1d85504b14e19fa57624cf3438f43f7f4a6c1664a2c"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb085-formal-4",
+          "candidate_phrase": "robust adaptive vibration control",
+          "title": "Formal systems fixture: robust adaptive vibration control",
+          "canonical_url": "https://fixture.invalid/accl/drb085-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 85. Research angle: robust adaptive vibration control. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: accuracy sensor. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by ev",
+          "content_char_count": 768,
+          "content_sha256": "bba746e312c6d844cfcb368fd56ca6e70af789b7723caf74873d3cb0ba7284f1"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-076",
+      "dataset_id": 76,
+      "topic": "Health",
+      "winner_planner_rank": 3,
+      "rank_terms": {
+        "microbiota": 3.0,
+        "inflammation": 3.0,
+        "probiotic": 2.0,
+        "prebiotic": 2.0,
+        "pathogen": 2.0,
+        "metabolite": 1.0,
+        "diet": 1.0,
+        "evidence": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb076-formal-1",
+          "candidate_phrase": "probiotic strain functions",
+          "title": "Formal systems fixture: probiotic strain functions",
+          "canonical_url": "https://fixture.invalid/accl/drb076-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 76. Research angle: probiotic strain functions. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: microbiota inflammation. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by e",
+          "content_char_count": 768,
+          "content_sha256": "2485315a17e40aa5217872469570d7a7574c769c631201021f90ad62258b9054"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb076-formal-2",
+          "candidate_phrase": "prebiotic fermentation pathways",
+          "title": "Formal systems fixture: prebiotic fermentation pathways",
+          "canonical_url": "https://fixture.invalid/accl/drb076-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 76. Research angle: prebiotic fermentation pathways. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: microbiota inflammation probiotic. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are ",
+          "content_char_count": 768,
+          "content_sha256": "a3bc5eac9c96155f1ea1f1893d5efd6743b454542b6f182230e554f5cf4584ad"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb076-formal-3",
+          "candidate_phrase": "gut pathogens and toxic metabolites",
+          "title": "Formal systems fixture: gut pathogens and toxic metabolites",
+          "canonical_url": "https://fixture.invalid/accl/drb076-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 76. Research angle: gut pathogens and toxic metabolites. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: microbiota inflammation probiotic prebiotic. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache",
+          "content_char_count": 768,
+          "content_sha256": "56c172ec9cfdcd9983c81c432bef6053de348e42d67537b4bb239671fe5379d6"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb076-formal-4",
+          "candidate_phrase": "diet and microbiome translation",
+          "title": "Formal systems fixture: diet and microbiome translation",
+          "canonical_url": "https://fixture.invalid/accl/drb076-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 76. Research angle: diet and microbiome translation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: microbiota inflammation probiotic prebiotic pathogen metabolite diet evidence. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character ",
+          "content_char_count": 768,
+          "content_sha256": "6df33b4a1d7f4069acd37ff444d99969c754d71600b078764838f7feb1b3d78a"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-074",
+      "dataset_id": 74,
+      "topic": "Education & Jobs",
+      "winner_planner_rank": 0,
+      "rank_terms": {
+        "multimodal": 3.0,
+        "learner": 3.0,
+        "fusion": 2.0,
+        "tutoring": 2.0,
+        "feedback": 2.0,
+        "adaptation": 1.0,
+        "evaluation": 1.0,
+        "privacy": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb074-formal-1",
+          "candidate_phrase": "multimodal learner sensing",
+          "title": "Formal systems fixture: multimodal learner sensing",
+          "canonical_url": "https://fixture.invalid/accl/drb074-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 74. Research angle: multimodal learner sensing. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: multimodal learner fusion tutoring feedback adaptation evaluation privacy. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so",
+          "content_char_count": 768,
+          "content_sha256": "241861b4a7bc145cedcd3b139d039f35a8db5acaeebbba43acdfd5fedaa4472b"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb074-formal-2",
+          "candidate_phrase": "knowledge-tracing learner modeling",
+          "title": "Formal systems fixture: knowledge-tracing learner modeling",
+          "canonical_url": "https://fixture.invalid/accl/drb074-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 74. Research angle: knowledge-tracing learner modeling. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: multimodal learner fusion. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not d",
+          "content_char_count": 768,
+          "content_sha256": "7f2fb3cd202011843f13337100b7aa110f172faefafb2f6d456bed3f5c6cc9c5"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb074-formal-3",
+          "candidate_phrase": "adaptive tutoring intervention",
+          "title": "Formal systems fixture: adaptive tutoring intervention",
+          "canonical_url": "https://fixture.invalid/accl/drb074-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 74. Research angle: adaptive tutoring intervention. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: multimodal learner fusion tutoring. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are ",
+          "content_char_count": 768,
+          "content_sha256": "337c3b44fa3ad5bc8aa0422b2a7c1bf47624335c7f93b8d8501318d6a54f5e29"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb074-formal-4",
+          "candidate_phrase": "learning-system deployment evaluation",
+          "title": "Formal systems fixture: learning-system deployment evaluation",
+          "canonical_url": "https://fixture.invalid/accl/drb074-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 74. Research angle: learning-system deployment evaluation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: multimodal learner. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not drive",
+          "content_char_count": 768,
+          "content_sha256": "648eb5c5352377d9c5d1ae611e1bdcb1c263376accfa74ad821678114016a8b1"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-096",
+      "dataset_id": 96,
+      "topic": "Home & Hobbies",
+      "winner_planner_rank": 1,
+      "rank_terms": {
+        "product": 3.0,
+        "interoperability": 3.0,
+        "energy": 2.0,
+        "privacy": 2.0,
+        "automation": 2.0,
+        "health": 1.0,
+        "edge": 1.0,
+        "adoption": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb096-formal-1",
+          "candidate_phrase": "ambient smart-home interoperability",
+          "title": "Formal systems fixture: ambient smart-home interoperability",
+          "canonical_url": "https://fixture.invalid/accl/drb096-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 96. Research angle: ambient smart-home interoperability. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: product interoperability. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not d",
+          "content_char_count": 768,
+          "content_sha256": "366d6965a9f246a9e6ba44786ceb1658570498b0a4c57cd5820c7c6a28b712ff"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb096-formal-2",
+          "candidate_phrase": "residential energy management products",
+          "title": "Formal systems fixture: residential energy management products",
+          "canonical_url": "https://fixture.invalid/accl/drb096-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 96. Research angle: residential energy management products. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: product interoperability energy privacy automation health edge adoption. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character",
+          "content_char_count": 768,
+          "content_sha256": "c4351c4ac1501ed207a18c47f3350f8213538364ab8c762ff2095904379450c0"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb096-formal-3",
+          "candidate_phrase": "eldercare and health monitoring",
+          "title": "Formal systems fixture: eldercare and health monitoring",
+          "canonical_url": "https://fixture.invalid/accl/drb096-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 96. Research angle: eldercare and health monitoring. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: product interoperability energy privacy. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavio",
+          "content_char_count": 768,
+          "content_sha256": "59ec6079ad7035d3b9e48b4ef3b8db181552ce09095d4360bfc55c789cb524e8"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb096-formal-4",
+          "candidate_phrase": "privacy-preserving edge automation",
+          "title": "Formal systems fixture: privacy-preserving edge automation",
+          "canonical_url": "https://fixture.invalid/accl/drb096-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 96. Research angle: privacy-preserving edge automation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: product interoperability. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not dr",
+          "content_char_count": 768,
+          "content_sha256": "494e12ea6e3d4707e0ed873d4511bb8d8a43bb085126f18c1c5065327a12ab1b"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-081",
+      "dataset_id": 81,
+      "topic": "History",
+      "winner_planner_rank": 2,
+      "rank_terms": {
+        "memory": 3.0,
+        "narrative": 3.0,
+        "ideology": 2.0,
+        "commemoration": 2.0,
+        "archive": 2.0,
+        "silenced": 1.0,
+        "political": 1.0,
+        "historiography": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb081-formal-1",
+          "candidate_phrase": "ideology and historical narrative framing",
+          "title": "Formal systems fixture: ideology and historical narrative framing",
+          "canonical_url": "https://fixture.invalid/accl/drb081-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 81. Research angle: ideology and historical narrative framing. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: memory narrative. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not dri",
+          "content_char_count": 768,
+          "content_sha256": "db39d6cf49df0f462998b9b98aeefd61af0be7cc42879c03e13e5d987a6ef6b0"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb081-formal-2",
+          "candidate_phrase": "commemoration and public memory",
+          "title": "Formal systems fixture: commemoration and public memory",
+          "canonical_url": "https://fixture.invalid/accl/drb081-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 81. Research angle: commemoration and public memory. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: memory narrative ideology. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driv",
+          "content_char_count": 768,
+          "content_sha256": "1eed50569b14ee6cbaeeca131c36f436f96fd960f7d4f998f7a5e8fa59284477"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb081-formal-3",
+          "candidate_phrase": "recovery of silenced archives",
+          "title": "Formal systems fixture: recovery of silenced archives",
+          "canonical_url": "https://fixture.invalid/accl/drb081-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 81. Research angle: recovery of silenced archives. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: memory narrative ideology commemoration archive silenced political historiography. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same characte",
+          "content_char_count": 768,
+          "content_sha256": "5aa6ac8203322cf702e805984a3cfb2b02d0e7c85639b7c784c6a23716856673"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb081-formal-4",
+          "candidate_phrase": "political uses of historical analogy",
+          "title": "Formal systems fixture: political uses of historical analogy",
+          "canonical_url": "https://fixture.invalid/accl/drb081-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 81. Research angle: political uses of historical analogy. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: memory narrative. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven b",
+          "content_char_count": 768,
+          "content_sha256": "dac62d830b5546d236438044da172b2dffeea59340a6b42e85f14e2503b1a746"
+        }
+      ]
+    },
+    {
+      "task_id": "deepresearchbench-en-054",
+      "dataset_id": 54,
+      "topic": "Finance & Business",
+      "winner_planner_rank": 3,
+      "rank_terms": {
+        "risk": 3.0,
+        "return": 3.0,
+        "allocation": 2.0,
+        "uncertainty": 2.0,
+        "interpretability": 2.0,
+        "robustness": 1.0,
+        "regime": 1.0,
+        "validation": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "doc_id": "drb054-formal-1",
+          "candidate_phrase": "mean-variance risk allocation",
+          "title": "Formal systems fixture: mean-variance risk allocation",
+          "canonical_url": "https://fixture.invalid/accl/drb054-formal-1",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 54. Research angle: mean-variance risk allocation. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: risk return. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-c",
+          "content_char_count": 768,
+          "content_sha256": "62ef5dea7abb51d867f40125e371a65fe515b96d6943d864be4fefa54f2bde5b"
+        },
+        {
+          "planner_rank": 1,
+          "doc_id": "drb054-formal-2",
+          "candidate_phrase": "Black-Litterman Bayesian views",
+          "title": "Formal systems fixture: Black-Litterman Bayesian views",
+          "canonical_url": "https://fixture.invalid/accl/drb054-formal-2",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 54. Research angle: Black-Litterman Bayesian views. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: risk return allocation. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven b",
+          "content_char_count": 768,
+          "content_sha256": "02c1b130a7a6da5b47e1493ddb8af007904b08638527d28d07bc15409f55d9b0"
+        },
+        {
+          "planner_rank": 2,
+          "doc_id": "drb054-formal-3",
+          "candidate_phrase": "deep-learning return prediction",
+          "title": "Formal systems fixture: deep-learning return prediction",
+          "canonical_url": "https://fixture.invalid/accl/drb054-formal-3",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 54. Research angle: deep-learning return prediction. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: risk return allocation uncertainty. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are",
+          "content_char_count": 768,
+          "content_sha256": "b40e1ea3ed1cacd1c9df6b90e804e0d376ad70aff225b025a1fbd59a24a0b33b"
+        },
+        {
+          "planner_rank": 3,
+          "doc_id": "drb054-formal-4",
+          "candidate_phrase": "hybrid interpretable allocation ensemble",
+          "title": "Formal systems fixture: hybrid interpretable allocation ensemble",
+          "canonical_url": "https://fixture.invalid/accl/drb054-formal-4",
+          "publisher": "ACCL authored local systems fixture",
+          "source_type": "authored_local_systems_fixture",
+          "content": "Authored local systems-fixture card for DeepResearch-Bench task 54. Research angle: hybrid interpretable allocation ensemble. The branch records a task-focused analysis plan covering scope, assumptions, measurable indicators, tradeoffs, uncertainty, implementation constraints, and validation. It supplies deterministic semantic signals for the frozen fan-out and fan-in path. Evidence tags: risk return allocation uncertainty interpretability robustness regime validation. The text is a controlled experiment fixture and makes no external factual, RACE, FACT, or answer-quality claim. Neutral padding keeps every branch at the same character budget so scheduling and cache behavior are not driven by evidence-card length. Neutral padding keeps every branch at the sam",
+          "content_char_count": 768,
+          "content_sha256": "8553f76c5becb0ca4cc30c5f6312972201265cc63e2071cbbeeed945b5732b0f"
+        }
+      ]
+    }
+  ]
+}

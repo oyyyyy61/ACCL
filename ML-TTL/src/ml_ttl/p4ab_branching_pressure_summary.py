@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -73,11 +74,7 @@ FAVORABLE_DIRECTIONS: dict[str, str | None] = {
     "actual_reclaimed_blocks": None,
 }
 DESCRIPTIVE_COMPUTE_METRICS = frozenset(
-    {
-        "continuation_computed_tokens",
-        "all_computed_tokens",
-        "compute_amplification",
-    }
+    {"continuation_computed_tokens", "all_computed_tokens", "compute_amplification",}
 )
 DESCRIPTIVE_CONTRAST_FIELDS = frozenset(
     {
@@ -94,6 +91,10 @@ DESCRIPTIVE_CONTRAST_FIELDS = frozenset(
     }
 )
 _MISSING = object()
+FINAL_REPORT_NODE = "final_report_generation"
+LEGACY_INTERMEDIATE_TRUNCATION_MATRIX_IDS = frozenset(
+    {"deepresearchbench_odr_mainline_validation_c512_d2_v1"}
+)
 
 
 def _sequence(value: object, field: str) -> Sequence[object]:
@@ -214,17 +215,13 @@ def _arm_role_contract(manifest: Mapping[str, Any]) -> dict[str, str]:
         roles = {
             "aware": aware,
             "criticality_blind": _infer_one_arm(
-                baselines,
-                role="criticality-blind",
-                required_fragments=("blind",),
+                baselines, role="criticality-blind", required_fragments=("blind",),
             ),
             "fixed": _infer_one_arm(
                 baselines, role="fixed", required_fragments=("fixed",)
             ),
             "adaptive_continuum": _infer_one_arm(
-                baselines,
-                role="adaptive Continuum",
-                required_fragments=("continuum",),
+                baselines, role="adaptive Continuum", required_fragments=("continuum",),
             ),
         }
     if set(roles.values()) != arm_keys:
@@ -237,10 +234,7 @@ def _arm_role_contract(manifest: Mapping[str, Any]) -> dict[str, str]:
 def _matrix_cells(
     manifest: Mapping[str, Any],
 ) -> tuple[
-    str,
-    list[str],
-    dict[tuple[str, str], Mapping[str, Any]],
-    dict[str, str],
+    str, list[str], dict[tuple[str, str], Mapping[str, Any]], dict[str, str],
 ]:
     matrix_id = _nonempty_string(manifest.get("matrix_id"), "matrix_id")
     raw_cells = _sequence(manifest.get("cells"), "cells")
@@ -289,8 +283,7 @@ def _matrix_cells(
 
 
 def discover_complete_cells(
-    results_root: Path,
-    manifest: Mapping[str, Any],
+    results_root: Path, manifest: Mapping[str, Any],
 ) -> tuple[dict[tuple[str, str], Path], list[dict[str, Any]]]:
     """Resolve one complete artifact directory for every manifest cell."""
 
@@ -396,11 +389,7 @@ def _action_value(row: Mapping[str, Any], *names: str) -> tuple[object, str | No
 
 
 def _subset_metric(
-    value: object,
-    field: str,
-    *,
-    key: str,
-    integer: bool,
+    value: object, field: str, *, key: str, integer: bool,
 ) -> int | float | None:
     if value is _MISSING or value is None:
         return None
@@ -421,9 +410,7 @@ def _action_contrast_row(
         row, "criticality_blind_budget_matched_subset_lease_ids"
     )
     budget_raw, budget_source = _action_value(row, "criticality_blind_budget_match")
-    deficit_raw, deficit_source = _action_value(
-        row, "criticality_blind_deficit_match"
-    )
+    deficit_raw, deficit_source = _action_value(row, "criticality_blind_deficit_match")
     contract_raw, contract_source = _action_value(
         row, "criticality_blind_matching_contract"
     )
@@ -435,13 +422,7 @@ def _action_contrast_row(
     )
     if all(
         value is _MISSING
-        for value in (
-            aware_raw,
-            blind_raw,
-            budget_raw,
-            deficit_raw,
-            contrast_raw,
-        )
+        for value in (aware_raw, blind_raw, budget_raw, deficit_raw, contrast_raw,)
     ):
         return None
 
@@ -588,8 +569,7 @@ def _action_contrast_row(
             else _nonempty_string(contract_raw, f"action {action_id} contract")
         ),
         "matched_candidate_count": _optional_nonnegative_int(
-            candidate_count_raw,
-            f"action {action_id} matched candidate count",
+            candidate_count_raw, f"action {action_id} matched candidate count",
         ),
         "derived_count_and_block_budget_match": (
             len(aware_ids) == len(blind_ids) and aware_blocks == blind_blocks
@@ -639,6 +619,60 @@ def _action_contrast_row(
 def _sum_available(rows: Sequence[Mapping[str, Any]], field: str) -> int | float | None:
     values = [row[field] for row in rows if row.get(field) is not None]
     return sum(values) if values else None
+
+
+def _action_controller_exposure_summary(
+    action_rows: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    progress_values: list[bool] = []
+    overshoot_values: list[int] = []
+    for index, row in enumerate(action_rows):
+        progress_raw, _ = _action_value(row, "progress_fallback_applied")
+        progress = _optional_bool(
+            progress_raw, f"action row {index} progress_fallback_applied"
+        )
+        if progress is not None:
+            progress_values.append(progress)
+
+        overshoot_raw, _ = _action_value(row, "release_overshoot_blocks")
+        overshoot = _optional_nonnegative_int(
+            overshoot_raw, f"action row {index} release_overshoot_blocks"
+        )
+        if overshoot is not None:
+            overshoot_values.append(overshoot)
+
+    action_count = len(action_rows)
+    progress_complete = len(progress_values) == action_count
+    overshoot_complete = len(overshoot_values) == action_count
+    progress_applied_observed = sum(progress_values)
+    overshoot_positive_observed = sum(value > 0 for value in overshoot_values)
+    overshoot_observed_total = sum(overshoot_values)
+    return {
+        "action_row_count": action_count,
+        "progress_fallback_telemetry_action_count": len(progress_values),
+        "progress_fallback_telemetry_complete": progress_complete,
+        "progress_fallback_applied_action_count": (
+            progress_applied_observed if progress_complete else None
+        ),
+        "progress_fallback_applied_observed_action_count": (progress_applied_observed),
+        "release_overshoot_telemetry_action_count": len(overshoot_values),
+        "release_overshoot_telemetry_complete": overshoot_complete,
+        "release_overshoot_positive_action_count": (
+            overshoot_positive_observed if overshoot_complete else None
+        ),
+        "release_overshoot_positive_observed_action_count": (
+            overshoot_positive_observed
+        ),
+        "release_overshoot_blocks_total": (
+            overshoot_observed_total if overshoot_complete else None
+        ),
+        "release_overshoot_blocks_observed_total": overshoot_observed_total,
+        "release_overshoot_blocks_mean_per_reported_action": (
+            overshoot_observed_total / len(overshoot_values)
+            if overshoot_values
+            else None
+        ),
+    }
 
 
 def _action_contrast_summary(
@@ -929,8 +963,7 @@ def _program_path_class(
 
 
 def _eviction_conditioned_recomputation(
-    requests: Sequence[Mapping[str, Any]],
-    coordinators: Sequence[Mapping[str, Any]],
+    requests: Sequence[Mapping[str, Any]], coordinators: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
     classified = classify_computed_tokens(requests, coordinators)
     path_by_request = {
@@ -996,9 +1029,7 @@ def _eviction_conditioned_recomputation(
         "critical_computed_prompt_tokens": critical_tokens,
         "off_critical_request_count": path_counts["off_critical_branch"],
         "off_critical_computed_prompt_tokens": path_tokens["off_critical_branch"],
-        "setup_or_unclassified_request_count": path_counts[
-            "setup_or_unclassified"
-        ],
+        "setup_or_unclassified_request_count": path_counts["setup_or_unclassified"],
         "setup_or_unclassified_computed_prompt_tokens": path_tokens[
             "setup_or_unclassified"
         ],
@@ -1125,10 +1156,7 @@ def _actual_victim_mapping(
     for victim_id in sorted(authoritative_ids):
         program_id = victim_programs.get(victim_id)
         path_class = _program_path_class(
-            program_id,
-            winners=winners,
-            branches=branches,
-            backbones=backbones,
+            program_id, winners=winners, branches=branches, backbones=backbones,
         )
         path_counts[path_class] += 1
         victims.append(
@@ -1151,14 +1179,10 @@ def _actual_victim_mapping(
         "mapped_program_count": sum(row["program_id"] is not None for row in victims),
         "unmapped_program_count": sum(row["program_id"] is None for row in victims),
         "identity_coverage_fraction": (
-            len(authoritative_ids) / actual_victim_count
-            if actual_victim_count
-            else 1.0
+            len(authoritative_ids) / actual_victim_count if actual_victim_count else 1.0
         ),
         "decision_action_identity_match": (
-            set(decision_ids) == action_victim_ids
-            if decision_ids is not None
-            else None
+            set(decision_ids) == action_victim_ids if decision_ids is not None else None
         ),
         "path_class_counts": dict(sorted(path_counts.items())),
         "victims": victims,
@@ -1184,9 +1208,7 @@ def _aggregate_eviction_recomputation(
         "computed_token_telemetry_missing_count",
         "telemetry_missing_count",
     )
-    result = {
-        field: sum(int(row[field]) for row in rows) for field in count_fields
-    }
+    result = {field: sum(int(row[field]) for row in rows) for field in count_fields}
     outcomes: Counter[str] = Counter()
     buckets: dict[str, Counter[str]] = {}
     for row in rows:
@@ -1266,24 +1288,18 @@ def _aggregate_actual_victim_mapping(
     }
 
 
-def _descriptive_result(
-    label: str,
-    builder: Any,
-) -> tuple[Any | None, dict[str, Any]]:
+def _descriptive_result(label: str, builder: Any,) -> tuple[Any | None, dict[str, Any]]:
     try:
         value = builder()
     except (KeyError, TypeError, ValueError) as exc:
-        return None, {
-            "available": False,
-            "unavailable_reason": f"{type(exc).__name__}: {exc}",
-        }
+        return (
+            None,
+            {"available": False, "unavailable_reason": f"{type(exc).__name__}: {exc}",},
+        )
     return value, {"available": True, "unavailable_reason": None, "metric": label}
 
 
-def _gpu_sample_path_for_cell(
-    gpu_log_root: Path,
-    expected: Mapping[str, Any],
-) -> Path:
+def _gpu_sample_path_for_cell(gpu_log_root: Path, expected: Mapping[str, Any],) -> Path:
     """Resolve legacy mode-named and newer arm-key-named GPU sample logs."""
 
     mode_path = _gpu_sample_path(gpu_log_root, expected)
@@ -1327,8 +1343,7 @@ def _descriptive_cell_metrics(
         lambda: _eviction_conditioned_recomputation(requests, coordinators),
     )
     timing, timing_coverage = _descriptive_result(
-        "request_timing",
-        lambda: _observed_timing(requests, workflow_tasks),
+        "request_timing", lambda: _observed_timing(requests, workflow_tasks),
     )
     scheduler, scheduler_coverage = _descriptive_result(
         "scheduler_service", lambda: _scheduler_service_summary(requests)
@@ -1355,9 +1370,7 @@ def _descriptive_cell_metrics(
     if gpu_path.is_file():
         gpu, gpu_coverage = _descriptive_result(
             "gpu",
-            lambda: summarize_gpu_samples(
-                gpu_path, submitted_workflows=len(workflows)
-            ),
+            lambda: summarize_gpu_samples(gpu_path, submitted_workflows=len(workflows)),
         )
     else:
         gpu = None
@@ -1463,7 +1476,7 @@ def _aggregate_descriptive_metrics(
 
 
 def _scalar_descriptive_contrast(
-    candidate: int | float, baseline: int | float
+    candidate: float, baseline: float
 ) -> dict[str, float | int | None]:
     return {
         "candidate": candidate,
@@ -1502,10 +1515,10 @@ def _descriptive_point_contrasts(
         baseline_recompute, Mapping
     ):
         for name in ("request_count", "computed_prompt_tokens"):
-            metrics[f"eviction_conditioned_recompute_{name}"] = (
-                _scalar_descriptive_contrast(
-                    int(candidate_recompute[name]), int(baseline_recompute[name])
-                )
+            metrics[
+                f"eviction_conditioned_recompute_{name}"
+            ] = _scalar_descriptive_contrast(
+                int(candidate_recompute[name]), int(baseline_recompute[name])
             )
     return {
         "analysis_role": "descriptive_point_contrast",
@@ -1554,11 +1567,233 @@ def _validate_rows(
                 )
         else:
             _validate_identity(
-                row,
-                expected,
-                field_prefix=f"{path}/{kind} row {index}",
-                fields=fields,
+                row, expected, field_prefix=f"{path}/{kind} row {index}", fields=fields,
             )
+
+
+def _legacy_request_node(row: Mapping[str, Any]) -> str | None:
+    node = row.get("node")
+    if node:
+        return str(node)
+    metadata = row.get("metadata")
+    if isinstance(metadata, Mapping) and metadata.get("langgraph_node"):
+        return str(metadata["langgraph_node"])
+    program_id = str(row.get("program_id") or "")
+    for candidate in (
+        FINAL_REPORT_NODE,
+        "compress_research",
+        "write_research_brief",
+        "supervisor",
+        "researcher",
+    ):
+        if candidate in program_id:
+            return candidate
+    return None
+
+
+def _optional_finite_number(value: object) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    result = float(value)
+    return result if math.isfinite(result) else None
+
+
+def _normalize_legacy_intermediate_truncations(
+    requests: Sequence[Mapping[str, Any]],
+    workflows: Sequence[Mapping[str, Any]],
+    sessions: Sequence[Mapping[str, Any]],
+    *,
+    matrix_id: str,
+    repeat_block_id: str,
+) -> tuple[
+    list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]
+]:
+    """Return summary-only copies with the frozen D2 terminal semantics repaired."""
+
+    normalized_requests = [dict(row) for row in requests]
+    normalized_workflows = [dict(row) for row in workflows]
+    normalized_sessions = [dict(row) for row in sessions]
+    enabled = (
+        matrix_id in LEGACY_INTERMEDIATE_TRUNCATION_MATRIX_IDS
+        and repeat_block_id == "D2"
+    )
+    audit: dict[str, Any] = {
+        "enabled": enabled,
+        "matrix_id": matrix_id,
+        "repeat_block_id": repeat_block_id,
+        "raw_artifacts_modified": False,
+        "candidate_workflow_count": 0,
+        "normalized_workflow_count": 0,
+        "normalized_session_count": 0,
+        "request_drain_update_count": 0,
+        "workflow_candidates": [],
+        "session_adjustments": [],
+    }
+    if not enabled:
+        return (
+            normalized_requests,
+            normalized_workflows,
+            normalized_sessions,
+            audit,
+        )
+
+    requests_by_workflow: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for request in normalized_requests:
+        key = (
+            str(request.get("session_id") or ""),
+            str(request.get("workflow_id") or ""),
+        )
+        requests_by_workflow.setdefault(key, []).append(request)
+
+    affected_sessions: set[str] = set()
+    for workflow in normalized_workflows:
+        if workflow.get("outcome") != "truncated":
+            continue
+        audit["candidate_workflow_count"] += 1
+        session_id = str(workflow.get("session_id") or "")
+        workflow_id = str(workflow.get("workflow_id") or "")
+        workflow_requests = requests_by_workflow.get((session_id, workflow_id), [])
+        truncated_rows = [
+            request
+            for request in workflow_requests
+            if bool(request.get("truncated"))
+            or request.get("finish_reason") == "length"
+            or request.get("request_outcome") == "truncated"
+        ]
+        truncated_nodes = [_legacy_request_node(request) for request in truncated_rows]
+        final_rows = [
+            request
+            for request in workflow_requests
+            if _legacy_request_node(request) == FINAL_REPORT_NODE
+        ]
+        submit = _optional_finite_number(workflow.get("workflow_submit_mono"))
+        execution_terminal = _optional_finite_number(
+            workflow.get("execution_terminal_mono")
+        )
+        frozen_deadline = _optional_finite_number(
+            workflow.get(
+                "frozen_drain_deadline_mono", workflow.get("drain_deadline_mono")
+            )
+        )
+        no_request_failure = not any(
+            bool(request.get("failure"))
+            or bool(request.get("timed_out"))
+            or request.get("request_outcome") in {"failed", "timed_out", "cancelled"}
+            for request in workflow_requests
+        )
+        final_report_succeeded = (
+            isinstance(workflow.get("final_report"), str)
+            and bool(str(workflow.get("final_report") or "").strip())
+            and len(final_rows) == 1
+            and final_rows[0].get("finish_reason") == "stop"
+            and not bool(final_rows[0].get("failure"))
+            and not bool(final_rows[0].get("truncated"))
+        )
+        truncated_nodes_are_intermediate = bool(truncated_rows) and all(
+            node is not None and node != FINAL_REPORT_NODE for node in truncated_nodes
+        )
+        execution_within_deadline = (
+            submit is not None
+            and execution_terminal is not None
+            and frozen_deadline is not None
+            and submit <= execution_terminal <= frozen_deadline
+        )
+        checks = {
+            "raw_outcome_truncated": True,
+            "no_request_failure_or_timeout": no_request_failure,
+            "final_report_generation_succeeded": final_report_succeeded,
+            "truncated_requests_present": bool(truncated_rows),
+            "all_truncated_nodes_non_final_report": (truncated_nodes_are_intermediate),
+            "execution_terminal_within_frozen_deadline": (execution_within_deadline),
+        }
+        normalized = all(checks.values())
+        candidate_audit = {
+            "session_id": session_id,
+            "workflow_id": workflow_id,
+            "task_id": workflow.get("task_id"),
+            "normalized": normalized,
+            "checks": checks,
+            "truncated_request_count": len(truncated_rows),
+            "truncated_nodes": sorted(
+                {str(node) for node in truncated_nodes if node is not None}
+            ),
+            "raw_outcome": workflow.get("outcome"),
+            "normalized_outcome": "completed"
+            if normalized
+            else workflow.get("outcome"),
+            "raw_workflow_terminal_mono": workflow.get("workflow_terminal_mono"),
+            "execution_terminal_mono": execution_terminal,
+            "raw_drain_deadline_mono": workflow.get("drain_deadline_mono"),
+            "normalized_drain_deadline_mono": (
+                execution_terminal
+                if normalized
+                else workflow.get("drain_deadline_mono")
+            ),
+        }
+        audit["workflow_candidates"].append(candidate_audit)
+        if not normalized:
+            continue
+        workflow.update(
+            {
+                "outcome": "completed",
+                "valid": True,
+                "workflow_terminal_mono": execution_terminal,
+                "drain_deadline_mono": execution_terminal,
+                "truncated_request_count": len(truncated_rows),
+                "truncated_request_nodes": candidate_audit["truncated_nodes"],
+                "intermediate_truncated_request_count": len(truncated_rows),
+                "intermediate_truncated_request_nodes": candidate_audit[
+                    "truncated_nodes"
+                ],
+                "terminal_truncated_request_count": 0,
+            }
+        )
+        affected_sessions.add(session_id)
+        audit["normalized_workflow_count"] += 1
+
+    workflows_by_session: dict[str, list[dict[str, Any]]] = {}
+    for workflow in normalized_workflows:
+        workflows_by_session.setdefault(
+            str(workflow.get("session_id") or ""), []
+        ).append(workflow)
+    for session in normalized_sessions:
+        session_id = str(session.get("session_id") or "")
+        if session_id not in affected_sessions:
+            continue
+        old_end = _finite_number(
+            session.get("observation_end_mono"), "session.observation_end_mono"
+        )
+        session_workflows = workflows_by_session.get(session_id, [])
+        new_end = max(float(row["drain_deadline_mono"]) for row in session_workflows)
+        if new_end > old_end:
+            raise ValueError(
+                "legacy truncation normalization cannot extend observation end"
+            )
+        session["observation_end_mono"] = new_end
+        request_updates = 0
+        for request in normalized_requests:
+            if str(request.get("session_id") or "") != session_id:
+                continue
+            if request.get("drain_deadline_mono") != new_end:
+                request_updates += 1
+            request["drain_deadline_mono"] = new_end
+        audit["request_drain_update_count"] += request_updates
+        audit["normalized_session_count"] += 1
+        audit["session_adjustments"].append(
+            {
+                "session_id": session_id,
+                "raw_observation_end_mono": old_end,
+                "normalized_observation_end_mono": new_end,
+                "observation_end_shortened": new_end < old_end,
+                "request_drain_update_count": request_updates,
+            }
+        )
+    return (
+        normalized_requests,
+        normalized_workflows,
+        normalized_sessions,
+        audit,
+    )
 
 
 def _annotate_paired_metrics(paired: dict[str, Any]) -> None:
@@ -1582,6 +1817,26 @@ def _annotate_paired_metrics(paired: dict[str, Any]) -> None:
         )
 
 
+def _uncertainty_interpretation(block_ids: Sequence[str]) -> dict[str, Any]:
+    repeat_count = len(block_ids)
+    informative = repeat_count >= 2
+    return {
+        "repeat_block_count": repeat_count,
+        "paired_repeat_block_bootstrap_informative": informative,
+        "confidence_interval_status": (
+            "available_across_repeat_blocks"
+            if informative
+            else "unavailable_single_repeat"
+        ),
+        "reporting_rule": (
+            "report point estimates only; numeric bootstrap quantiles collapse to "
+            "the single repeat and do not measure run-to-run uncertainty"
+            if not informative
+            else "report paired repeat-block bootstrap intervals"
+        ),
+    }
+
+
 def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str, Any]:
     results_root = results_root.resolve()
     matrix_manifest_path = matrix_manifest_path.resolve()
@@ -1591,9 +1846,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
     role_order = (
         tuple(
             _nonempty_string(role, f"arm_role_order[{index}]")
-            for index, role in enumerate(
-                _sequence(raw_role_order, "arm_role_order")
-            )
+            for index, role in enumerate(_sequence(raw_role_order, "arm_role_order"))
         )
         if raw_role_order is not None
         else ("aware", *(role for role in roles if role != "aware"))
@@ -1620,6 +1873,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
 
     cell_data: dict[tuple[str, str], dict[str, Any]] = {}
     inclusion_audit: list[dict[str, Any]] = []
+    normalization_audits: list[dict[str, Any]] = []
     for key, path in sorted(cell_dirs.items()):
         expected = expected_cells[key]
         requests = _load_jsonl(path / "requests.jsonl")
@@ -1630,21 +1884,29 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
         _validate_rows(workflows, expected, path=path, kind="workflow")
         _validate_rows(sessions, expected, path=path, kind="session")
         _validate_rows(
-            actions,
-            expected,
-            path=path,
-            kind="action",
-            optional_identity=True,
+            actions, expected, path=path, kind="action", optional_identity=True,
+        )
+        (
+            requests,
+            workflows,
+            sessions,
+            normalization_audit,
+        ) = _normalize_legacy_intermediate_truncations(
+            requests, workflows, sessions, matrix_id=matrix_id, repeat_block_id=key[0],
+        )
+        normalization_audits.append(
+            {
+                "arm_key": key[1],
+                "artifact_directory": str(path.relative_to(results_root)),
+                **normalization_audit,
+            }
         )
         summary = summarize_workflow_baseline(
             requests, workflows, sessions, slo_jct_ms=slo_jct_ms
         )
         result = _load_json(path / "result.json")
         actual_victims, reclaimed_blocks, victim_source = _victim_accounting(
-            result,
-            actions,
-            expected_unit=victim_unit,
-            path=path,
+            result, actions, expected_unit=victim_unit, path=path,
         )
         descriptive_metrics = _descriptive_cell_metrics(
             results_root=results_root,
@@ -1696,6 +1958,9 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
                 decision.get("passed") if isinstance(decision, Mapping) else None
             ),
             "exposure_diagnostics": _exposure_diagnostics(result),
+            "legacy_intermediate_truncation_normalized_workflow_count": (
+                normalization_audit["normalized_workflow_count"]
+            ),
         }
         inclusion_audit.append(inclusion)
         cell_data[key] = {
@@ -1713,11 +1978,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
             ),
             "descriptive_metrics": descriptive_metrics,
             "bootstrap_input": _bootstrap_input(
-                key[0],
-                summary,
-                workflow_jct_ms,
-                admission_wait_ms,
-                actual_victims,
+                key[0], summary, workflow_jct_ms, admission_wait_ms, actual_victims,
             ),
         }
 
@@ -1733,10 +1994,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
         pooled_workflows = [row for cell in ordered for row in cell["workflows"]]
         pooled_sessions = [row for cell in ordered for row in cell["sessions"]]
         pooled_summary = summarize_workflow_baseline(
-            pooled_requests,
-            pooled_workflows,
-            pooled_sessions,
-            slo_jct_ms=slo_jct_ms,
+            pooled_requests, pooled_workflows, pooled_sessions, slo_jct_ms=slo_jct_ms,
         )
         victim_total = sum(cell["actual_victim_count"] for cell in ordered)
         reclaimed_total = sum(cell["actual_reclaimed_blocks"] for cell in ordered)
@@ -1779,6 +2037,9 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
             "action_level_criticality_contrast": _action_contrast_summary(
                 pooled_actions, arm_role=role
             ),
+            "action_level_controller_exposure": (
+                _action_controller_exposure_summary(pooled_actions)
+            ),
             "descriptive_metrics": pooled_descriptive,
             "repeat_blocks": [
                 {
@@ -1792,6 +2053,9 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
                         victim_unit=victim_unit,
                     ),
                     "action_level_criticality_contrast": cell["action_contrast"],
+                    "action_level_controller_exposure": (
+                        _action_controller_exposure_summary(cell["actions"])
+                    ),
                     "descriptive_metrics": cell["descriptive_metrics"],
                 }
                 for block_id, cell in zip(block_ids, ordered, strict=True)
@@ -1808,13 +2072,13 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
             draws=draws,
             seed=seed,
         )
-        paired["metrics"]["actual_reclaimed_blocks"] = (
-            _paired_reclaimed_blocks_bootstrap(
-                reclaimed_rows[aware_arm],
-                reclaimed_rows[comparator],
-                draws=draws,
-                seed=seed,
-            )
+        paired["metrics"][
+            "actual_reclaimed_blocks"
+        ] = _paired_reclaimed_blocks_bootstrap(
+            reclaimed_rows[aware_arm],
+            reclaimed_rows[comparator],
+            draws=draws,
+            seed=seed,
         )
         _annotate_paired_metrics(paired)
         comparisons[f"{aware_arm}_vs_{comparator}"] = {
@@ -1858,6 +2122,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
         "arm_role_order": list(role_order),
         "slo_jct_ms": slo_jct_ms,
         "bootstrap": {"draws": draws, "seed": seed},
+        "uncertainty_interpretation": _uncertainty_interpretation(block_ids),
         "failure_inclusive": True,
         "inclusion_policy": {
             "required_files": list(REQUIRED_CELL_FILES),
@@ -1878,10 +2143,42 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
                 "report per-metric coverage without excluding an endpoint cell"
             ),
         },
+        "legacy_intermediate_truncation_normalization": {
+            "policy_id": "d2_summary_only_intermediate_length_v1",
+            "eligible_matrix_ids": sorted(LEGACY_INTERMEDIATE_TRUNCATION_MATRIX_IDS),
+            "eligible_repeat_block_id": "D2",
+            "terminal_node": FINAL_REPORT_NODE,
+            "activation_conditions": [
+                "raw workflow outcome is truncated",
+                "no request failure, timeout, or cancellation",
+                "one final_report_generation request finishes with stop and a nonempty final report",
+                "at least one truncated request exists and every truncated node is known and non-final",
+                "execution terminal is between workflow submit and frozen deadline",
+            ],
+            "normalization_effect": (
+                "restore completed, valid, workflow terminal, workflow drain, session observation end, and request drain in summary memory"
+            ),
+            "raw_artifacts_modified": False,
+            "enabled_cell_count": sum(
+                bool(row["enabled"]) for row in normalization_audits
+            ),
+            "candidate_workflow_count": sum(
+                int(row["candidate_workflow_count"]) for row in normalization_audits
+            ),
+            "normalized_workflow_count": sum(
+                int(row["normalized_workflow_count"]) for row in normalization_audits
+            ),
+            "normalized_session_count": sum(
+                int(row["normalized_session_count"]) for row in normalization_audits
+            ),
+            "request_drain_update_count": sum(
+                int(row["request_drain_update_count"]) for row in normalization_audits
+            ),
+            "cells": normalization_audits,
+        },
         "victim_accounting_unit": victim_unit,
         "cell_inclusion_audit": sorted(
-            inclusion_audit,
-            key=lambda row: (row["repeat_block_id"], row["arm_key"]),
+            inclusion_audit, key=lambda row: (row["repeat_block_id"], row["arm_key"]),
         ),
         "incomplete_artifact_attempts": incomplete_attempts,
         "arms": arm_summaries,
@@ -1890,9 +2187,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
             "aware_arm_key": roles["aware"],
             "treatment_role": treatment_role,
             "criticality_blind_arm_key": treatment_arm,
-            "endpoint_comparison_key": (
-                f"{roles['aware']}_vs_{treatment_arm}"
-            ),
+            "endpoint_comparison_key": (f"{roles['aware']}_vs_{treatment_arm}"),
             "aware_action_contrast": arm_summaries[roles["aware"]][
                 "action_level_criticality_contrast"
             ],

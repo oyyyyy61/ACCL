@@ -17,6 +17,12 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$repo_root" \
   tests/test_p4ae_five_arm_summary.py \
   tests/test_p4ae_five_arm_workload.py \
   tests/test_deepresearchbench_odr_workload.py \
+  tests/test_deepresearchbench_odr_snapshot.py \
+  tests/test_deepresearchbench_odr_canary.py \
+  tests/test_deepresearchbench_odr_controller_development.py \
+  tests/test_deepresearchbench_odr_mainline_validation.py \
+  tests/test_deepresearchbench_odr_formal_snapshot.py \
+  tests/test_deepresearchbench_odr_formal.py \
   tests/test_p4ac_capacity_matched_summary.py \
   tests/test_p4ad_branching_exposure_workload.py \
   tests/test_p4ad_capacity_matched_summary.py \
@@ -26,3 +32,6 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$repo_root" \
   tests/test_p4z_offline_selection_oracle.py \
   tests/test_p4z_ttft_development_summary.py \
   tests/test_p4z_workflow_metrics.py
+
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$repo_root" \
+  "$python" tools/deepresearchbench_build_formal_evidence.py --check

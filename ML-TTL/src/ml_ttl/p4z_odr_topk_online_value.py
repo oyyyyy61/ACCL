@@ -16,6 +16,7 @@ import sys
 import time
 import traceback
 import uuid
+from collections.abc import Callable
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -45,6 +46,7 @@ TARGET_RECLAIM_BLOCKS = 128
 PRESSURE_REQUEST_ID = "p4z-pressure-0001"
 PRESSURE_TIMEOUT_S = 90.0
 PRESSURE_POLL_S = 0.01
+NATURAL_TELEMETRY_DRAIN_INTERVAL_S = 1.0
 BARRIER_TIMEOUT_S = 60.0
 ARRIVAL_TRACE_PATH = PROJECT_ROOT / "data/e1u/p4z_odr_arrival_trace_v1.json"
 IMMEDIATE_CHILD_PENDING = "immediate_child_pending"
@@ -140,6 +142,15 @@ DEVELOPMENT_MATRIX_IDS = frozenset(
 DEVELOPMENT_ONLY_MODE_NAMES = frozenset({"accl-v5-adaptive-headroom-c768"})
 ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES = 1
 ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS = 128
+HARD_ADMISSION_OVERLIMIT_RELEASE_ALL = "release_all"
+HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX = "v5_ranked_prefix"
+HARD_ADMISSION_OVERLIMIT_POLICIES = frozenset(
+    {
+        HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
+        HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX,
+    }
+)
+RANKED_FALLBACK_MODE = "accl-v5-adaptive-headroom-ranked-fallback-c768"
 BASELINE_MATRIX_MODE_NAMES = (
     "accl-v5-action-c768",
     "fixed-observe-c768",
@@ -295,6 +306,7 @@ def _topk_supervisor_suffix(branch_count: int) -> str:
 
 
 TOPK_SUPERVISOR_SUFFIX = _topk_supervisor_suffix(BRANCHES_PER_WORKFLOW)
+BRIEF_PROMPT_SUFFIX = ""
 NO_THINK_NODES = (
     "write_research_brief",
     "supervisor",
@@ -317,6 +329,16 @@ NODE_REQUEST_OVERRIDES["supervisor"]["max_tokens"] = SUPERVISOR_MAX_TOKENS
 NODE_REQUEST_OVERRIDES["researcher"]["max_tokens"] = RESEARCHER_MAX_TOKENS
 
 
+def _install_brief_prompt_suffix(dr: Any) -> Callable[[], None]:
+    original = dr.transform_messages_into_research_topic_prompt
+    dr.transform_messages_into_research_topic_prompt = original + BRIEF_PROMPT_SUFFIX
+
+    def restore() -> None:
+        dr.transform_messages_into_research_topic_prompt = original
+
+    return restore
+
+
 @dataclass(frozen=True)
 class ExperimentMode:
     name: str
@@ -329,6 +351,7 @@ class ExperimentMode:
     retention_contract: str = ACCL_HARD_V5
     adaptive_headroom_max_extra_leases: int = 0
     adaptive_headroom_max_extra_blocks: int = 0
+    hard_admission_overlimit_policy: str = HARD_ADMISSION_OVERLIMIT_RELEASE_ALL
     continuum_ttl_strategy: str = "frozen_topology"
     criticality_source: str = "online"
 
@@ -370,6 +393,21 @@ class ExperimentMode:
             or self.adaptive_headroom_max_extra_blocks != 0
         ):
             raise ValueError("adaptive headroom budget requires the adaptive policy")
+        if self.hard_admission_overlimit_policy not in (
+            HARD_ADMISSION_OVERLIMIT_POLICIES
+        ):
+            raise ValueError("unsupported hard admission over-limit policy")
+        if (
+            self.hard_admission_overlimit_policy
+            == HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+            and (
+                self.policy != "selective_episode_v5_adaptive_headroom"
+                or self.retention_contract != ACCL_HARD_V5
+            )
+        ):
+            raise ValueError(
+                "v5 ranked over-limit fallback requires adaptive ACCL v5"
+            )
         if self.continuum_ttl_strategy not in {
             "frozen_topology",
             "paper_adaptive_ecdf",
@@ -411,6 +449,9 @@ class ExperimentMode:
         return {
             "accl-v5-action-c768": "accl_v5_action_c768",
             "accl-v5-adaptive-headroom-c768": ("accl_v5_adaptive_headroom_c768"),
+            RANKED_FALLBACK_MODE: (
+                "accl_v5_adaptive_headroom_ranked_fallback_c768"
+            ),
             "accl-v5-adaptive-headroom-criticality-blind-c768": (
                 "accl_v5_adaptive_headroom_criticality_blind_c768"
             ),
@@ -528,6 +569,20 @@ EXPERIMENT_MODES = {
         retention_contract=ACCL_HARD_V5,
         adaptive_headroom_max_extra_leases=ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
         adaptive_headroom_max_extra_blocks=ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
+    ),
+    RANKED_FALLBACK_MODE: ExperimentMode(
+        name=RANKED_FALLBACK_MODE,
+        run_id="p4af_placeholder_accl_ranked_fallback_c768_v1",
+        phase="p4af-placeholder-accl-ranked-fallback-c768-v1",
+        policy="selective_episode_v5_adaptive_headroom",
+        action_fence_attempts=1,
+        compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
+        retention_contract=ACCL_HARD_V5,
+        adaptive_headroom_max_extra_leases=ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
+        adaptive_headroom_max_extra_blocks=ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
+        hard_admission_overlimit_policy=(
+            HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+        ),
     ),
     "accl-v5-adaptive-headroom-criticality-blind-c768": ExperimentMode(
         name="accl-v5-adaptive-headroom-criticality-blind-c768",
@@ -694,7 +749,6 @@ def configure_workload_profile(profile: str) -> None:
     global BRANCHES_PER_WORKFLOW
     global CONTINUUM_ADAPTIVE_CALIBRATION_PATH
     global DEVELOPMENT_ONLY_MODE_NAMES
-    global EXPERIMENT_MODES
     global FROZEN_MCP_SCRIPT_PATH
     global FROZEN_MCP_SEARCH_SCORER_VERSION
     global FROZEN_MCP_SNAPSHOT_ID
@@ -1589,6 +1643,7 @@ def build_topk_kv_params(
     program_priority_enabled: bool = False,
     adaptive_headroom_max_extra_leases: int = 0,
     adaptive_headroom_max_extra_blocks: int = 0,
+    hard_admission_overlimit_policy: str = HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
 ) -> dict[str, Any]:
     if retention_contract not in RETENTION_CONTRACTS:
         raise ValueError(f"unsupported retention_contract: {retention_contract}")
@@ -1634,6 +1689,9 @@ def build_topk_kv_params(
             "continuum_hard_admission_episode_min_attempts": (action_fence_attempts),
             "continuum_hard_admission_episode_min_blocked_ms": 0.0,
             "continuum_hard_admission_subset_limit": SUBSET_LIMIT,
+            "continuum_hard_admission_overlimit_policy": (
+                hard_admission_overlimit_policy
+            ),
             "continuum_hard_admission_adaptive_headroom_max_extra_leases": (
                 adaptive_headroom_max_extra_leases
             ),
@@ -2059,6 +2117,9 @@ class TopKLeaseTracker(p4v.LeaseTracker):
             ),
             adaptive_headroom_max_extra_blocks=(
                 self.mode.adaptive_headroom_max_extra_blocks
+            ),
+            hard_admission_overlimit_policy=(
+                self.mode.hard_admission_overlimit_policy
             ),
         )
         params["continuum_client_submit_mono"] = submit_mono
@@ -2622,7 +2683,29 @@ def normalize_p4ab_supervisor_tool_calls(
             synthesized = 1
     else:
         candidates = [str(value) for value in task_spec["candidate_phrases"]]
+        canonical_topics_exact = bool(
+            (SUPERVISOR_ORCHESTRATION_CONTRACT or {}).get(
+                "canonical_topics_exact", False
+            )
+        )
         for call_index, candidate in enumerate(candidates):
+            if canonical_topics_exact:
+                effective.append(
+                    {
+                        "name": "ConductResearch",
+                        "args": {"research_topic": candidate},
+                        "id": _stable_supervisor_tool_call_id(
+                            workflow_id,
+                            turn_index,
+                            call_index,
+                            "ConductResearch",
+                        ),
+                        "type": "tool_call",
+                    }
+                )
+                synthesized += 1
+                effective_topics.append(candidate)
+                continue
             match_index = next(
                 (
                     raw_index
@@ -2680,6 +2763,16 @@ def normalize_p4ab_supervisor_tool_calls(
         "synthesized_call_count": synthesized,
         "dropped_model_call_count": len(raw) - len(preserved_raw_indices),
         "effective_research_topics": effective_topics,
+        "canonical_topics_exact": bool(
+            (SUPERVISOR_ORCHESTRATION_CONTRACT or {}).get(
+                "canonical_topics_exact", False
+            )
+        ),
+        "effective_topics_match_frozen_candidates": (
+            turn_index != 1
+            or effective_topics
+            == [str(value) for value in task_spec["candidate_phrases"]]
+        ),
         "contract_applied": raw != effective,
         "model_request_executed": True,
         "cache_policy_independent": True,
@@ -2792,7 +2885,7 @@ def _install_p4ab_supervisor_fanout_patch() -> Any:
 
 
 def _install_researcher_tool_choice_patch() -> Any:
-    """Require a tool on every researcher turn without choosing its name."""
+    """Apply the active workload's researcher tool-choice contract."""
 
     from langchain_openai import ChatOpenAI
 
@@ -2810,19 +2903,62 @@ def _install_researcher_tool_choice_patch() -> Any:
         node = str(metadata.get("langgraph_node") or "unknown")
         if node == "researcher":
             available_tools = _tool_definition_names(request_kwargs.get("tools"))
-            if not set(RESEARCHER_TOOL_SEQUENCE) <= available_tools:
+            explicit_sequence = tuple(
+                str(name)
+                for name in (
+                    (SUPERVISOR_ORCHESTRATION_CONTRACT or {}).get(
+                        "researcher_tool_choice_sequence"
+                    )
+                    or ()
+                )
+            )
+            required_tools = (
+                set(explicit_sequence)
+                if explicit_sequence
+                else set(RESEARCHER_TOOL_SEQUENCE)
+            )
+            if not required_tools <= available_tools:
                 raise RuntimeError(
                     "researcher required-tool request lacks staged tools: "
                     f"{sorted(available_tools)}"
                 )
             existing_choice = request_kwargs.get("tool_choice")
-            if existing_choice is not None and existing_choice != (
-                RESEARCHER_TOOL_CHOICE
-            ):
-                raise RuntimeError(
-                    "researcher tool choice conflicts with the required mode"
+            if explicit_sequence:
+                turn_index = sum(
+                    getattr(message, "type", "") == "ai" for message in messages
                 )
-            request_kwargs["tool_choice"] = RESEARCHER_TOOL_CHOICE
+                if turn_index >= len(explicit_sequence):
+                    raise RuntimeError(
+                        "researcher exceeded the explicit tool-choice sequence: "
+                        f"turn {turn_index}"
+                    )
+                expected_tool = explicit_sequence[turn_index]
+                existing_name = None
+                if isinstance(existing_choice, str):
+                    existing_name = existing_choice
+                elif isinstance(existing_choice, dict):
+                    existing_name = str(
+                        (existing_choice.get("function") or {}).get("name") or ""
+                    )
+                if existing_choice is not None and existing_name not in {
+                    RESEARCHER_TOOL_CHOICE,
+                    expected_tool,
+                }:
+                    raise RuntimeError(
+                        "researcher tool choice conflicts with the explicit sequence"
+                    )
+                request_kwargs["tool_choice"] = {
+                    "type": "function",
+                    "function": {"name": expected_tool},
+                }
+            else:
+                if existing_choice is not None and existing_choice != (
+                    RESEARCHER_TOOL_CHOICE
+                ):
+                    raise RuntimeError(
+                        "researcher tool choice conflicts with the required mode"
+                    )
+                request_kwargs["tool_choice"] = RESEARCHER_TOOL_CHOICE
         return await original(
             model,
             messages,
@@ -3537,6 +3673,93 @@ def _merge_scheduler_snapshots(
                 rows.append(dict(row))
         merged[snapshot_field] = rows
     return merged
+
+
+async def _run_natural_snapshot_monitor(
+    control: Any,
+    mode: ExperimentMode,
+    request_prefixes: tuple[str, ...],
+    pressure_window: PressureWindow,
+    natural_capture: dict[str, Any],
+    pressure_captures: list[dict[str, Any]],
+    workflows_done: asyncio.Event,
+    *,
+    started: float,
+    target_deadline: float,
+    target_poll_s: float = PRESSURE_POLL_S,
+    telemetry_drain_interval_s: float = NATURAL_TELEMETRY_DRAIN_INTERVAL_S,
+) -> None:
+    """Capture the first natural exposure, then drain evidence until completion."""
+
+    if target_poll_s <= 0.0 or not math.isfinite(target_poll_s):
+        raise ValueError("target_poll_s must be positive and finite")
+    if telemetry_drain_interval_s <= 0.0 or not math.isfinite(
+        telemetry_drain_interval_s
+    ):
+        raise ValueError("telemetry_drain_interval_s must be positive and finite")
+    natural_capture.update(
+        {
+            "monitor_start_mono": started,
+            "telemetry_drain_interval_s": telemetry_drain_interval_s,
+            "post_exposure_drain_capture_count": 0,
+            "post_target_deadline_drain_capture_count": 0,
+        }
+    )
+    target_recorded = False
+    target_search_closed = False
+    while True:
+        capture = await control.get("/accl-control/snapshot")
+        pressure_captures.append(capture)
+        accumulated = _merge_scheduler_snapshots(pressure_captures)
+        if target_recorded:
+            natural_capture["post_exposure_drain_capture_count"] += 1
+        elif target_search_closed:
+            natural_capture["post_target_deadline_drain_capture_count"] += 1
+        else:
+            observation = select_first_natural_target(
+                accumulated, mode, request_prefixes=request_prefixes
+            )
+            if observation is not None:
+                record_natural_target(
+                    pressure_window, natural_capture, observation, accumulated
+                )
+                target_recorded = True
+        if workflows_done.is_set():
+            if not target_recorded and not target_search_closed:
+                natural_capture.update(
+                    {
+                        "decision_snapshot": accumulated,
+                        "probe_observed_mono": None,
+                        "completed": True,
+                        "target_absent": True,
+                    }
+                )
+            natural_capture["telemetry_drain_completed_mono"] = time.monotonic()
+            return
+        if (
+            not target_recorded
+            and not target_search_closed
+            and time.monotonic() >= target_deadline
+        ):
+            natural_capture.update(
+                {
+                    "decision_snapshot": accumulated,
+                    "probe_observed_mono": None,
+                    "completed": True,
+                    "target_absent": True,
+                    "target_search_closed_mono": time.monotonic(),
+                }
+            )
+            target_search_closed = True
+        interval_s = (
+            telemetry_drain_interval_s
+            if target_recorded or target_search_closed
+            else target_poll_s
+        )
+        try:
+            await asyncio.wait_for(workflows_done.wait(), timeout=interval_s)
+        except TimeoutError:
+            pass
 
 
 def _request_matches(logical_id: str, runtime_id: str) -> bool:
@@ -5206,6 +5429,31 @@ def hard_admission_action_rows(
                 "adaptive_headroom_extra_reclaimable_blocks": int(
                     probe.get("adaptive_headroom_extra_reclaimable_blocks", 0)
                 ),
+                "overlimit_policy": str(
+                    probe.get(
+                        "overlimit_policy",
+                        HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
+                    )
+                ),
+                "progress_fallback_applied": bool(
+                    probe.get("progress_fallback_applied")
+                ),
+                "ranked_fallback_applied": bool(
+                    probe.get("ranked_fallback_applied")
+                ),
+                "ranked_fallback_order": [
+                    str(value)
+                    for value in probe.get("ranked_fallback_order") or ()
+                ],
+                "ranked_fallback_evaluations": int(
+                    probe.get("ranked_fallback_evaluations", 0)
+                ),
+                "release_overshoot_blocks": int(
+                    probe.get(
+                        "release_overshoot_blocks",
+                        max(0, probe_reclaim - required_reclaim),
+                    )
+                ),
                 "criticality_aware_shadow_subset_lease_ids": aware_shadow_ids,
                 "criticality_blind_budget_matched_subset_lease_ids": blind_ids,
                 "criticality_aware_shadow_reclaimable_blocks": aware_shadow_reclaim,
@@ -6397,18 +6645,74 @@ def workflow_primary_elapsed_s(record: dict[str, Any]) -> float:
     return round(elapsed, 6)
 
 
+def _request_node_name(request: dict[str, Any]) -> str:
+    node = request.get("node")
+    if node:
+        return str(node)
+    metadata = request.get("metadata")
+    if isinstance(metadata, dict) and metadata.get("langgraph_node"):
+        return str(metadata["langgraph_node"])
+    program_id = str(request.get("program_id") or "")
+    for candidate in (
+        "final_report_generation",
+        "compress_research",
+        "write_research_brief",
+        "supervisor",
+        "researcher",
+    ):
+        if candidate in program_id:
+            return candidate
+    return "unknown"
+
+
 def finalize_workflow_record(
     record: dict[str, Any],
     workflow_requests: list[dict[str, Any]],
 ) -> None:
     """Apply the frozen failure-inclusive terminal/deadline contract in place."""
 
+    truncated_requests = [
+        request
+        for request in workflow_requests
+        if bool(request.get("truncated"))
+        or request.get("finish_reason") == "length"
+        or request.get("request_outcome") == "truncated"
+    ]
+    terminal_truncations = [
+        request
+        for request in truncated_requests
+        if _request_node_name(request) == "final_report_generation"
+    ]
+    intermediate_truncations = [
+        request for request in truncated_requests if request not in terminal_truncations
+    ]
+    record.update(
+        {
+            "truncated_request_count": len(truncated_requests),
+            "truncated_request_nodes": sorted(
+                {_request_node_name(request) for request in truncated_requests}
+            ),
+            "intermediate_truncated_request_count": len(intermediate_truncations),
+            "intermediate_truncated_request_nodes": sorted(
+                {_request_node_name(request) for request in intermediate_truncations}
+            ),
+            "terminal_truncated_request_count": len(terminal_truncations),
+        }
+    )
     if record.get("outcome") == "completed":
         if record.get("workflow_terminal_mono") is None or any(
-            bool(request.get("failure")) for request in workflow_requests
+            bool(request.get("failure"))
+            or request.get("request_outcome") == "failed"
+            for request in workflow_requests
         ):
             record["outcome"] = "failed"
-        elif any(bool(request.get("truncated")) for request in workflow_requests):
+        elif any(
+            bool(request.get("timed_out"))
+            or request.get("request_outcome") == "timed_out"
+            for request in workflow_requests
+        ):
+            record["outcome"] = "timed_out"
+        elif terminal_truncations:
             record["outcome"] = "truncated"
         elif not record.get("final_report"):
             record["outcome"] = "failed"
@@ -6570,6 +6874,7 @@ async def run_canary(
         original_subgraph = dr.researcher_subgraph
         probe_graph = _build_probe_graph(dr, mode)
         dr.researcher_subgraph = StagedResearcherProxy(probe_graph, original_subgraph)
+        restore_brief_prompt = _install_brief_prompt_suffix(dr)
         original_date = dr.get_today_str
         original_lead = dr.lead_researcher_prompt
         original_final = dr.final_report_generation_prompt
@@ -6858,39 +7163,20 @@ async def run_canary(
             pressure_times["completed"] = True
 
         async def run_natural_monitor() -> None:
-            natural_capture["monitor_start_mono"] = started
             request_prefixes = tuple(
                 f"p4z-w{index}" for index in range(len(workflow_ids))
             )
-            deadline = started + PRESSURE_TIMEOUT_S
-            while True:
-                capture = await control.get("/accl-control/snapshot")
-                pressure_captures.append(capture)
-                accumulated = _merge_scheduler_snapshots(pressure_captures)
-                observation = select_first_natural_target(
-                    accumulated,
-                    mode,
-                    request_prefixes=request_prefixes,
-                )
-                if observation is not None:
-                    record_natural_target(
-                        pressure_window,
-                        natural_capture,
-                        observation,
-                        accumulated,
-                    )
-                    return
-                if workflows_done.is_set() or time.monotonic() >= deadline:
-                    natural_capture.update(
-                        {
-                            "decision_snapshot": accumulated,
-                            "probe_observed_mono": None,
-                            "completed": True,
-                            "target_absent": True,
-                        }
-                    )
-                    return
-                await asyncio.sleep(PRESSURE_POLL_S)
+            await _run_natural_snapshot_monitor(
+                control,
+                mode,
+                request_prefixes,
+                pressure_window,
+                natural_capture,
+                pressure_captures,
+                workflows_done,
+                started=started,
+                target_deadline=started + PRESSURE_TIMEOUT_S,
+            )
 
         started = time.monotonic()
         try:
@@ -6919,6 +7205,7 @@ async def run_canary(
             restore_tool_choice()
             restore()
             restore_supervisor_fanout()
+            restore_brief_prompt()
             dr.researcher_subgraph = original_subgraph
             dr.get_today_str = original_date
             dr.lead_researcher_prompt = original_lead
@@ -7083,6 +7370,9 @@ async def run_canary(
                 "adaptive_headroom_max_extra_blocks": (
                     mode.adaptive_headroom_max_extra_blocks
                 ),
+                "hard_admission_overlimit_policy": (
+                    mode.hard_admission_overlimit_policy
+                ),
                 "continuum_ttl_strategy": mode.continuum_ttl_strategy,
                 "criticality_source": mode.criticality_source,
                 "continuum_adaptive_calibration_sha256": (
@@ -7201,6 +7491,7 @@ def _experiment_config(
         "retention_contract": mode.retention_contract,
         "adaptive_headroom_max_extra_leases": (mode.adaptive_headroom_max_extra_leases),
         "adaptive_headroom_max_extra_blocks": (mode.adaptive_headroom_max_extra_blocks),
+        "hard_admission_overlimit_policy": mode.hard_admission_overlimit_policy,
         "continuum_ttl_strategy": mode.continuum_ttl_strategy,
         "criticality_source": mode.criticality_source,
         "continuum_adaptive_calibration": (
@@ -7258,6 +7549,12 @@ def _experiment_config(
         "researcher_tool_sequence": list(RESEARCHER_TOOL_SEQUENCE),
         "researcher_tool_choice": RESEARCHER_TOOL_CHOICE,
         "researcher_tool_choice_mode": RESEARCHER_TOOL_CHOICE_MODE,
+        "researcher_explicit_tool_choice_sequence": list(
+            (SUPERVISOR_ORCHESTRATION_CONTRACT or {}).get(
+                "researcher_tool_choice_sequence"
+            )
+            or ()
+        ),
         "supervisor_orchestration_contract": (
             None
             if SUPERVISOR_ORCHESTRATION_CONTRACT is None
@@ -7390,6 +7687,9 @@ class ProtocolConformanceTracker(p4v.LeaseTracker):
                         "adaptive_headroom_max_extra_blocks": params[
                             "continuum_hard_admission_adaptive_headroom_"
                             "max_extra_blocks"
+                        ],
+                        "hard_admission_overlimit_policy": params[
+                            "continuum_hard_admission_overlimit_policy"
                         ],
                         "run_id": params["offload_run_id"],
                         "phase": params["offload_phase"],
@@ -8447,6 +8747,7 @@ async def _run_protocol_conformance(
         exact_probe_graph = _build_probe_graph(dr, LEGACY_MODE)
         restore_router = p4w.install_chat_router_patch(NODE_REQUEST_OVERRIDES)
         restore_tool_choice = _install_researcher_tool_choice_patch()
+        restore_brief_prompt = _install_brief_prompt_suffix(dr)
         original_date = dr.get_today_str
         original_lead = dr.lead_researcher_prompt
         original_model = dr.configurable_model
@@ -8696,6 +8997,7 @@ async def _run_protocol_conformance(
         finally:
             restore_tool_choice()
             restore_router()
+            restore_brief_prompt()
             dr.get_today_str = original_date
             dr.lead_researcher_prompt = original_lead
             dr.configurable_model = original_model

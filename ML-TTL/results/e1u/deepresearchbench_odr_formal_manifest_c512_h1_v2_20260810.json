@@ -1,0 +1,269 @@
+{
+  "adaptive_headroom_budget": {
+    "arrived_extra_leases_allowed": false,
+    "confirmed_pending_extra_leases_allowed": true,
+    "max_extra_leases_per_action": 1,
+    "max_extra_reclaimable_blocks_per_action": 128
+  },
+  "administrative_deadline_s": 180.0,
+  "arm_role_order": [
+    "aware",
+    "capacity_matched_blind",
+    "fixed_retention",
+    "adaptive_continuum"
+  ],
+  "arm_roles": {
+    "adaptive_continuum": "continuum_v6_adaptive_c768",
+    "aware": "accl_v5_adaptive_headroom_c768",
+    "capacity_matched_blind": "accl_v5_adaptive_headroom_criticality_capacity_matched_c768",
+    "fixed_retention": "fixed_observe_c768"
+  },
+  "arrival_trace_sha256": "c09f2e51ea35ed1456b78e9644ea7578affa773832f1c43e480f14bc65574193",
+  "baseline_arm_keys": [
+    "accl_v5_adaptive_headroom_criticality_capacity_matched_c768",
+    "fixed_observe_c768",
+    "continuum_v6_adaptive_c768"
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 2026081061,
+  "branches_per_workflow": 4,
+  "brief_max_tokens": 1024,
+  "brief_prompt_max_words": 400,
+  "candidate_arm_key": "accl_v5_adaptive_headroom_c768",
+  "cells": [
+    {
+      "arm_key": "accl_v5_adaptive_headroom_c768",
+      "arm_position": 1,
+      "matrix_id": "deepresearchbench_odr_formal_c512_h1_v2",
+      "mode": "accl-v5-adaptive-headroom-c768",
+      "order_id": "accl-v5-adaptive-headroom-c768>accl-v5-adaptive-headroom-criticality-capacity-matched-c768>fixed-observe-c768>continuum-v6-adaptive-c768",
+      "repeat_block_id": "H1",
+      "retention_contract": "accl_hard_v5"
+    },
+    {
+      "arm_key": "accl_v5_adaptive_headroom_criticality_capacity_matched_c768",
+      "arm_position": 2,
+      "matrix_id": "deepresearchbench_odr_formal_c512_h1_v2",
+      "mode": "accl-v5-adaptive-headroom-criticality-capacity-matched-c768",
+      "order_id": "accl-v5-adaptive-headroom-c768>accl-v5-adaptive-headroom-criticality-capacity-matched-c768>fixed-observe-c768>continuum-v6-adaptive-c768",
+      "repeat_block_id": "H1",
+      "retention_contract": "accl_hard_v5"
+    },
+    {
+      "arm_key": "fixed_observe_c768",
+      "arm_position": 3,
+      "matrix_id": "deepresearchbench_odr_formal_c512_h1_v2",
+      "mode": "fixed-observe-c768",
+      "order_id": "accl-v5-adaptive-headroom-c768>accl-v5-adaptive-headroom-criticality-capacity-matched-c768>fixed-observe-c768>continuum-v6-adaptive-c768",
+      "repeat_block_id": "H1",
+      "retention_contract": "fixed_hard_observe"
+    },
+    {
+      "arm_key": "continuum_v6_adaptive_c768",
+      "arm_position": 4,
+      "matrix_id": "deepresearchbench_odr_formal_c512_h1_v2",
+      "mode": "continuum-v6-adaptive-c768",
+      "order_id": "accl-v5-adaptive-headroom-c768>accl-v5-adaptive-headroom-criticality-capacity-matched-c768>fixed-observe-c768>continuum-v6-adaptive-c768",
+      "repeat_block_id": "H1",
+      "retention_contract": "continuum_soft_v6"
+    }
+  ],
+  "claim_boundary": "Prospective H1 systems block on 24 disjoint English DeepResearch-Bench-derived queries arranged as three open-loop pressure waves. Current online-value-aware ACCL is compared with its capacity-matched criticality-blind treatment, an internal fixed hard-retention control, and a paper-derived adaptive-TTL Continuum reproduction. Evidence cards are deterministic authored local systems fixtures with equal character budgets. The block measures failure-inclusive serving and resource endpoints and makes no RACE, FACT, content-quality, or official DeepResearch-Bench score claim.",
+  "compression_max_tokens": 768,
+  "computed_token_success_direction": null,
+  "continuum_baseline_provenance": {
+    "author_source_code_used": false,
+    "calibration_path": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4ab_continuum_adaptive_calibration_v1_20260807.json",
+    "calibration_sha256": "f3933fdb9251fbd7e0876bac1af2817cdd98043fe67dc446e8afc222cbb1acea",
+    "implementation": "paper-derived adaptive-TTL scheduling/retention reproduction",
+    "ttl_strategy": "per-request ECDF expected-net-benefit selection"
+  },
+  "continuum_queue_claim_ms": 600000.0,
+  "criticality_treatment_role": "capacity_matched_blind",
+  "deadline_roles_separate": true,
+  "exposure_requirements": [
+    "all four arms execute the same frozen 24-workflow three-wave arrival trace",
+    "aware and blind share trigger, reclaimed-capacity, headroom, and TTL contracts",
+    "all arms use the same four-branch authored local evidence fixture",
+    "failures and administrative timeouts remain in endpoint denominators"
+  ],
+  "failure_rule": {
+    "missing_request_admission": "exclude_only_from_admission_wait_metrics",
+    "missing_request_tokens": "exclude_only_from_token_metrics",
+    "workflow_jct_imputation": "drain_deadline_mono - workflow_submit_mono",
+    "workflow_terminal_failures": [
+      "failed",
+      "truncated",
+      "cancelled",
+      "timed_out",
+      "oom"
+    ]
+  },
+  "final_report_max_tokens": 1280,
+  "fixed_baseline_provenance": {
+    "external_sota_claim": false,
+    "implementation": "internal fixed hard-retention control"
+  },
+  "formal_block_id": "H1",
+  "fresh_server_per_cell": true,
+  "hard_arrival_cap_ms": 5000.0,
+  "matrix_id": "deepresearchbench_odr_formal_c512_h1_v2",
+  "model": "Qwen3-8B",
+  "planned_repeat_count": 1,
+  "powered_comparison": false,
+  "primary_metric": "failure_inclusive_mean_workflow_jct",
+  "protocol_repairs": {
+    "brief_generation": "arm_invariant_400_word_prompt_contract_with_1024_token_cap",
+    "lease_event_drain": "arm_invariant_periodic_snapshot_drain",
+    "selector_or_controller_changed": false,
+    "supersedes": "deepresearchbench_odr_formal_c512_h1_v1",
+    "v1_status": "excluded_diagnostic_attempt"
+  },
+  "public_workload": {
+    "content_quality_evaluation": false,
+    "evidence_card_char_count": 768,
+    "evidence_loader_sha256": "2b797f77436cafb6fb7a5e4560868491deba8e6b97775fd979a49921c52c1102",
+    "evidence_origin": "authored_local_systems_fixture_v1",
+    "evidence_snapshot_id": "deepresearchbench-odr-formal-20260810-v1",
+    "evidence_snapshot_sha256": "df8e6cff542979b01d7131f0b64b613f309c79c0a1cc39d3f2a829a2297f2c39",
+    "frozen_mcp_script_sha256": "34d0ed2e6bbc69a0f6da9a9b5c2cb9e9104266d80666c2a23f78706a6e9237de",
+    "name": "DeepResearch-Bench-derived frozen ODR formal workload",
+    "official_commit": "469cce54ea7f6a63c163d3d9fec879cf289ec484",
+    "race_or_fact_claim": false,
+    "selection_manifest_sha256": "4881b84d01a3f88dc4bbe0d4eed8aac0c5cb76d1ebe40915f2d9e12cfdec3d46",
+    "selection_split": "formal",
+    "source_path": "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/deepresearchbench_query_469cce54.jsonl",
+    "source_sha256": "62b197a264a027fd4e2e795ff322a82dd6d566f5e350596ccc7572539ec987d1",
+    "task_count": 24,
+    "topic_count": 17
+  },
+  "researcher_max_tokens": 224,
+  "researcher_tool_choice_contract": {
+    "applies_identically_to_all_arms": true,
+    "mode": "explicit_staged_sequence",
+    "sequence": [
+      "frozen_search",
+      "think_tool",
+      "frozen_fetch",
+      "ResearchComplete"
+    ]
+  },
+  "researcher_ttl_ms": 15000.0,
+  "resource_budgets": {
+    "compute_amplification_max": 0.6,
+    "energy_per_workflow_relative_to_fixed_max": 1.5,
+    "gpu_seconds_per_workflow_relative_to_fixed_max": 1.5,
+    "total_energy_kwh_max": 0.75,
+    "total_gpu_hours_max": 1.5
+  },
+  "runtime_usable_blocks": 511,
+  "scheduler_policy": "priority",
+  "schema_version": "ml_ttl_deepresearchbench_odr_formal_matrix_v2",
+  "selector_score_frozen": true,
+  "server_launch_contract": {
+    "control_middleware": "ml_ttl.accl_control_middleware",
+    "custom_scheduler": true,
+    "enable_prefix_caching": true,
+    "enable_prompt_tokens_details": true,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.82,
+    "max_model_len": 4096,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 4,
+    "num_gpu_blocks_override": 512,
+    "reasoning_parser": "qwen3",
+    "scheduling_policy": "priority",
+    "structured_output_backend": "xgrammar",
+    "tool_call_parser": "hermes"
+  },
+  "server_num_gpu_blocks_override": 512,
+  "slo_calibration_sha256": "b9556b338ad169f50597578ee37eb58749064f7223fc2fdf376ed0bc315c47c5",
+  "slo_deadline_ms": 75000,
+  "slo_jct_ms": 75000,
+  "slo_threshold_transfer": {
+    "arrival_trace_match_required": false,
+    "source_artifact": "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_no_action_metric_calibration_c768_v2_20260806.json",
+    "threshold_ms": 75000
+  },
+  "source_hashes": {
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/entrypoints/openai/chat_completion/serving.py": "1c59d20e61b2f643b47ba6bee3bd48d8262cab0e3636044b9bae0ef047ba8e5e",
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/core/block_pool.py": "14107afa7dd503a5c451afa9b2f616b5cdfca62ef89c0ea5bba91b8ef9328196",
+    "/home/data/25_oyzx/Agentrix/vllm/vllm/v1/request.py": "95bac51b5ec041908a7e537dcc4ff23da82798443e77bcf4f104b5080f90d5a0",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/data/e1u/deepresearchbench_odr_formal_arrival_trace_v1.json": "c09f2e51ea35ed1456b78e9644ea7578affa773832f1c43e480f14bc65574193",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4ab_continuum_adaptive_calibration_v1_20260807.json": "f3933fdb9251fbd7e0876bac1af2817cdd98043fe67dc446e8afc222cbb1acea",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/results/e1u/p4z_no_action_metric_calibration_c768_v2_20260806.json": "b9556b338ad169f50597578ee37eb58749064f7223fc2fdf376ed0bc315c47c5",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/accl_control_middleware.py": "47b2c6ff9b9333daeb9d7cd37436968c188384177bd624b6f08ec3f4a1d7014f",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/deepresearchbench_odr_formal.py": "017c2e7e500f068e4785e077bb8406a269ce1db01372df6a4dcd54825eef03a3",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4ab_continuum_calibration.py": "e6d40461a30ac33333fae5dcf46f06a2b051dc1d8b60ac22243f3ccd86852d03",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4v_odr_accl_canary.py": "c0e2e8928cef408f4438158dd4036fe3bb2955b1ff360015e021aac64c883e07",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4w_odr_accl_multiworkflow.py": "d28a0920c76336992a118818df96ff19d8b3c29ba034055a16c4b158995bb227",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4y_physical_online_selector_canary.py": "ac831f67b2e78aa2051b772d8a842028dc447d0e8bf609a4b84ec68628dcd4c0",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4z_odr_topk_online_value.py": "ba3825b1ac82f25879edd30ac3f04733b6482c7b8589bffd31ac18c48c7a6ddc",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/src/ml_ttl/p4z_workflow_metrics.py": "3ed5cda4308b39d39422a7700ad4f183002421deac9a7e7d4d0a6a713765bd30",
+    "/home/data/25_oyzx/cagent-work/ML-TTL/tools/deepresearchbench_odr_formal_mcp.py": "34d0ed2e6bbc69a0f6da9a9b5c2cb9e9104266d80666c2a23f78706a6e9237de",
+    "/home/data/25_oyzx/cagent-work/offload/integrations/vllm_current_continuum.py": "36ea97c9a45a3c5da30582fcbd348988d47e9da07089eda42de0a87a1b6a643a",
+    "/tmp/odr-audit-UhVpM9/repo/src/open_deep_research/deep_researcher.py": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0"
+  },
+  "study_role": "prospective_formal_external_validity",
+  "summary_schema_version": "ml_ttl_deepresearchbench_odr_formal_summary_v2",
+  "supervisor_max_tokens": 768,
+  "supervisor_orchestration_contract": {
+    "applies_identically_to_all_arms": true,
+    "canonical_topics_exact": true,
+    "fanout_turn": [
+      "ConductResearch",
+      "ConductResearch",
+      "ConductResearch",
+      "ConductResearch"
+    ],
+    "model_request_executed": true,
+    "planner_turn": [
+      "think_tool"
+    ],
+    "researcher_tool_choice_mode": "explicit_staged_sequence",
+    "researcher_tool_choice_sequence": [
+      "frozen_search",
+      "think_tool",
+      "frozen_fetch",
+      "ResearchComplete"
+    ],
+    "schema_version": "deepresearchbench_formal_deterministic_four_way_fanout_v1",
+    "topic_source": "frozen_decomposition.candidate_phrases"
+  },
+  "supervisor_ttl_ms": 60000.0,
+  "task_specs_sha256": "0e5651abde6273d0fd775ecc803d8f8961809ab5cf6bd427873462e9b1d9127f",
+  "tokenizer": "Qwen3-8B",
+  "top_k": 1,
+  "victim_accounting": {
+    "accl_hard_v5_identity": "distinct_applied_lease_generation",
+    "continuum_soft_v6_identity": "distinct_action_id_and_released_owner_request_generation",
+    "fixed_hard_observe_identity": "zero_applied_release",
+    "no_lease_vllm_equivalent_identity": "zero_retention_zero_applied_release",
+    "physical_generation_victim_count": "global_distinct_runtime_physical_generation_triple_count",
+    "physical_protection_generation_edge_count": "owner_action_scoped_physical_protection_generation_edge_count",
+    "primary_actual_victim_count_unit": "retained_owner_victim_generation",
+    "reclaimed_blocks": "separate_action_attributed_capacity_gain_blocks"
+  },
+  "wave_contract": {
+    "intra_wave_offsets_ms": [
+      0.0,
+      35000.0,
+      45000.0,
+      55000.0,
+      65000.0,
+      75000.0,
+      85000.0,
+      95000.0
+    ],
+    "wave_count": 3,
+    "wave_start_offsets_ms": [
+      0.0,
+      240000.0,
+      480000.0
+    ],
+    "workflows_per_wave": 8
+  },
+  "workflow_administrative_deadline_s": 180.0,
+  "workflow_count_per_cell": 24,
+  "workload_profile": "deepresearchbench-odr-formal-four-arm-v2-c512"
+}

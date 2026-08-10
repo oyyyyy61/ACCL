@@ -151,7 +151,7 @@ def test_planner_rank_comes_from_frozen_candidate_identity():
 
 
 def test_frozen_mcp_scorer_maps_all_six_candidate_queries_with_margin():
-    module = runpy.run_path("/tmp/odr-frozen-mcp.py")
+    module = runpy.run_path(str(p4z.FROZEN_MCP_SCRIPT_PATH))
     rank_documents = module["rank_documents"]
     observed = []
     for task in p4z.TASK_SPECS:
@@ -1679,6 +1679,168 @@ def test_scheduler_drain_snapshots_are_merged_without_duplicate_events():
     assert len(merged["continuum_hard_admission_observations"]) == 2
 
 
+def test_natural_monitor_keeps_draining_after_first_exposure():
+    workflows_done = asyncio.Event()
+    observation = {
+        "actual_outcome": "kv_blocked",
+        "probe": {
+            "attempt_id": "attempt-1",
+            "request_id": "chatcmpl-p4z-w0-0001",
+            "decision_time": 10.0,
+            "subset_enumeration_complete": True,
+            "counterfactual": {"kv_admission_flip": True},
+            "subset_counterfactuals": [{"counterfactual": {"kv_admission_flip": True}}],
+        },
+    }
+    snapshots = [
+        {
+            "used_blocks": 2,
+            "continuum_hard_lease_events": [
+                {"event_id": "event-1", "event_type": "acquired"}
+            ],
+            "continuum_hard_admission_observations": [observation],
+            "continuum_v6_pressure_actions": [{"action_id": "action-1"}],
+        },
+        {
+            "used_blocks": 0,
+            "continuum_hard_lease_events": [
+                {"event_id": "event-2", "event_type": "terminal"}
+            ],
+            "continuum_hard_admission_observations": [
+                {"probe": {"attempt_id": "attempt-2"}}
+            ],
+            "continuum_v6_pressure_actions": [{"action_id": "action-2"}],
+        },
+    ]
+
+    class FakeControl:
+        def __init__(self):
+            self.calls = 0
+
+        async def get(self, path):
+            assert path == "/accl-control/snapshot"
+            snapshot = snapshots[self.calls]
+            self.calls += 1
+            if self.calls == len(snapshots):
+                workflows_done.set()
+            return snapshot
+
+    pressure_window = p4z.PressureWindow(expected_programs=1)
+    natural_capture = {}
+    captures = []
+    started = p4z.time.monotonic()
+
+    asyncio.run(
+        p4z._run_natural_snapshot_monitor(
+            FakeControl(),
+            p4z.EXPERIMENT_MODES["fixed-observe-c768"],
+            ("p4z-w0",),
+            pressure_window,
+            natural_capture,
+            captures,
+            workflows_done,
+            started=started,
+            target_deadline=started + 1.0,
+            target_poll_s=0.001,
+            telemetry_drain_interval_s=0.001,
+        )
+    )
+
+    assert len(captures) == 2
+    assert natural_capture["attempt_id"] == "attempt-1"
+    assert natural_capture["post_exposure_drain_capture_count"] == 1
+    assert natural_capture["telemetry_drain_interval_s"] == 0.001
+    assert natural_capture["telemetry_drain_completed_mono"] >= started
+    assert [
+        event["event_id"]
+        for event in natural_capture["decision_snapshot"]["continuum_hard_lease_events"]
+    ] == ["event-1"]
+    merged = p4z._merge_scheduler_snapshots(captures)
+    assert [event["event_id"] for event in merged["continuum_hard_lease_events"]] == [
+        "event-1",
+        "event-2",
+    ]
+    assert [
+        row["probe"]["attempt_id"]
+        for row in merged["continuum_hard_admission_observations"]
+    ] == ["attempt-1", "attempt-2"]
+    assert [row["action_id"] for row in merged["continuum_v6_pressure_actions"]] == [
+        "action-1",
+        "action-2",
+    ]
+
+
+def test_natural_monitor_keeps_draining_after_target_deadline():
+    workflows_done = asyncio.Event()
+    snapshots = [
+        {
+            "used_blocks": 2,
+            "continuum_hard_lease_events": [
+                {"event_id": "event-before-deadline", "event_type": "acquired"}
+            ],
+            "continuum_hard_admission_observations": [],
+            "continuum_v6_pressure_actions": [],
+        },
+        {
+            "used_blocks": 0,
+            "continuum_hard_lease_events": [
+                {"event_id": "event-later-wave", "event_type": "terminal"}
+            ],
+            "continuum_hard_admission_observations": [],
+            "continuum_v6_pressure_actions": [],
+        },
+    ]
+
+    class FakeControl:
+        def __init__(self):
+            self.calls = 0
+
+        async def get(self, path):
+            assert path == "/accl-control/snapshot"
+            snapshot = snapshots[self.calls]
+            self.calls += 1
+            if self.calls == len(snapshots):
+                workflows_done.set()
+            return snapshot
+
+    pressure_window = p4z.PressureWindow(expected_programs=1)
+    natural_capture = {}
+    captures = []
+    started = p4z.time.monotonic()
+
+    asyncio.run(
+        p4z._run_natural_snapshot_monitor(
+            FakeControl(),
+            p4z.EXPERIMENT_MODES["fixed-observe-c768"],
+            ("p4z-w0",),
+            pressure_window,
+            natural_capture,
+            captures,
+            workflows_done,
+            started=started,
+            target_deadline=started - 1.0,
+            target_poll_s=0.001,
+            telemetry_drain_interval_s=0.001,
+        )
+    )
+
+    assert len(captures) == 2
+    assert natural_capture["target_absent"] is True
+    assert natural_capture["post_exposure_drain_capture_count"] == 0
+    assert natural_capture["post_target_deadline_drain_capture_count"] == 1
+    assert natural_capture["target_search_closed_mono"] >= started
+    assert natural_capture["telemetry_drain_completed_mono"] >= started
+    assert [
+        event["event_id"]
+        for event in natural_capture["decision_snapshot"]["continuum_hard_lease_events"]
+    ] == ["event-before-deadline"]
+    merged = p4z._merge_scheduler_snapshots(captures)
+    assert [event["event_id"] for event in merged["continuum_hard_lease_events"]] == [
+        "event-before-deadline",
+        "event-later-wave",
+    ]
+
+
 def test_target_probe_reads_scheduler_geometry_from_canonical_fields():
     lease_ids = [f"lease-{index}" for index in range(6)]
     subset = {
@@ -2306,6 +2468,8 @@ def test_workflow_record_uses_graph_terminal_and_failure_deadline():
     assert completed["drain_deadline_mono"] == 5.0
     assert completed["valid"] is True
     assert completed["effective_prompt_tokens"] == 20
+    assert completed["truncated_request_count"] == 0
+    assert completed["intermediate_truncated_request_nodes"] == []
     assert p4z.workflow_primary_elapsed_s(completed) == 4.0
 
     failed = {
@@ -2334,6 +2498,94 @@ def test_workflow_record_uses_graph_terminal_and_failure_deadline():
     assert deadline_missed["outcome"] == "timed_out"
     assert deadline_missed["workflow_terminal_mono"] is None
     assert deadline_missed["drain_deadline_mono"] == 90.0
+
+
+def test_workflow_record_keeps_intermediate_length_as_diagnostic_only():
+    def record() -> dict[str, object]:
+        return {
+            "outcome": "completed",
+            "workflow_submit_mono": 1.0,
+            "workflow_terminal_mono": 5.0,
+            "execution_terminal_mono": 5.0,
+            "drain_deadline_mono": 90.0,
+            "frozen_drain_deadline_mono": 90.0,
+            "final_report": "complete report",
+            "valid": False,
+        }
+
+    intermediate = record()
+    p4z.finalize_workflow_record(
+        intermediate,
+        [
+            {
+                "node": "compress_research",
+                "finish_reason": "length",
+                "truncated": True,
+                "failure": False,
+                "prompt_tokens_local": 20,
+            },
+            {
+                "node": "final_report_generation",
+                "finish_reason": "stop",
+                "truncated": False,
+                "failure": False,
+                "prompt_tokens_local": 30,
+            },
+        ],
+    )
+    assert intermediate["outcome"] == "completed"
+    assert intermediate["valid"] is True
+    assert intermediate["workflow_terminal_mono"] == 5.0
+    assert intermediate["drain_deadline_mono"] == 5.0
+    assert intermediate["truncated_request_count"] == 1
+    assert intermediate["truncated_request_nodes"] == ["compress_research"]
+    assert intermediate["intermediate_truncated_request_count"] == 1
+    assert intermediate["intermediate_truncated_request_nodes"] == [
+        "compress_research"
+    ]
+    assert intermediate["terminal_truncated_request_count"] == 0
+
+    final_truncated = record()
+    p4z.finalize_workflow_record(
+        final_truncated,
+        [
+            {
+                "node": "final_report_generation",
+                "finish_reason": "length",
+                "truncated": True,
+                "failure": False,
+                "prompt_tokens_local": 30,
+            }
+        ],
+    )
+    assert final_truncated["outcome"] == "truncated"
+    assert final_truncated["valid"] is False
+    assert final_truncated["workflow_terminal_mono"] is None
+    assert final_truncated["terminal_truncated_request_count"] == 1
+
+    failed = record()
+    p4z.finalize_workflow_record(
+        failed,
+        [
+            {
+                "node": "compress_research",
+                "finish_reason": "length",
+                "truncated": True,
+                "failure": False,
+                "prompt_tokens_local": 20,
+            },
+            {
+                "node": "final_report_generation",
+                "finish_reason": None,
+                "truncated": False,
+                "failure": True,
+                "prompt_tokens_local": 30,
+            },
+        ],
+    )
+    assert failed["outcome"] == "failed"
+    assert failed["valid"] is False
+    assert failed["workflow_terminal_mono"] is None
 
 
 def test_repeat_identity_keeps_pairing_keys_and_unique_sessions(tmp_path):
@@ -2479,6 +2731,7 @@ def test_turn2_source_lease_is_locally_tracked_until_cleanup():
     [
         ("accl-v5-action-c768", True, False, False),
         ("accl-v5-adaptive-headroom-c768", True, False, False),
+        (p4z.RANKED_FALLBACK_MODE, True, False, False),
         ("fixed-observe-c768", True, False, False),
         ("continuum-v6-c768", False, True, True),
     ],
@@ -2508,6 +2761,7 @@ def test_three_arm_retention_params_are_exact(
         program_priority_enabled=True,
         adaptive_headroom_max_extra_leases=(mode.adaptive_headroom_max_extra_leases),
         adaptive_headroom_max_extra_blocks=(mode.adaptive_headroom_max_extra_blocks),
+        hard_admission_overlimit_policy=(mode.hard_admission_overlimit_policy),
     )
 
     assert params["continuum_retention_contract"] == mode.retention_contract
@@ -2517,10 +2771,21 @@ def test_three_arm_retention_params_are_exact(
     assert params["continuum_v6_mode_enabled"] is v6_enabled
     assert params["continuum_arrival_claim_enabled"] is arrival_claim
     assert params["continuum_hard_admission_adaptive_headroom_max_extra_leases"] == (
-        1 if mode_name == "accl-v5-adaptive-headroom-c768" else 0
+        1
+        if mode_name
+        in {"accl-v5-adaptive-headroom-c768", p4z.RANKED_FALLBACK_MODE}
+        else 0
     )
     assert params["continuum_hard_admission_adaptive_headroom_max_extra_blocks"] == (
-        128 if mode_name == "accl-v5-adaptive-headroom-c768" else 0
+        128
+        if mode_name
+        in {"accl-v5-adaptive-headroom-c768", p4z.RANKED_FALLBACK_MODE}
+        else 0
+    )
+    assert params["continuum_hard_admission_overlimit_policy"] == (
+        p4z.HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+        if mode_name == p4z.RANKED_FALLBACK_MODE
+        else p4z.HARD_ADMISSION_OVERLIMIT_RELEASE_ALL
     )
     if v6_enabled:
         assert params["continuum_arrival_claim_max_ms"] == 600_000.0
@@ -3171,6 +3436,15 @@ def test_full_hard_action_rows_and_baseline_conservation(monkeypatch):
     mode = p4z.EXPERIMENT_MODES["accl-v5-action-c768"]
     fixtures = [_hard_action_fixture(index) for index in (1, 2)]
     observations = [fixture[0] for fixture in fixtures]
+    observations[0]["probe"].update(
+        {
+            "overlimit_policy": "v5_ranked_prefix",
+            "ranked_fallback_applied": True,
+            "ranked_fallback_order": ["lease-1", "lease-spared"],
+            "ranked_fallback_evaluations": 3,
+            "release_overshoot_blocks": 1,
+        }
+    )
     events = [event for fixture in fixtures for event in fixture[1]]
     requests = [fixture[2] for fixture in fixtures]
     snapshot = {
@@ -3200,6 +3474,13 @@ def test_full_hard_action_rows_and_baseline_conservation(monkeypatch):
     assert sum(row["physical_generation_victim_count"] for row in rows) == 4
     assert all(row["action_accounting_complete"] for row in rows)
     assert all(not row["action_conservation"] for row in rows)
+    assert rows[0]["overlimit_policy"] == "v5_ranked_prefix"
+    assert rows[0]["ranked_fallback_applied"] is True
+    assert rows[0]["ranked_fallback_order"] == ["lease-1", "lease-spared"]
+    assert rows[0]["ranked_fallback_evaluations"] == 3
+    assert rows[0]["release_overshoot_blocks"] == 1
+    assert rows[1]["overlimit_policy"] == "release_all"
+    assert rows[1]["ranked_fallback_applied"] is False
 
     monkeypatch.setattr(p4z, "_retention_is_clear", lambda _snapshot: True)
     monkeypatch.setattr(

@@ -386,6 +386,23 @@ def _aggregate_scheduler(cells: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "adaptive_headroom_extra_blocks": sum(
             int(row["adaptive_headroom_extra_blocks"]) for row in services
         ),
+        "ranked_fallback_events": sum(
+            int(row.get("ranked_fallback_events", 0)) for row in services
+        ),
+        "ranked_fallback_leases": sum(
+            int(row.get("ranked_fallback_leases", 0)) for row in services
+        ),
+        "ranked_fallback_reclaimed_blocks": sum(
+            int(row.get("ranked_fallback_reclaimed_blocks", 0))
+            for row in services
+        ),
+        "ranked_fallback_evaluations": sum(
+            int(row.get("ranked_fallback_evaluations", 0)) for row in services
+        ),
+        "ranked_fallback_overshoot_blocks": sum(
+            int(row.get("ranked_fallback_overshoot_blocks", 0))
+            for row in services
+        ),
     }
     for field in SERVICE_MEAN_FIELDS:
         result[field] = (

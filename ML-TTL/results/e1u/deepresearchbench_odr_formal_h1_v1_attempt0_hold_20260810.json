@@ -1,0 +1,35 @@
+{
+  "schema_version": "ml_ttl_deepresearchbench_odr_formal_attempt_diagnostic_v1",
+  "matrix_id": "deepresearchbench_odr_formal_c512_h1_v1",
+  "repeat_block_id": "H1",
+  "arm_role": "aware",
+  "status": "HOLD_EXCLUDED_DIAGNOSTIC",
+  "formal_aggregate_eligible": false,
+  "artifact_root": "results/e1u_deepresearchbench_odr_formal_c512_h1_v1_20260810",
+  "observed": {
+    "workflow_count": 24,
+    "completed_workflow_count": 22,
+    "failed_workflow_count": 2,
+    "lease_event_count": 74913,
+    "lease_event_buffer_limit": 65536,
+    "source_retention_prepare_failure_count": 54,
+    "sticky_invalid_request_count": 67
+  },
+  "failures": [
+    {
+      "task_id": "deepresearchbench-en-074",
+      "cause": "lease_event_buffer_full_continuation_state_http_500"
+    },
+    {
+      "task_id": "deepresearchbench-en-054",
+      "cause": "write_research_brief_length_finish_at_768_tokens"
+    }
+  ],
+  "v2_repairs": {
+    "lease_event_drain": "arm_invariant_periodic_snapshot_drain_until_workflows_done",
+    "brief_generation": "400_word_prompt_contract_with_1024_token_cap",
+    "selector_or_controller_changed": false,
+    "workload_or_arrival_trace_changed": false
+  },
+  "claim_boundary": "No endpoint or mechanism estimate from this attempt enters a paper aggregate."
+}

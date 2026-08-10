@@ -47,6 +47,14 @@ _CRITICALITY_BLIND_POLICIES = frozenset(
         CRITICALITY_BLIND_CAPACITY_MATCHED_POLICY,
     }
 )
+HARD_ADMISSION_OVERLIMIT_RELEASE_ALL = "release_all"
+HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX = "v5_ranked_prefix"
+_HARD_ADMISSION_OVERLIMIT_POLICIES = frozenset(
+    {
+        HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
+        HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX,
+    }
+)
 
 
 def _validate_hard_lease_dependency_wait(
@@ -151,6 +159,9 @@ class CurrentVLLMContinuumAdapter:
         hard_admission_episode_min_attempts: int = 2,
         hard_admission_episode_min_blocked_ms: float = 0.0,
         hard_admission_subset_limit: int = 3,
+        hard_admission_overlimit_policy: str = (
+            HARD_ADMISSION_OVERLIMIT_RELEASE_ALL
+        ),
         hard_admission_adaptive_headroom_max_extra_leases: int = 1,
         hard_admission_adaptive_headroom_max_extra_blocks: int = 128,
         run_id: str | None = None,
@@ -230,6 +241,19 @@ class CurrentVLLMContinuumAdapter:
                 or not 1 <= hard_admission_subset_limit <= 8
             ):
                 raise ValueError("hard admission subset limit must be in [1, 8]")
+            if hard_admission_overlimit_policy not in (
+                _HARD_ADMISSION_OVERLIMIT_POLICIES
+            ):
+                raise ValueError("unsupported hard admission over-limit policy")
+            if (
+                hard_admission_overlimit_policy
+                == HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+                and hard_admission_policy
+                != "selective_episode_v5_adaptive_headroom"
+            ):
+                raise ValueError(
+                    "v5 ranked over-limit fallback requires the adaptive v5 policy"
+                )
             if (
                 isinstance(hard_admission_adaptive_headroom_max_extra_leases, bool)
                 or not isinstance(
@@ -400,6 +424,9 @@ class CurrentVLLMContinuumAdapter:
                 "continuum_hard_admission_subset_limit": int(
                     hard_admission_subset_limit
                 ),
+                "continuum_hard_admission_overlimit_policy": (
+                    hard_admission_overlimit_policy
+                ),
                 "continuum_hard_admission_adaptive_headroom_max_extra_leases": int(
                     hard_admission_adaptive_headroom_max_extra_leases
                 ),
@@ -561,8 +588,13 @@ class ContinuumHardAdmissionProbe:
     criticality_blind_victim_contrast: bool
     counterfactual: HardKVAdmissionCounterfactual
     revocation_policy: str
+    overlimit_policy: str
     revocation_applied: bool
     progress_fallback_applied: bool
+    ranked_fallback_applied: bool
+    ranked_fallback_order: tuple[str, ...]
+    ranked_fallback_evaluations: int
+    release_overshoot_blocks: int
     revoked_lease_ids: tuple[str, ...]
     revoked_marginal_reclaimable_blocks: int
 
@@ -707,6 +739,11 @@ class CurrentVLLMContinuumScheduler(Scheduler):
             "hard_admission_action_leases": 0,
             "hard_admission_action_reclaimed_blocks": 0,
             "hard_admission_progress_fallback_events": 0,
+            "hard_admission_ranked_fallback_events": 0,
+            "hard_admission_ranked_fallback_leases": 0,
+            "hard_admission_ranked_fallback_reclaimed_blocks": 0,
+            "hard_admission_ranked_fallback_evaluations": 0,
+            "hard_admission_ranked_fallback_overshoot_blocks": 0,
             "hard_admission_adaptive_headroom_events": 0,
             "hard_admission_adaptive_headroom_extra_leases": 0,
             "hard_admission_adaptive_headroom_extra_blocks": 0,
@@ -1326,6 +1363,11 @@ class CurrentVLLMContinuumScheduler(Scheduler):
             "hard_admission_action_leases",
             "hard_admission_action_reclaimed_blocks",
             "hard_admission_progress_fallback_events",
+            "hard_admission_ranked_fallback_events",
+            "hard_admission_ranked_fallback_leases",
+            "hard_admission_ranked_fallback_reclaimed_blocks",
+            "hard_admission_ranked_fallback_evaluations",
+            "hard_admission_ranked_fallback_overshoot_blocks",
             "hard_admission_adaptive_headroom_events",
             "hard_admission_adaptive_headroom_extra_leases",
             "hard_admission_adaptive_headroom_extra_blocks",
@@ -1638,6 +1680,19 @@ class CurrentVLLMContinuumScheduler(Scheduler):
             or not 1 <= subset_limit <= 8
         ):
             raise ValueError("hard admission subset limit must be in [1, 8]")
+        overlimit_policy = params.get(
+            "continuum_hard_admission_overlimit_policy",
+            HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
+        )
+        if overlimit_policy not in _HARD_ADMISSION_OVERLIMIT_POLICIES:
+            raise ValueError("unsupported hard admission over-limit policy")
+        if (
+            overlimit_policy == HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+            and policy != "selective_episode_v5_adaptive_headroom"
+        ):
+            raise ValueError(
+                "v5 ranked over-limit fallback requires the adaptive v5 policy"
+            )
         max_extra_leases = params.get(
             "continuum_hard_admission_adaptive_headroom_max_extra_leases"
         )
@@ -2706,6 +2761,149 @@ class CurrentVLLMContinuumScheduler(Scheduler):
             return base_subset
         return min(candidates, key=cls._hard_admission_expected_loss_subset_key)
 
+    def _hard_admission_select_ranked_prefix_overlimit(
+        self,
+        *,
+        request: Any,
+        lease_ids: tuple[str, ...],
+        decision_time: float,
+        get_counterfactual: Any,
+        counterfactual_kwargs: dict[str, Any],
+        full_counterfactual: HardKVAdmissionCounterfactual,
+        max_extra_leases: int,
+        max_extra_blocks: int,
+    ) -> tuple[
+        ContinuumHardAdmissionSubset,
+        ContinuumHardAdmissionSubset,
+        tuple[str, ...],
+        int,
+        list[ContinuumHardAdmissionSubset],
+    ]:
+        """Find a bounded release prefix without changing the frozen v5 key."""
+
+        evaluated: list[ContinuumHardAdmissionSubset] = []
+        singleton_by_id: dict[str, ContinuumHardAdmissionSubset] = {}
+        counterfactual_evaluations = 0
+
+        def build_subset(
+            subset_ids: tuple[str, ...],
+            counterfactual: HardKVAdmissionCounterfactual,
+        ) -> ContinuumHardAdmissionSubset:
+            (
+                arrived_count,
+                confirmed_pending_count,
+                critical_pending_count,
+                critical_path_weight,
+                retained_tokens,
+                logical_ttl_value,
+                remaining_horizon_value,
+            ) = self._hard_admission_loss_proxies(
+                subset_ids,
+                decision_time=decision_time,
+            )
+            if logical_ttl_value is None or remaining_horizon_value is None:
+                raise RuntimeError(
+                    "ranked over-limit fallback requires complete v5 metadata"
+                )
+            return ContinuumHardAdmissionSubset(
+                lease_ids=subset_ids,
+                arrived_lease_count=arrived_count,
+                confirmed_pending_lease_count=confirmed_pending_count,
+                critical_pending_lease_count=critical_pending_count,
+                critical_path_weight=critical_path_weight,
+                retained_tokens=retained_tokens,
+                logical_ttl_token_ms=logical_ttl_value,
+                remaining_horizon_token_ms=remaining_horizon_value,
+                counterfactual=counterfactual,
+            )
+
+        for lease_id in lease_ids:
+            singleton_ids = (lease_id,)
+            singleton_counterfactual = get_counterfactual(
+                request,
+                singleton_ids,
+                **counterfactual_kwargs,
+            )
+            counterfactual_evaluations += 1
+            singleton = build_subset(singleton_ids, singleton_counterfactual)
+            singleton_by_id[lease_id] = singleton
+            evaluated.append(singleton)
+
+        ordered_singletons = sorted(
+            singleton_by_id.values(),
+            key=lambda subset: (
+                subset.arrived_lease_count,
+                self._hard_admission_expected_loss_subset_key(subset),
+            ),
+        )
+        ranked_order = tuple(
+            subset.lease_ids[0] for subset in ordered_singletons
+        )
+        prefix_ids: list[str] = []
+        base_subset: ContinuumHardAdmissionSubset | None = None
+        for singleton in ordered_singletons:
+            prefix_ids.append(singleton.lease_ids[0])
+            current_ids = tuple(prefix_ids)
+            if len(current_ids) == 1:
+                current = singleton
+            else:
+                current_counterfactual = (
+                    full_counterfactual
+                    if len(current_ids) == len(lease_ids)
+                    else get_counterfactual(
+                        request,
+                        current_ids,
+                        **counterfactual_kwargs,
+                    )
+                )
+                if len(current_ids) != len(lease_ids):
+                    counterfactual_evaluations += 1
+                current = build_subset(current_ids, current_counterfactual)
+                evaluated.append(current)
+            if current.counterfactual.kv_admission_flip:
+                base_subset = current
+                break
+        if base_subset is None:
+            raise RuntimeError("ranked over-limit prefix did not restore admission")
+
+        headroom_candidates: list[ContinuumHardAdmissionSubset] = []
+        remaining_ids = tuple(
+            lease_id for lease_id in ranked_order if lease_id not in base_subset.lease_ids
+        )
+        for extra_count in range(
+            1,
+            min(max_extra_leases, len(remaining_ids)) + 1,
+        ):
+            for extra_ids in itertools.combinations(remaining_ids, extra_count):
+                candidate_ids = (*base_subset.lease_ids, *extra_ids)
+                candidate_counterfactual = (
+                    full_counterfactual
+                    if len(candidate_ids) == len(lease_ids)
+                    else get_counterfactual(
+                        request,
+                        candidate_ids,
+                        **counterfactual_kwargs,
+                    )
+                )
+                if len(candidate_ids) != len(lease_ids):
+                    counterfactual_evaluations += 1
+                candidate = build_subset(candidate_ids, candidate_counterfactual)
+                headroom_candidates.append(candidate)
+                evaluated.append(candidate)
+        selected_subset = self._hard_admission_select_adaptive_headroom_subset(
+            [base_subset, *headroom_candidates],
+            base_subset,
+            max_extra_leases=max_extra_leases,
+            max_extra_blocks=max_extra_blocks,
+        )
+        return (
+            base_subset,
+            selected_subset,
+            ranked_order,
+            counterfactual_evaluations,
+            evaluated,
+        )
+
     @staticmethod
     def _hard_admission_criticality_blind_cost_key(
         subset: ContinuumHardAdmissionSubset,
@@ -3300,6 +3498,14 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 CRITICALITY_BLIND_CAPACITY_MATCHED_POLICY,
             ):
                 raise ValueError("unsupported hard admission policy")
+            overlimit_policy = str(
+                params.get(
+                    "continuum_hard_admission_overlimit_policy",
+                    HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
+                )
+            )
+            if overlimit_policy not in _HARD_ADMISSION_OVERLIMIT_POLICIES:
+                raise ValueError("unsupported hard admission over-limit policy")
             episode = self._hard_admission_episode_snapshot(
                 str(request.request_id),
                 decision_time=decision_time,
@@ -3360,6 +3566,9 @@ class CurrentVLLMContinuumScheduler(Scheduler):
             )
             criticality_blind_matched_candidate_count = 0
             criticality_blind_alternative_candidate_count = 0
+            ranked_fallback_selected = False
+            ranked_fallback_order: tuple[str, ...] = ()
+            ranked_fallback_evaluations = 0
             if (
                 selective_policy
                 and counterfactual.kv_admission_flip
@@ -3534,6 +3743,44 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 self.continuum_stats["hard_admission_subset_counterfactuals"] += len(
                     subset_counterfactuals
                 )
+            elif (
+                selective_policy
+                and counterfactual.kv_admission_flip
+                and not subset_enumeration_complete
+                and overlimit_policy
+                == HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+            ):
+                (
+                    expected_loss_selected_subset,
+                    adaptive_headroom_selected_subset,
+                    ranked_fallback_order,
+                    ranked_fallback_evaluations,
+                    subset_counterfactuals,
+                ) = self._hard_admission_select_ranked_prefix_overlimit(
+                    request=request,
+                    lease_ids=lease_ids,
+                    decision_time=decision_time,
+                    get_counterfactual=get_counterfactual,
+                    counterfactual_kwargs=counterfactual_kwargs,
+                    full_counterfactual=counterfactual,
+                    max_extra_leases=int(
+                        params[
+                            "continuum_hard_admission_adaptive_headroom_"
+                            "max_extra_leases"
+                        ]
+                    ),
+                    max_extra_blocks=int(
+                        params[
+                            "continuum_hard_admission_adaptive_headroom_"
+                            "max_extra_blocks"
+                        ]
+                    ),
+                )
+                selected_subset = adaptive_headroom_selected_subset
+                ranked_fallback_selected = True
+                self.continuum_stats["hard_admission_subset_counterfactuals"] += len(
+                    subset_counterfactuals
+                )
             adaptive_headroom_extra_lease_ids = (
                 tuple(
                     sorted(
@@ -3671,6 +3918,8 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 )
             revocation_applied = False
             progress_fallback_applied = False
+            ranked_fallback_applied = False
+            release_overshoot_blocks = 0
             revoked_lease_ids: tuple[str, ...] = ()
             revoked_marginal_reclaimable_blocks = 0
             release_ids: tuple[str, ...] = ()
@@ -3746,6 +3995,11 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 revoked_marginal_reclaimable_blocks = (
                     release.marginal_reclaimable_blocks
                 )
+                release_overshoot_blocks = max(
+                    0,
+                    release.marginal_reclaimable_blocks
+                    - self._hard_admission_required_reclaim_blocks(counterfactual),
+                )
                 self.continuum_stats["hard_admission_action_events"] += 1
                 self.continuum_stats["hard_admission_action_leases"] += len(
                     release.released_lease_ids
@@ -3788,6 +4042,23 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                     self.continuum_stats[contrast_counter] += 1
                 if progress_fallback_applied:
                     self.continuum_stats["hard_admission_progress_fallback_events"] += 1
+                if ranked_fallback_selected:
+                    ranked_fallback_applied = True
+                    self.continuum_stats[
+                        "hard_admission_ranked_fallback_events"
+                    ] += 1
+                    self.continuum_stats[
+                        "hard_admission_ranked_fallback_leases"
+                    ] += len(release.released_lease_ids)
+                    self.continuum_stats[
+                        "hard_admission_ranked_fallback_reclaimed_blocks"
+                    ] += release.marginal_reclaimable_blocks
+                    self.continuum_stats[
+                        "hard_admission_ranked_fallback_evaluations"
+                    ] += ranked_fallback_evaluations
+                    self.continuum_stats[
+                        "hard_admission_ranked_fallback_overshoot_blocks"
+                    ] += release_overshoot_blocks
             probe_duration_ns = time.perf_counter_ns() - probe_started_ns
             self.continuum_stats["hard_admission_probe_duration_ns"] += (
                 probe_duration_ns
@@ -3803,6 +4074,12 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 decision_time=decision_time,
                 selection_scope=(
                     (
+                        f"exact_subsets_up_to_{subset_limit}_then_frozen_v5_"
+                        "ranked_prefix_with_bounded_headroom"
+                    )
+                    if overlimit_policy
+                    == HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
+                    else (
                         f"exact_subsets_up_to_{subset_limit}_with_"
                         "full_release_progress_fallback"
                     )
@@ -3941,8 +4218,13 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 criticality_blind_victim_contrast=(criticality_blind_victim_contrast),
                 counterfactual=counterfactual,
                 revocation_policy=revocation_policy,
+                overlimit_policy=overlimit_policy,
                 revocation_applied=revocation_applied,
                 progress_fallback_applied=progress_fallback_applied,
+                ranked_fallback_applied=ranked_fallback_applied,
+                ranked_fallback_order=ranked_fallback_order,
+                ranked_fallback_evaluations=ranked_fallback_evaluations,
+                release_overshoot_blocks=release_overshoot_blocks,
                 revoked_lease_ids=revoked_lease_ids,
                 revoked_marginal_reclaimable_blocks=(
                     revoked_marginal_reclaimable_blocks
@@ -4117,8 +4399,15 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 "actual_outcome": outcome,
                 "prediction_consistent": prediction_consistent,
                 "revocation_policy": probe.revocation_policy,
+                "overlimit_policy": probe.overlimit_policy,
                 "revocation_applied": probe.revocation_applied,
                 "progress_fallback_applied": (probe.progress_fallback_applied),
+                "ranked_fallback_applied": probe.ranked_fallback_applied,
+                "ranked_fallback_order": probe.ranked_fallback_order,
+                "ranked_fallback_evaluations": (
+                    probe.ranked_fallback_evaluations
+                ),
+                "release_overshoot_blocks": probe.release_overshoot_blocks,
                 "revoked_lease_count": len(probe.revoked_lease_ids),
                 "revoked_marginal_reclaimable_blocks": (
                     probe.revoked_marginal_reclaimable_blocks

@@ -40,6 +40,17 @@ generate_development() {
   mv "$temporary" "$output"
 }
 
+generate_module_matrix() {
+  local module=$1
+  local output=$2
+  local temporary="${output}.tmp"
+  rm -f "$temporary"
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$pythonpath" \
+    "$python" -m "$module" \
+    --matrix-manifest-output "$temporary" >/dev/null
+  mv "$temporary" "$output"
+}
+
 generate_matrix p4aa-three-workflow-prospective-v1 \
   "$output_dir/p4aa_prospective_matrix.json"
 generate_matrix p4ab-heldout-branching-pressure-v1-c512 \
@@ -70,5 +81,14 @@ generate_development p4ad-heldout-four-way-branching-exposure-v1-c480 \
 generate_development p4ad-heldout-four-way-branching-exposure-v1-c512 \
   p4ad_accl_capacity_matched_c512_dev_e4_v1 \
   "$output_dir/p4ad_capacity_matched_c512_e4.json"
+
+generate_module_matrix ml_ttl.deepresearchbench_odr_canary \
+  "$output_dir/deepresearchbench_odr_canary_c512_d1.json"
+generate_module_matrix ml_ttl.deepresearchbench_odr_controller_development \
+  "$output_dir/deepresearchbench_odr_controller_c512_f1.json"
+generate_module_matrix ml_ttl.deepresearchbench_odr_mainline_validation \
+  "$output_dir/deepresearchbench_odr_mainline_validation_c512_d2.json"
+generate_module_matrix ml_ttl.deepresearchbench_odr_formal \
+  "$output_dir/deepresearchbench_odr_formal_c512_h1_v2.json"
 
 echo "portable manifests written to $output_dir"

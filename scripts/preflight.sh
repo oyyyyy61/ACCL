@@ -76,5 +76,12 @@ for committed_manifest in "$repo_root"/ML-TTL/configs/runtime/*.json; do
     exit 1
   fi
 done
+for generated_manifest in "$manifest_dir"/*.json; do
+  committed_manifest="$repo_root/ML-TTL/configs/runtime/$(basename "$generated_manifest")"
+  if [[ ! -f $committed_manifest ]]; then
+    echo "generated runtime manifest is uncommitted: $generated_manifest" >&2
+    exit 1
+  fi
+done
 "$repo_root/scripts/test_mainline.sh"
 echo "ACCL preflight passed"
