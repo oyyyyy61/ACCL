@@ -9,8 +9,26 @@ evidence artifacts.
 The instructions below are the supported path for cloning ACCL onto a new
 single-GPU server and continuing the current Qwen3-8B experiments.
 
+## Current research checkpoint
+
+The repository state is current through the completed 2026-08-10
+DeepResearchBench H1 v2 block. H1 is a valid formal negative boundary for the
+current online policy: ACCL does not improve end-to-end performance over the
+capacity-matched blind or adaptive-Continuum arms at the 24-task, three-wave
+scale. The next research gate is a bounded diagnosis of action frequency and
+release overshoot on an independent development workload. Keep the H1 tasks,
+v5 victim ranking, and historical compact results frozen until that diagnosis
+defines a separately versioned treatment.
+
+A new Codex conversation should read [the ML-TTL mainline guide](ML-TTL/README.md)
+and [the scheduler/runtime guide](offload/README.md) before changing code or
+launching GPU cells. The July 31 handoff remains the conceptual and early
+evidence record; its P4aa execution gate is superseded by the P4ae and H1
+results documented here and in the ML-TTL guide.
+
 ## Table of contents
 
+- [Current research checkpoint](#current-research-checkpoint)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Configuration](#configuration)

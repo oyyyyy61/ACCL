@@ -1,298 +1,205 @@
-# ML-TTL 条件任务属性与 TTL 决策收益实验
+# ML-TTL / ACCL 实验层
 
-这个项目研究一个问题：系统能否识别同名工具中条件 TTL 具有正决策价值的请求，
-选择性启用 ML-TTL，并在信息不足时回退到论文 per-tool ECDF。
+更新时间：2026-08-10
 
-## 目录
+`ML-TTL` 是 ACCL 的 workload、实验编排、结果汇总与证据管理层。目录名保留了项目早期
+“条件任务属性驱动 TTL”阶段的名称；当前主线已经推进到过载、多 workflow 场景下的
+dependency-aware KV-cache lease 与 pressure victim selection。
+
+新服务器的安装、CUDA/vLLM 环境和完整 runner 命令以仓库根目录
+[README](../README.md) 为准。本文档负责解释研究主线、当前实验状态和新 Codex 对话应如何
+接续。
+
+## 1. 当前研究问题
+
+在显存压力导致新请求无法 admission 时，ACCL 需要决定释放哪些 lease。当前机制使用
+workflow 依赖、continuation 状态、critical-path weight、可回收 blocks 和估计重算代价，
+尝试保护未来关键路径，并优先牺牲低价值或未来不会继续使用的缓存。
+
+论文主端点为：
+
+- failure-inclusive mean JCT；
+- P95 JCT；
+- workflow throughput；
+- SLO goodput；
+- timeout、failure、truncation 和 OOM。
+
+资源与机制指标包括 computed tokens、continuation recomputation、compute amplification、
+GPU-equivalent seconds、energy、victim identity、reclaimed blocks 和 admission wait。额外重算
+可以作为保护关键路径的成本；是否形成系统收益由端到端指标和失败率共同判断。
+
+## 2. 代码边界
 
 ```text
 ML-TTL/
-├── src/ml_ttl/              # E0 与 E1 的核心实现
-├── tests/                   # 单元测试和实验不变量测试
-├── experiments/e0a/         # 冻结 probe 的运行入口
-├── experiments/e0b/         # E0b 入口与预注册配置
-├── experiments/e0c/         # 真实本地 search 与选择性门控
-├── experiments/e1/          # SWE-Bench 审计、pilot 与 main 配置
-├── experiments/e1c/         # 单张 4090 的真实 trace 采集入口
-├── docs/e0a/                # E0a 冻结记录
-├── docs/e0b/                # E0b 实验协议
-├── docs/e0c/                # E0c 协议、冻结记录与验证
-├── docs/e1/                 # E1 协议与 canonical trace schema
-├── data/e1/                 # SWE-Bench 实测 raw trace staging
-├── results/e0a/             # 已完成 E0a 结果
-├── results/e0b/             # E0b 每次运行的独立产物目录
-├── results/e0c/             # E0c 真实 search 结果
-├── results/e1/              # E1 审计和预测结果
-└── results/e1c/             # E1c 采集审计、环境和哈希
+├── src/ml_ttl/       workflow、实验协议、summary 和 control middleware
+├── tools/            fresh-server GPU runners 与冻结 MCP 服务
+├── configs/runtime/  从当前源码生成的可移植 runtime manifests
+├── data/e1u/         冻结 arrival trace、任务选择和紧凑 evidence snapshot
+├── results/e1u/      已完成实验的紧凑历史证据
+├── docs/e1/          协议、验证、诊断和 claim boundary
+├── tests/            协议、不变量、汇总和 evidence-integrity 测试
+└── experiments/      E0/E1 早期阶段的历史入口
 ```
 
-E0b 每次运行会生成 `config/`、`raw/`、`summary/`、`report/`、`hashes/`、
-`logs/` 和 `env/`，已有 run ID 不会被覆盖。
+相邻目录的职责：
 
-## 固定对比条件
+| 路径 | 当前职责 |
+|---|---|
+| `../offload/` | ACCL/Continuum scheduler adapter、lease 选择与 action telemetry |
+| `../third_party/vllm/` | 带 hard-lease API 的定制 vLLM 源码快照 |
+| `../third_party/open_deep_research/` | 冻结的 Open Deep Research workflow 源码 |
+| `../datasets/` | DeepResearchBench、AgencyBench 等输入数据 |
+| `../runs/` | 新实验 raw 输出，默认不进入 Git |
 
-- 所有样本使用同一个工具名 `database_query`；
-- 两种方法使用完全相同的训练、验证和测试事件；
-- 两种方法共享同一组候选 TTL；
-- 两种方法共享论文效用：`200 * I(duration <= TTL) - TTL`；
-- 原论文方法只使用该工具的总体耗时 ECDF；
-- ML 使用一棵一层条件生存树，根据观测任务属性选择叶节点 ECDF。
+## 3. 当前证据状态
 
-E0a 使用清晰二元属性完成存在性验证。E0b 固定总体平均耗时，扫描任务属性翻转
-概率、快慢分布均值比、duration CV、训练样本量和命中收益，定位 ML 收益边界。
+| 实验族 | 角色 | 当前结论 |
+|---|---|---|
+| P4aa | 3-arm、3 matched blocks 的系统矩阵 | 在冻结 workload 上支持 throughput 与 SLO-goodput 的限定场景收益；mean/P95 JCT 的区间跨 0 |
+| P4ab | 更强 adaptive Continuum 与 aware/blind 边界 | 未获得稳定端点收益；正式 action 中缺少 victim-identity contrast |
+| P4ad E1-E4 | capacity-matched 选择器分解 | E2 观察到受控 victim tuple 差异；E3/E4 缺少可替代 tuple，只支持组件级结论 |
+| P4ae | 5-arm、25-cell confirmatory matrix | 执行完整；当前 ACCL 对 adaptive Continuum 明显不利，形成正式负向边界 |
+| DRB D1 | DeepResearchBench 集成 canary | 验证压力、action 和 victim telemetry；端点受 workflow/tool drift 混杂 |
+| DRB F1 | ranked-overlimit controller development | 负向开发结果，未进入正式性能主张 |
+| DRB D2 | 修复共同 workflow 协议后的 3-arm development | 单重复点估计中 ACCL 相对 blind/Continuum 改善 JCT，同时展示计算成本转移；无运行间 CI |
+| DRB H1 v2 | 24 个 disjoint tasks、4-arm prospective block | 四个 cell 均有效；ACCL 对 blind/Continuum 未获得端到端优势，是当前 policy 的正式外部有效性负向边界 |
 
-E0c 使用实际本地 `rg` 操作与确定性 corpus，比较 per-tool ECDF、ungated conditional
-TTL、策略级 permutation gate 和 oracle headroom。v2 达到
-`READY_FOR_SEALED_STAGE_A`。随后 s00-s02 Stage-A 已完成：oracle headroom 为 8.519%，
-validation 策略未越过 permutation gate，系统回退 ECDF；绕过门控的 post-hoc test
-候选为 `-29.6296 ms/event`。当前状态为 `HOLD_AND_DIAGNOSE`，暂停后续 shard 采集。
+P4ae 中，ACCL 相对 capacity-matched blind 的 mean JCT 降低 2.77%、SLO goodput 提高
+21.68%，两个 95% CI 均跨 0；相对 adaptive Continuum 的 mean JCT 高 21.15%、throughput
+低 44.74%，不利区间排除 0。D2 的单重复点估计显示 ACCL 相对 blind 的 mean/P95 JCT
+降低 7.93%/9.98%，同时总 computed tokens 增加 4.17%、critical-path recomputation 降低
+10.66%。这些开发点估计没有运行间 CI。
 
-E1 固定使用 SWE-Bench Verified。它先审计本地 trace 的时长来源，再用现有合成
-replay 校准任务静态特征的负对照，最后在服务器实测 inter-request gap 上执行预测
-gate。v2 使用两阶段 program-trajectory permutation、train+validation refit 和
-repo→program hierarchical bootstrap。
+H1 中，ACCL 相对 blind 的 mean JCT 高 14.02%、throughput 低 35.21%；相对 adaptive
+Continuum 的 mean JCT 高 0.25%、throughput 低 15.52%。ACCL 发生 106 次 action、释放
+12,909 blocks，blind 为 83 次和 10,296 blocks。当前下一诊断点是 action frequency 与
+release overshoot，不能继续在已揭盲的 H1 tasks 上调 selector。
 
-## 运行
+完整数值、置信强度和限制见根目录 README 的
+[Provenance and evidence boundary](../README.md#provenance-and-evidence-boundary)，以及
+[DeepResearchBench 结果记录](docs/e1/DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md)。
 
-在当前目录创建独立环境：
+H1 只有一个 repeat block。summary 中退化到点估计的 bootstrap 分位数不代表运行间
+95% CI。H1 的 token telemetry 也存在 terminal-request 缺失，因此 token 差异只能作描述性
+观测。
+
+DeepResearchBench query 来自仓库中固定版本的真实公开输入。H1 使用的 96 张 evidence card
+是本地编写并冻结的 systems fixture，所以该实验只支持系统服务行为结论，不支持官方 RACE、
+FACT、答案质量或完整 benchmark 分数声明。
+
+## 4. 证据文件的用途
+
+三类文件需要分开使用：
+
+1. `configs/runtime/*.json` 描述当前 checkout 的源码和可执行矩阵。新实验必须使用这里的
+   manifest。
+2. `results/e1u/*.json` 保存历史正式结果、失败诊断和原始 provenance。不要覆盖或重新格式化。
+3. `runs/<matrix>/` 保存新执行的 cell、日志、请求级 telemetry 和 summary。该目录默认被
+   Git 忽略。
+
+Git 中包含继续实验所需的源码、测试、冻结 workload、portable manifests 和 compact
+summaries。多 GB raw traces、模型权重、虚拟环境、编译扩展和旧 GPU 日志没有打包。缺少旧
+raw 数据会限制逐请求复盘和历史 summary 的重新聚合，不影响从头运行新矩阵。
+
+## 5. 新服务器初始化
+
+从仓库根目录执行：
 
 ```bash
-uv venv --python 3.12
+cp .env.example .env
+# 在 .env 中设置 ACCL_MODEL_PATH
+set -a
+source .env
+set +a
+
+./scripts/setup.sh
+./scripts/test_mainline.sh
+./scripts/preflight.sh
 ```
 
-运行全部单元测试：
+`test_mainline.sh` 是无空闲 GPU 时也可运行的 source/conformance gate。当前提交的干净克隆
+应通过 201 项聚焦测试，并重新验证 formal evidence snapshot。`preflight.sh` 额外检查 GPU、
+Qwen3-8B、Torch/CUDA、定制 vLLM extension、hard-lease API 和全部 runtime manifest。
+
+模型权重仍需单独准备。冻结环境使用 Qwen3-8B、单张 24 GB RTX 4090、Python 3.12、
+PyTorch `2.11.0+cu130` 和 CUDA runtime `13.0`。换用其他 GPU、CUDA、模型版本、KV 容量或
+输出上限会形成新的实验配置。
+
+## 6. 当前 runner
+
+下列命令用于复现已完成矩阵或执行明确批准的新重复。H1 已经完成，直接重跑 H1 不属于当前
+默认研究动作。每个 runner 都从仓库根目录启动 fresh vLLM server，并将新结果写入
+`runs/`：
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+# 论文主矩阵与强基线边界
+./ML-TTL/tools/p4aa_run_prospective_matrix_20260806.sh
+./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh established
+./ML-TTL/tools/p4ae_run_five_arm_matrix_20260809.sh
+
+# capacity-matched 组件诊断
+./ML-TTL/tools/p4ad_run_four_way_capacity_matched_c512_e4_20260809.sh
+
+# DeepResearchBench 开发链与正式外部有效性 block
+./ML-TTL/tools/deepresearchbench_run_three_arm_canary_20260810.sh
+./ML-TTL/tools/deepresearchbench_run_ranked_fallback_development_20260810.sh
+./ML-TTL/tools/deepresearchbench_run_mainline_validation_20260810.sh
+./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh
 ```
 
-复现冻结的 E0a：
+所有正式矩阵支持按 cell 区间恢复。示例：
 
 ```bash
-.venv/bin/python experiments/e0a/run.py \
-  --output results/e0a/ttl_ml_value_probe_reproduced.json
+./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh 1 2
+./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh 3 4
 ```
 
-运行 E0b smoke：
+同一矩阵的非重叠分段使用同一个 output root。独立重复需要设置新的 `P4*_OUTPUT_ROOT`、
+`DRB_CANARY_OUTPUT_ROOT` 或 `DRB_FORMAL_OUTPUT_ROOT`。不要让两个 runner 共享同一 GPU、
+vLLM 端口或 MCP 端口。
 
-```bash
-.venv/bin/python experiments/e0b/run.py \
-  --config experiments/e0b/configs/smoke.json \
-  --output-root results/e0b
-```
+详细 cell 数、output variables、summary 命令和故障处理见根目录
+[Usage](../README.md#usage)。
 
-运行 E0b 正式实验：
+## 7. 修改实验前的约束
 
-```bash
-.venv/bin/python experiments/e0b/run.py \
-  --config experiments/e0b/configs/main.json \
-  --output-root results/e0b
-```
+- workload progress 不能依赖某个策略专属的 probe；policy telemetry 只做旁路观测。
+- selector、controller、workload、deadline、output cap 和 capacity 中任一项改变后，都要生成
+  新 manifest 和新实验 ID。
+- H1 formal tasks 已经揭盲，后续调参不能继续把 H1 当作 holdout。
+- 单重复点估计不能写成运行间置信区间。
+- computed tokens 是成本和机制指标；端到端收益仍由 JCT、throughput、goodput 与失败状态判断。
+- development、canary、formal result 和失败诊断必须在 summary 中保留各自角色。
+- 对结果没有影响的兼容性问题不应触发无限 retry；需要记录影响范围并继续既定 gate。
 
-复现 E0c smoke：
+## 8. 新 Codex 对话如何接续
 
-```bash
-.venv/bin/python experiments/e0c/run.py \
-  --config experiments/e0c/configs/smoke.json \
-  --output-root results/e0c
-```
+聊天历史不会随 `git clone` 自动迁移。新 Codex 可以依靠仓库内的源码、提交历史、README、
+协议和 compact evidence 重建当前状态。建议在新对话中按以下顺序执行：
 
-E0c v1 失败诊断和 v2 修订均保留。复现已冻结的独立 corpus v2：
+1. 阅读根目录 [README](../README.md) 和本文档。
+2. 阅读 [ACCL_RESEARCH_HANDOFF_20260731.md](docs/e1/ACCL_RESEARCH_HANDOFF_20260731.md)，
+   将它作为早期主线和证据边界；再用 2026-08-09/10 的结果文档补齐后续状态。
+3. 阅读 [P4AA/P4AB paper results](docs/e1/P4AA_P4AB_PAPER_RESULTS_20260809.md)、
+   [P4ad diagnosis](docs/e1/P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md) 和
+   [DeepResearchBench results](docs/e1/DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md)。
+4. 执行 `git status --short --branch`、`git log --oneline -5` 和
+   `./scripts/test_mainline.sh`。
+5. 有可用 GPU 后执行 `./scripts/preflight.sh`，随后只运行预先选定的 bounded matrix。
 
-```bash
-.venv/bin/python experiments/e0c/run.py \
-  --config experiments/e0c/configs/main_v2.json \
-  --output-root results/e0c
-```
+旧 handoff 中的 `Current Execution Gate` 和“下一 gate”记录停留在 P4aa checkpoint。P4ae
+与 H1 已经推进并覆盖这部分状态；理论术语与早期证据仍以 handoff 为准，当前执行决策以本文
+和 2026-08-09/10 结果记录为准。
 
-运行 E1 数据源审计：
+当前科学状态可以概括为：ACCL 的 hard-lease/action 机制、压力释放和 criticality 选择路径已经
+具备可审计实现；限定 workload 存在正向系统结果；P4ae 和 H1 显示当前在线 policy 尚未在更强
+基线与更广任务集上稳定转化为端到端收益。下一轮工作需要先解释 D2 到 H1 的扩展差距，再在
+独立 development workload 上形成有预算上限的修改，最后使用新的 prospective tasks 验证。
 
-```bash
-.venv/bin/python experiments/e1/audit.py \
-  --config experiments/e1/configs/audit.json \
-  --output-root results/e1
-```
+## 9. 历史阶段
 
-运行 SWE-Bench replay 负对照：
-
-```bash
-.venv/bin/python experiments/e1/run.py \
-  --config experiments/e1/configs/replay_pilot_v2.json \
-  --output-root results/e1
-```
-
-`replay_pilot.json` 和对应结果保留为冻结的 v1 失败诊断，不再作为默认入口。
-
-运行 E1c 单任务只读预检：
-
-```bash
-.venv/bin/python experiments/e1c/collect.py
-```
-
-预检通过后，显式采集一条真实 SWE-Bench trace：
-
-```bash
-.venv/bin/python experiments/e1c/collect.py --execute
-```
-
-默认配置锁定单张 RTX 4090、1 worker、1 个任务、6 个 agent step 和硬超时。
-原始 canary 的最终引用为
-`e1c_20260728_canary_qwen3_8b_single_4090_step10_reaudit_v4`。pilot b0 v2 因
-10/82 个 length/no-action responses 和 1 个 context failure 保持冻结失败；其中的
-63 个 reuse gaps 不进入后续 promotion 或 v3 数据。
-
-DGP v3 repair canary 已以 5 tasks、5 repos、50 valid actions、45 reuse gaps、0 invalid
-actions、0 nonempty thinking 和 0 context failures 通过。默认 pilot 入口已经切换到三
-个 v3 block，依次执行只读预检：
-
-```bash
-.venv/bin/python experiments/e1c/collect.py \
-  --config experiments/e1c/configs/pilot_b0_single_4090_v3.json
-
-.venv/bin/python experiments/e1c/collect.py \
-  --config experiments/e1c/configs/pilot_b1_single_4090_v3.json
-
-.venv/bin/python experiments/e1c/collect.py \
-  --config experiments/e1c/configs/pilot_b2_single_4090_v3.json
-```
-
-每个 block 预检得到 `passed=true` 后，对相同命令增加 `--execute`。前一 block 的
-stage gate 和 manifest hash 全部通过后才能进入下一 block。README 不提供一键全量
-采集命令；canary、pilot 与 main 按独立 run ID 和可恢复 block 冻结。v3 使用
-`/no_think` 和 2k observation cap，它会改变后续动作分布，因此 v2/v3 trace 禁止
-合并。详细协议见
-[E1C_COLLECTION.md](docs/e1/E1C_COLLECTION.md)。
-
-以下旧 E1 main 入口保留用于历史复现。当前 Stage-A 为 `HOLD_AND_DIAGNOSE`，不要继续
-用它启动确认性分析或后续 shard：
-
-```bash
-.venv/bin/python experiments/e1/run.py \
-  --config experiments/e1/configs/main.json \
-    --output-root results/e1
-```
-
-复现已冻结的 s00-s02 选择性 Stage-A：
-
-```bash
-PYTHONPATH=src .venv/bin/python experiments/e1/stage_a.py \
-  --config experiments/e1/configs/selective_stage_a_main_s00_s02_v1.json
-```
-
-冻结记录见 [SELECTIVE_STAGE_A_FREEZE.md](docs/e1/SELECTIVE_STAGE_A_FREEZE.md)，
-统计解释与停止决策见
-[SELECTIVE_STAGE_A_VALIDATION.md](docs/e1/SELECTIVE_STAGE_A_VALIDATION.md)。该分析只读
-既有 trace，不依赖 Docker、GPU 或已清理的镜像。
-
-E0/E1 离线脚本只使用 Python 标准库。E1c 另外依赖 Docker、Continuum vLLM、
-mini-swe-agent、本地模型和 NVIDIA GPU。
-
-Stage-A 诊断后的第一项本地 GPU 标定为 E1d。它不依赖 Docker，成对测量 Qwen3-8B
-continuation prefix 的冷重算与 GPU cache 命中 TTFT。先执行只读预检：
-
-```bash
-/home/data/25_oyzx/continuum/continuum/bin/python \
-  experiments/e1d/calibrate.py \
-  --config experiments/e1d/configs/smoke_single_4090.json
-```
-
-预检通过后增加 `--execute` 运行 GPU smoke。协议和 claim boundary 见
-[E1D_BENEFIT_CALIBRATION_PROTOCOL.md](docs/e1/E1D_BENEFIT_CALIBRATION_PROTOCOL.md)。
-smoke 与冻结开发曲线均已通过；开发 run 的 48/48 配对为正，128--4096-token prefix
-节省中位数为 5.18--398.83 ms。统计解释见
-[E1D_BENEFIT_CALIBRATION_VALIDATION.md](docs/e1/E1D_BENEFIT_CALIBRATION_VALIDATION.md)。
-
-E1e 使用 256-block 人工容量和 LRU residency-priority proxy 标定容量机会成本。机制
-smoke 已通过：低压下无旁路损失，边界压力下 1024-token target benefit 为 90.83 ms、
-victim cost 为 91.28 ms，过载下两者均被驱逐。协议与限制见
-[E1E_CAPACITY_COST_VALIDATION.md](docs/e1/E1E_CAPACITY_COST_VALIDATION.md)。
-物理 TTL pin 实现位于 `/home/data/25_oyzx/Agentrix/vllm`；E1e smoke 使用的
-`/home/data/25_oyzx/continuum/vllm-continuum` 只承担 LRU proxy 测量。
-
-E1f 已在正确的 current-vLLM 工作树上完成物理 TTL 价值选择 smoke。保护 high-value
-continuation 后，概率异质场景的期望 TTFT 相对 LRU 降低 51.76 ms，概率与重算收益
-排序冲突场景降低 39.09 ms；TTL 注册、protected-candidate skip、reuse 和零 forced
-eviction 均由 block-pool telemetry 验证。结果与下一门控见
-[E1F_PHYSICAL_TTL_VALUE_VALIDATION.md](docs/e1/E1F_PHYSICAL_TTL_VALUE_VALIDATION.md)。
-
-E1g 使用 135 个受控三 Agent 本地 search workflow 验证决策时属性的信息价值。条件
-模型相对 workflow hierarchical ECDF 的 Brier 降低 63.85%，utility 增加 4.06 ms/event
-（95% CI `[1.61, 6.41]`），5/5 folds 为正，shuffle p=0.01。相对 probability-only
-仅增加 0.18 ms/event，因此下一 holdout 会单独强化并门控 value-conflict 子集。完整
-解释见 [E1G_FEATURE_VALUE_WORKFLOW_VALIDATION.md](docs/e1/E1G_FEATURE_VALUE_WORKFLOW_VALIDATION.md)。
-
-E1h 冻结 holdout 已在新语料和 162 个结果驱动三 Agent workflow 上通过全部 13 项门控。
-conditional Brier 相对 workflow hierarchical 降低 22.71%；conditional-value 相对
-probability-only 增加 7.71 ms/event（95% CI `[5.45, 10.23]`），crossed value-conflict
-子集增加 8.10 ms/event，shuffle p=0.01。相对 `per-tool ECDF + object value` 的事后
-增益仅 0.62 ms/event，CI 跨零，因此下一物理 A/B 会将该强基线设为首要比较。完整解释
-见 [E1H_WORKFLOW_HOLDOUT_VALIDATION.md](docs/e1/E1H_WORKFLOW_HOLDOUT_VALIDATION.md)。
-
-E1i-0 已在 current-vLLM、Qwen3-8B 和单张 RTX 4090 上完成 18 个三 Agent 物理 TTL
-workflow trials，14 项机制门控全部通过。两项 value policy 的 selected continuation
-命中率均为 100%，forced/expired blocks 为 0；conditional 相对 per-tool value 少注册
-12.5% blocks、少重算 27.9% continuation tokens。模板经过机制覆盖选择，性能数值仅作
-下一低成本 pilot 的 headroom。验证见
-[E1I_PHYSICAL_WORKFLOW_CANARY_VALIDATION.md](docs/e1/E1I_PHYSICAL_WORKFLOW_CANARY_VALIDATION.md)。
-
-E1i-1 已完成 9 个分层模板、3 项策略、2 个反向重复，共 54 个真实 TTL 物理 trials。
-v2 的全部完整性门通过；conditional 相对 per-tool value 的 mean JCT 增益为
-`-4.39 ms`（`-0.50%`），90% CI 为 `[-1.61%, 0.17%]`，同时多重算 992 tokens，
-因此停止扩大 conditional confirmatory A/B。Per-tool value 相对 LRU 有 `7.40 ms`
-（`0.78%`）探索性 mean JCT 改善。36/36 个 selected continuation 在 TTL 内到达，
-GPU queue wait 中位数仍为 283--331 ms，暴露 arrival 后 lease handoff 缺口。验证与
-下一 E1j 门控见
-[E1I_LOW_COST_PHYSICAL_PILOT_VALIDATION.md](docs/e1/E1I_LOW_COST_PHYSICAL_PILOT_VALIDATION.md)。
-
-E1j 已修正并验证 arrival-to-admission lease handoff。v1 因自然缓存保留 2032/2048
-tokens，只增加 16 cached tokens，被保留为压力不足诊断；v2 使用顺序可驱逐压力完成
-8 个物理 trials，9 项机制门全部通过。对 5 ms 到达、20 ms TTL 且排队约 296 ms 的
-continuation，arrival claim 增加 1040 cached tokens、减少 1040 computed tokens，median
-JCT 降低 89.15 ms；35 ms late 请求保持 zero-claim。该结果允许进入 per-tool value 的
-workflow A/B，conditional action error 继续单独门控。完整解释见
-[E1J_ARRIVAL_CLAIM_VALIDATION.md](docs/e1/E1J_ARRIVAL_CLAIM_VALIDATION.md)。
-
-E1j-1 已在 9 个冻结 workflow 上完成 36 个 per-tool value 物理 A/B trials。首轮 v1
-发现并发 pressure 造成硬容量溢出，保留为失败诊断；v2 使用单序列顺序可驱逐压力，
-12 项完整性门和 4 项性能门全部通过。Arrival claim 相对 current expiry 的 mean JCT
-降低 55.60 ms（平均相对改善 6.21%，workflow-cluster 90% CI `[2.73%, 9.96%]`），
-重算减少 11184 tokens，832 个 claimed blocks 全部 release，forced eviction 为 0。
-状态推进到 conditional action-reliability gate。验证见
-[E1J_WORKFLOW_AB_VALIDATION.md](docs/e1/E1J_WORKFLOW_AB_VALIDATION.md)。
-
-E1k 已完成 conditional action-reliability gate 的开发选择与冻结 holdout。E1k-0 从
-E1g out-of-fold development 选择 1.0 ms advantage threshold，但开发集没有 harmful
-conflicts。E1k-1 在 162 个 E1h workflow 上触发 0 次 fallback，未捕获
-`workflow-0067`，harmful-conflict recall 为 0%；gated 相对 per-tool gain 为
-0.616 ms/event，95% CI `[-1.864, 2.932]`。状态为
-`HOLD_OR_REDESIGN_CONDITIONAL_GATE`，暂停物理三臂 A/B。验证见
-[E1K_CONDITIONAL_RELIABILITY_VALIDATION.md](docs/e1/E1K_CONDITIONAL_RELIABILITY_VALIDATION.md)。
-
-## 判定
-
-主指标为测试事件上的配对平均收益差：
-
-```text
-ML gain = mean(ML utility - ECDF utility)
-```
-
-实验的预设通过门槛包括：
-
-- ML 收益差 95% 置信区间下界大于 10 ms/event；
-- 相对条件 oracle 的 regret 至少降低 25%；
-- Brier score 至少降低 10%；
-- 至少 90% seeds 取得正收益并学出“小任务正 TTL、大任务零 TTL”；
-- 属性打乱对照的绝对收益小于 2 ms/event，且置信区间包含 0。
-
-通过只说明“任务属性包含可利用信息时，ML 存在离线决策收益空间”。真实 trace
-收益、KV 驻留收益和端到端 JCT 仍需后续实验验证。
-
-E0a 结果见
-[ML_TTL_PROBE_REPORT_20260728.md](results/e0a/ML_TTL_PROBE_REPORT_20260728.md)，
-冻结哈希见 [E0A_FREEZE.md](docs/e0a/E0A_FREEZE.md)。
-
-完整研究问题、数学抽象与分层实验计划见
-[RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md)。E0b 的预注册设计见
-[PROTOCOL.md](docs/e0b/PROTOCOL.md)。E1 的数据、模型和停止规则见
-[E1 PROTOCOL.md](docs/e1/PROTOCOL.md)，v1 问题与 v2 复测解释见
-[V2_EVALUATION.md](docs/e1/V2_EVALUATION.md)。
+E0a-E1u 以及 P0-P4 的协议和验证文件继续保留在 `experiments/`、`docs/` 和 `results/`
+中，用于追踪机制如何演化。它们的旧环境命令和阶段性结论不再作为新服务器默认入口。
+当前可执行入口、依赖和 claim boundary 以根 README、本文档和 portable runtime manifests
+为准。
