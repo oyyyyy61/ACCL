@@ -46,6 +46,8 @@ generate_matrix p4ab-heldout-branching-pressure-v1-c512 \
   "$output_dir/p4ab_branching_pressure_established_matrix.json"
 generate_matrix p4ab-heldout-branching-pressure-v1-c480 \
   "$output_dir/p4ab_branching_pressure_tight_matrix.json"
+generate_matrix p4ae-heldout-six-workflow-five-arm-v1-c512 \
+  "$output_dir/p4ae_five_arm_matrix.json"
 
 generate_development p4z-two-workflow-v4 \
   p4z_accl_continuum_c512_dev_d1_v1 \

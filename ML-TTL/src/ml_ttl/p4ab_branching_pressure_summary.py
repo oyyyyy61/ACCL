@@ -172,17 +172,21 @@ def _infer_one_arm(
 
 def _arm_role_contract(manifest: Mapping[str, Any]) -> dict[str, str]:
     arm_keys = _all_arm_keys(manifest)
-    if len(arm_keys) != 4:
-        raise ValueError("P4ab requires exactly four arm keys")
 
     explicit = manifest.get("arm_roles")
     if explicit is not None:
         role_map = _mapping(explicit, "arm_roles")
         roles = {
-            role: _nonempty_string(role_map.get(role), f"arm_roles.{role}")
-            for role in ARM_ROLES
+            _nonempty_string(role, "arm role"): _nonempty_string(
+                arm, f"arm_roles.{role}"
+            )
+            for role, arm in role_map.items()
         }
+        if len(roles) < 2 or "aware" not in roles:
+            raise ValueError("explicit arm_roles requires aware and comparator roles")
     else:
+        if len(arm_keys) != 4:
+            raise ValueError("legacy P4ab requires exactly four arm keys")
         candidate_raw = manifest.get("candidate_arm_key")
         aware = (
             _nonempty_string(candidate_raw, "candidate_arm_key")
@@ -223,10 +227,10 @@ def _arm_role_contract(manifest: Mapping[str, Any]) -> dict[str, str]:
                 required_fragments=("continuum",),
             ),
         }
-    if set(roles) != set(ARM_ROLES):
-        raise ValueError(f"arm_roles must contain exactly {list(ARM_ROLES)}")
     if set(roles.values()) != arm_keys:
-        raise ValueError("arm role values must match the four manifest arm keys")
+        raise ValueError("arm role values must match the manifest arm keys")
+    if len(set(roles.values())) != len(roles):
+        raise ValueError("arm role values must be unique")
     return roles
 
 
@@ -256,8 +260,10 @@ def _matrix_cells(
         position = _nonnegative_int(
             cell.get("arm_position"), f"cells[{index}].arm_position"
         )
-        if position not in {1, 2, 3, 4}:
-            raise ValueError(f"cells[{index}].arm_position must be in [1, 4]")
+        if position not in set(range(1, len(_all_arm_keys(manifest)) + 1)):
+            raise ValueError(
+                f"cells[{index}].arm_position exceeds the manifest arm count"
+            )
         key = (block_id, arm_key)
         if key in expected:
             raise ValueError(f"duplicate matrix cell: {key}")
@@ -269,18 +275,16 @@ def _matrix_cells(
 
     roles = _arm_role_contract(manifest)
     expected_arms = set(roles.values())
-    if len(block_ids) != 4:
-        raise ValueError("P4ab requires exactly four matched repeat blocks")
     for block_id, arms in block_arms.items():
         if arms != expected_arms:
             raise ValueError(
                 f"repeat block {block_id} must contain exactly {sorted(expected_arms)}"
             )
     planned = manifest.get("planned_repeat_count")
-    if planned is not None and _nonnegative_int(planned, "planned_repeat_count") != len(
-        block_ids
-    ):
-        raise ValueError("planned_repeat_count does not match matrix cells")
+    if planned is not None:
+        planned_count = _nonnegative_int(planned, "planned_repeat_count")
+        if planned_count == 0 or planned_count != len(block_ids):
+            raise ValueError("planned_repeat_count does not match matrix cells")
     return matrix_id, block_ids, expected, roles
 
 
@@ -1276,6 +1280,24 @@ def _descriptive_result(
     return value, {"available": True, "unavailable_reason": None, "metric": label}
 
 
+def _gpu_sample_path_for_cell(
+    gpu_log_root: Path,
+    expected: Mapping[str, Any],
+) -> Path:
+    """Resolve legacy mode-named and newer arm-key-named GPU sample logs."""
+
+    mode_path = _gpu_sample_path(gpu_log_root, expected)
+    if mode_path.is_file():
+        return mode_path
+    arm_key = str(expected.get("arm_key") or "")
+    if not arm_key or arm_key == expected.get("mode"):
+        return mode_path
+    return gpu_log_root / (
+        f"{expected['repeat_block_id']}_p{expected['arm_position']}_"
+        f"{arm_key}_gpu_samples.csv"
+    )
+
+
 def _descriptive_cell_metrics(
     *,
     results_root: Path,
@@ -1329,7 +1351,7 @@ def _descriptive_cell_metrics(
                 else task_coverage["unavailable_reason"]
             ),
         }
-    gpu_path = _gpu_sample_path(results_root / "server_logs", expected)
+    gpu_path = _gpu_sample_path_for_cell(results_root / "server_logs", expected)
     if gpu_path.is_file():
         gpu, gpu_coverage = _descriptive_result(
             "gpu",
@@ -1565,6 +1587,24 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
     matrix_manifest_path = matrix_manifest_path.resolve()
     manifest = _load_json(matrix_manifest_path)
     matrix_id, block_ids, expected_cells, roles = _matrix_cells(manifest)
+    raw_role_order = manifest.get("arm_role_order")
+    role_order = (
+        tuple(
+            _nonempty_string(role, f"arm_role_order[{index}]")
+            for index, role in enumerate(
+                _sequence(raw_role_order, "arm_role_order")
+            )
+        )
+        if raw_role_order is not None
+        else ("aware", *(role for role in roles if role != "aware"))
+    )
+    if (
+        not role_order
+        or role_order[0] != "aware"
+        or len(role_order) != len(set(role_order))
+        or set(role_order) != set(roles)
+    ):
+        raise ValueError("arm_role_order must list every role once with aware first")
     cell_dirs, incomplete_attempts = discover_complete_cells(results_root, manifest)
     slo_jct_ms = _finite_number(manifest.get("slo_jct_ms"), "slo_jct_ms")
     draws = _nonnegative_int(manifest.get("bootstrap_draws"), "bootstrap_draws")
@@ -1684,7 +1724,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
     arm_summaries: dict[str, Any] = {}
     bootstrap_rows: dict[str, list[dict[str, Any]]] = {}
     reclaimed_rows: dict[str, list[dict[str, Any]]] = {}
-    for role in ARM_ROLES:
+    for role in role_order:
         arm_key = roles[role]
         ordered = [cell_data[(block_id, arm_key)] for block_id in block_ids]
         pooled_requests = _namespace_request_ids(
@@ -1760,7 +1800,7 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
 
     aware_arm = roles["aware"]
     comparisons: dict[str, Any] = {}
-    for role in ARM_ROLES[1:]:
+    for role in role_order[1:]:
         comparator = roles[role]
         paired = paired_cluster_bootstrap(
             bootstrap_rows[aware_arm],
@@ -1794,14 +1834,28 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
             ),
         }
 
+    treatment_role = str(
+        manifest.get("criticality_treatment_role")
+        or (
+            "criticality_blind"
+            if "criticality_blind" in roles
+            else "capacity_matched_blind"
+            if "capacity_matched_blind" in roles
+            else role_order[1]
+        )
+    )
+    if treatment_role not in roles or treatment_role == "aware":
+        raise ValueError("criticality_treatment_role must name a comparator arm")
+    treatment_arm = roles[treatment_role]
     return {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": str(manifest.get("summary_schema_version") or SCHEMA_VERSION),
         "matrix_id": matrix_id,
         "matrix_manifest": str(matrix_manifest_path),
         "matrix_manifest_sha256": _sha256(matrix_manifest_path),
         "results_root": str(results_root),
         "repeat_block_ids": block_ids,
         "arm_roles": roles,
+        "arm_role_order": list(role_order),
         "slo_jct_ms": slo_jct_ms,
         "bootstrap": {"draws": draws, "seed": seed},
         "failure_inclusive": True,
@@ -1834,14 +1888,15 @@ def aggregate_matrix(results_root: Path, matrix_manifest_path: Path) -> dict[str
         "comparisons": comparisons,
         "criticality_treatment_evidence": {
             "aware_arm_key": roles["aware"],
-            "criticality_blind_arm_key": roles["criticality_blind"],
+            "treatment_role": treatment_role,
+            "criticality_blind_arm_key": treatment_arm,
             "endpoint_comparison_key": (
-                f"{roles['aware']}_vs_{roles['criticality_blind']}"
+                f"{roles['aware']}_vs_{treatment_arm}"
             ),
             "aware_action_contrast": arm_summaries[roles["aware"]][
                 "action_level_criticality_contrast"
             ],
-            "blind_action_contrast": arm_summaries[roles["criticality_blind"]][
+            "blind_action_contrast": arm_summaries[treatment_arm][
                 "action_level_criticality_contrast"
             ],
             "exposure_is_diagnostic_only": True,

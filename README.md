@@ -154,7 +154,14 @@ The common settings are defined in `.env.example`:
 
 Current P4 runners have their own output variables, including
 `P4AA_OUTPUT_ROOT`, `P4AB_OUTPUT_ROOT`, `P4AC_OUTPUT_ROOT`,
-`P4AD_OUTPUT_ROOT`, and `P4Z_OUTPUT_ROOT`. Their defaults are under `runs/`.
+`P4AD_OUTPUT_ROOT`, `P4AE_OUTPUT_ROOT`, and `P4Z_OUTPUT_ROOT`. Their defaults
+are under `runs/`.
+
+The pinned DeepResearch Bench `query.jsonl` is included at
+`datasets/deepresearchbench/query.jsonl`. Set
+`ACCL_DEEPRESEARCHBENCH_QUERY_PATH` only when validating another byte-identical
+copy; the loader rejects a source whose SHA-256 differs from the frozen
+selection manifest.
 
 The packaged and validated stack is cu130. A different CUDA/PyTorch stack must
 provide a matching constraints file and set the backend, CUDA version, wheel
@@ -180,8 +187,8 @@ Run the CPU/source gate after installation:
 ./scripts/test_mainline.sh
 ```
 
-The packaging environment passes 150 focused P4aa-P4ad/P4z tests. This gate is
-useful on a host without a free GPU.
+The packaging environment passes 170 focused P4aa-P4ae/P4z and
+DeepResearchBench tests. This gate is useful on a host without a free GPU.
 
 Before any GPU experiment, load `.env` and run the complete preflight:
 
@@ -265,7 +272,9 @@ each experiment runner manages its own fresh server.
 Run one matrix at a time on an otherwise idle GPU. Each runner starts the frozen
 MCP service, starts a fresh customized vLLM server for every cell, waits for
 health, executes the workload, records telemetry, stops the server, and checks
-that GPU memory returns below 1024 MiB.
+that GPU memory returns to its fresh-server range. P4ae permits at most 512 MiB
+above the measured idle baseline; the earlier runners require less than
+1024 MiB.
 
 The paper-facing system matrix is P4aa:
 
@@ -280,6 +289,21 @@ KV blocks and `tight` uses 480:
 ./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh established
 ./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh tight
 ```
+
+The latest five-arm confirmatory matrix is P4ae. It runs 25 fresh-server cells
+covering five cyclic orders and six workflows per cell:
+
+```bash
+./ML-TTL/tools/p4ae_run_five_arm_matrix_20260809.sh
+```
+
+Its arms are ACCL online criticality, static-DAG `1/4` criticality, a
+capacity-matched criticality-blind control, the internal paper-derived adaptive
+Continuum reproduction, and a matched leases-off control. The leases-off arm
+uses the same instrumented scheduler and middleware while disabling retention
+and priority controls; it is not stock upstream vLLM. Historical arm keys retain
+the `c768` suffix, while the frozen P4ae manifest and server launch use 512 KV
+blocks.
 
 The current packaged capacity-matched branching runner is reverse-order P4ad
 E4 at c512:
@@ -298,6 +322,7 @@ Available runner interfaces are:
 |---|---|---:|---|
 | P4aa | `p4aa_run_prospective_matrix_20260806.sh [start-cell [end-cell]]` | 9 | ACCL, Fixed, and Continuum-topology system matrix |
 | P4ab | `p4ab_run_branching_pressure_matrix_20260807.sh {established\|tight} [start-cell [end-cell]]` | 16 | Four-arm stronger-baseline boundary matrix |
+| P4ae | `p4ae_run_five_arm_matrix_20260809.sh [start-cell [end-cell]]` | 25 | Five-arm criticality and retention confirmatory matrix |
 | P4ac C2 | `p4ac_run_capacity_matched_canary_20260809.sh [start-cell [end-cell]]` | 2 | Capacity-matching development canary |
 | P4ad E1 | `p4ad_run_capacity_matched_canary_20260809.sh [start-cell [end-cell]]` | 2 | Four-way branching exposure |
 | P4ad E2 | `p4ad_run_four_way_capacity_matched_e2_20260809.sh [start-cell [end-cell]]` | 2 | Exposure-qualified repeat |
@@ -324,6 +349,13 @@ P4ab accepts a closed interval from 1 to 16:
 
 ```bash
 ./ML-TTL/tools/p4ab_run_branching_pressure_matrix_20260807.sh established 1 4
+```
+
+P4ae accepts a closed interval from 1 to 25:
+
+```bash
+./ML-TTL/tools/p4ae_run_five_arm_matrix_20260809.sh 1 5
+./ML-TTL/tools/p4ae_run_five_arm_matrix_20260809.sh 6 25
 ```
 
 Use the same output root for non-overlapping segments of one matrix. Every run
@@ -360,6 +392,17 @@ PYTHONPATH=ML-TTL/src:. .venv/bin/python \
   --results-root runs/p4ab_branching_pressure_established \
   --matrix-manifest ML-TTL/configs/runtime/p4ab_branching_pressure_established_matrix.json \
   --output runs/p4ab_branching_pressure_established/summary.json
+```
+
+A complete P4ae run also writes `summary.json` automatically. After segmented
+runs, aggregate all 25 cells with:
+
+```bash
+PYTHONPATH=ML-TTL/src:. .venv/bin/python \
+  -m ml_ttl.p4ae_five_arm_summary \
+  --results-root runs/p4ae_five_arm_c512 \
+  --matrix-manifest ML-TTL/configs/runtime/p4ae_five_arm_matrix.json \
+  --output runs/p4ae_five_arm_c512/summary.json
 ```
 
 P4ac and P4ad preserve their two raw cells and require explicit aggregation.
@@ -428,6 +471,12 @@ Multi-gigabyte raw traces, old server logs, virtual environments, compiled
 extensions, model weights, and scheduler snapshots from earlier machines are
 excluded from Git.
 
+The historical P4ae final manifest retains the original machine paths and
+source hashes because it is part of the recorded evidence. Fresh clones run
+against `ML-TTL/configs/runtime/p4ae_five_arm_matrix.json`, which is generated
+from the clone-local sources. Do not substitute the historical manifest as a
+runtime manifest.
+
 ## Troubleshooting
 
 ### Model preflight fails
@@ -488,7 +537,7 @@ ACCL/
 ├── third_party/vllm/             customized source-only vLLM snapshot
 ├── third_party/open_deep_research/
 │                                  ODR source at frozen commit d337ae32...
-├── datasets/                     compact Agentrix/SWE-Bench reference inputs
+├── datasets/                     benchmark inputs, including DeepResearch Bench queries
 ├── scripts/                      setup, validation, and manifest generation
 ├── pyproject.toml                CPU/ODR dependency definition
 └── uv.lock                       locked CPU/ODR dependency graph
@@ -514,6 +563,19 @@ The current evidence boundary is:
   alternative tuple inside the frozen matching contract. P4ad currently
   supports a bounded component claim, with no stable criticality-attributed
   endpoint claim.
+- P4ae completed all 25 cells with 30 submitted workflows per arm. ACCL online
+  versus the
+  capacity-matched blind arm improved mean JCT by 2.77% and SLO goodput by
+  21.68%, with both 95% confidence intervals crossing zero. Against the
+  adaptive Continuum reproduction, ACCL mean JCT was 21.15% higher and
+  throughput was 44.74% lower, with both intervals excluding zero in the
+  unfavorable direction. P95 was heavily saturated at the 120 s deadline;
+  computed-token telemetry was incomplete. P4ae therefore supplies a complete
+  five-arm boundary result and does not establish an endpoint advantage for
+  the current online policy.
+- The DeepResearch Bench material currently freezes an 8-task canary and a
+  disjoint 24-task formal selection. It has not yet been wired into the P4ae
+  GPU execution path, so it supports workload preparation and provenance only.
 
 Fixed is an internal hard-retention control. Both Continuum baselines are local,
 paper-derived reproductions; the Continuum authors' implementation was not used.

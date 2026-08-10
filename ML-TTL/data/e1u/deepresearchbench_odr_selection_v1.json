@@ -1,0 +1,352 @@
+{
+  "schema_version": "ml_ttl_deepresearchbench_odr_selection_v1",
+  "dataset": {
+    "name": "DeepResearch Bench",
+    "workload_name": "DeepResearch-Bench-derived frozen ODR workload",
+    "official_repository": "https://github.com/Ayanami0730/deep_research_bench",
+    "official_commit": "469cce54ea7f6a63c163d3d9fec879cf289ec484",
+    "source_artifact": "query.jsonl",
+    "source_path_hint": "/tmp/accl_deepresearchbench_query.jsonl",
+    "source_sha256": "62b197a264a027fd4e2e795ff322a82dd6d566f5e350596ccc7572539ec987d1",
+    "source_row_count": 100,
+    "required_fields": [
+      "id",
+      "topic",
+      "language",
+      "prompt"
+    ],
+    "language_counts": {
+      "en": 50,
+      "zh": 50
+    },
+    "english_topic_count": 22
+  },
+  "selection_policy": {
+    "eligible_language": "en",
+    "selection_inputs": [
+      "topic",
+      "prompt_word_count"
+    ],
+    "outcome_blind": true,
+    "prompt_word_count_metric": "unicode_whitespace_token_count_v1",
+    "prompt_length_bands": {
+      "short": {
+        "minimum_inclusive": 0,
+        "maximum_inclusive": 27
+      },
+      "medium_short": {
+        "minimum_inclusive": 28,
+        "maximum_inclusive": 41
+      },
+      "medium_long": {
+        "minimum_inclusive": 42,
+        "maximum_inclusive": 56
+      },
+      "long": {
+        "minimum_inclusive": 57,
+        "maximum_inclusive": null
+      }
+    },
+    "english_quartile_cutpoints_words": [
+      27,
+      41,
+      56
+    ],
+    "canary_contract": {
+      "task_count": 8,
+      "tasks_per_length_band": 2,
+      "minimum_unique_topics": 8,
+      "purpose": "integration_and_semantic_canary_only"
+    },
+    "formal_contract": {
+      "task_count": 24,
+      "tasks_per_length_band": 6,
+      "minimum_unique_topics": 17,
+      "purpose": "frozen_external_validity_endpoint_workload"
+    },
+    "split_disjoint": true,
+    "selection_order": "round_robin_across_prompt_length_bands_v1",
+    "claim_boundary": "The frozen selection establishes English-language topic and prompt-length coverage. It does not import DeepResearch Bench RACE or FACT scores and does not claim official benchmark evaluation."
+  },
+  "splits": {
+    "canary": [
+      {
+        "id": 94,
+        "topic": "Transportation",
+        "language": "en",
+        "word_count": 25,
+        "char_count": 181,
+        "length_band": "short"
+      },
+      {
+        "id": 89,
+        "topic": "Games",
+        "language": "en",
+        "word_count": 31,
+        "char_count": 265,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 82,
+        "topic": "History",
+        "language": "en",
+        "word_count": 43,
+        "char_count": 305,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 90,
+        "topic": "Crime & Law",
+        "language": "en",
+        "word_count": 58,
+        "char_count": 450,
+        "length_band": "long"
+      },
+      {
+        "id": 100,
+        "topic": "Social Life",
+        "language": "en",
+        "word_count": 27,
+        "char_count": 181,
+        "length_band": "short"
+      },
+      {
+        "id": 97,
+        "topic": "Travel",
+        "language": "en",
+        "word_count": 34,
+        "char_count": 238,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 86,
+        "topic": "Industrial",
+        "language": "en",
+        "word_count": 56,
+        "char_count": 414,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 78,
+        "topic": "Health",
+        "language": "en",
+        "word_count": 69,
+        "char_count": 476,
+        "length_band": "long"
+      }
+    ],
+    "formal": [
+      {
+        "id": 53,
+        "topic": "Finance & Business",
+        "language": "en",
+        "word_count": 7,
+        "char_count": 58,
+        "length_band": "short"
+      },
+      {
+        "id": 66,
+        "topic": "Software Development",
+        "language": "en",
+        "word_count": 30,
+        "char_count": 231,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 57,
+        "topic": "Finance & Business",
+        "language": "en",
+        "word_count": 42,
+        "char_count": 342,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 92,
+        "topic": "Sports & Fitness",
+        "language": "en",
+        "word_count": 58,
+        "char_count": 419,
+        "length_band": "long"
+      },
+      {
+        "id": 63,
+        "topic": "Science & Technology",
+        "language": "en",
+        "word_count": 17,
+        "char_count": 116,
+        "length_band": "short"
+      },
+      {
+        "id": 84,
+        "topic": "Hardware",
+        "language": "en",
+        "word_count": 35,
+        "char_count": 222,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 65,
+        "topic": "Science & Technology",
+        "language": "en",
+        "word_count": 44,
+        "char_count": 311,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 91,
+        "topic": "Entertainment",
+        "language": "en",
+        "word_count": 67,
+        "char_count": 477,
+        "length_band": "long"
+      },
+      {
+        "id": 98,
+        "topic": "Food & Dining",
+        "language": "en",
+        "word_count": 19,
+        "char_count": 179,
+        "length_band": "short"
+      },
+      {
+        "id": 99,
+        "topic": "Fashion & Beauty",
+        "language": "en",
+        "word_count": 36,
+        "char_count": 289,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 95,
+        "topic": "Religion",
+        "language": "en",
+        "word_count": 45,
+        "char_count": 370,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 68,
+        "topic": "Software Development",
+        "language": "en",
+        "word_count": 71,
+        "char_count": 496,
+        "length_band": "long"
+      },
+      {
+        "id": 87,
+        "topic": "Art & Design",
+        "language": "en",
+        "word_count": 24,
+        "char_count": 168,
+        "length_band": "short"
+      },
+      {
+        "id": 79,
+        "topic": "Literature",
+        "language": "en",
+        "word_count": 39,
+        "char_count": 239,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 72,
+        "topic": "Education & Jobs",
+        "language": "en",
+        "word_count": 47,
+        "char_count": 330,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 83,
+        "topic": "Hardware",
+        "language": "en",
+        "word_count": 79,
+        "char_count": 567,
+        "length_band": "long"
+      },
+      {
+        "id": 56,
+        "topic": "Finance & Business",
+        "language": "en",
+        "word_count": 27,
+        "char_count": 194,
+        "length_band": "short"
+      },
+      {
+        "id": 93,
+        "topic": "Software",
+        "language": "en",
+        "word_count": 39,
+        "char_count": 266,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 85,
+        "topic": "Industrial",
+        "language": "en",
+        "word_count": 48,
+        "char_count": 381,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 76,
+        "topic": "Health",
+        "language": "en",
+        "word_count": 111,
+        "char_count": 809,
+        "length_band": "long"
+      },
+      {
+        "id": 74,
+        "topic": "Education & Jobs",
+        "language": "en",
+        "word_count": 27,
+        "char_count": 177,
+        "length_band": "short"
+      },
+      {
+        "id": 96,
+        "topic": "Home & Hobbies",
+        "language": "en",
+        "word_count": 41,
+        "char_count": 282,
+        "length_band": "medium_short"
+      },
+      {
+        "id": 81,
+        "topic": "History",
+        "language": "en",
+        "word_count": 53,
+        "char_count": 418,
+        "length_band": "medium_long"
+      },
+      {
+        "id": 54,
+        "topic": "Finance & Business",
+        "language": "en",
+        "word_count": 133,
+        "char_count": 956,
+        "length_band": "long"
+      }
+    ]
+  },
+  "audit": {
+    "canary_task_count": 8,
+    "formal_task_count": 24,
+    "canary_unique_topics": 8,
+    "formal_unique_topics": 17,
+    "combined_unique_topics": 22,
+    "canary_length_band_counts": {
+      "short": 2,
+      "medium_short": 2,
+      "medium_long": 2,
+      "long": 2
+    },
+    "formal_length_band_counts": {
+      "short": 6,
+      "medium_short": 6,
+      "medium_long": 6,
+      "long": 6
+    }
+  }
+}

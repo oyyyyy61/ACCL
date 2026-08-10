@@ -1,0 +1,48 @@
+{
+  "schema_version": "ml_ttl_p4z_odr_arrival_trace_v1",
+  "trace_id": "p4ae-heldout-six-workflow-staggered-four-way-v1",
+  "time_unit": "ms",
+  "clock_origin": "session_start_mono",
+  "dispatch_mode": "open_loop",
+  "tie_break": "arrival_index",
+  "seed": 23,
+  "model": "Qwen3-8B",
+  "tokenizer": "Qwen3-8B",
+  "researcher_max_tokens": 224,
+  "frozen_mcp_snapshot_id": "p4ae-heldout-odr-20260809-v1",
+  "task_specs_sha256": "3e0533ec10e9848c721bfa1aa10b364781d7a3375ca9d350cf153e078a590554",
+  "odr_commit": "d337ae32ed4ff8f4c6fbe192ba3bf1b2d6610799",
+  "frozen_mcp_script_sha256": "db62f1c92f610f44c057ad7b0723b33c796f710792d4a751599c700e09929839",
+  "arrivals": [
+    {
+      "arrival_index": 0,
+      "offset_ms": 0.0,
+      "task_id": "island-microgrid-resilience-four-way"
+    },
+    {
+      "arrival_index": 1,
+      "offset_ms": 25000.0,
+      "task_id": "hospital-cooling-resilience-four-way"
+    },
+    {
+      "arrival_index": 2,
+      "offset_ms": 29000.0,
+      "task_id": "port-drayage-decarbonization-four-way"
+    },
+    {
+      "arrival_index": 3,
+      "offset_ms": 33000.0,
+      "task_id": "wildfire-interface-protection-four-way"
+    },
+    {
+      "arrival_index": 4,
+      "offset_ms": 37000.0,
+      "task_id": "aviation-fuel-pathway-four-way"
+    },
+    {
+      "arrival_index": 5,
+      "offset_ms": 41000.0,
+      "task_id": "food-waste-circularity-four-way"
+    }
+  ]
+}

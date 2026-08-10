@@ -1698,12 +1698,16 @@ def test_continuum_v6_pressure_releases_latest_program_owner(
             "owner_request_id": source_early.request_id,
             "program_order": 1,
             "start_mono": 1.0,
+            "deadline_mono": float("inf"),
+            "block_count": 1,
             "continuum_v6_mode_enabled": True,
         },
         "program-late": {
             "owner_request_id": source_late.request_id,
             "program_order": 2,
             "start_mono": 2.0,
+            "deadline_mono": float("inf"),
+            "block_count": 1,
             "continuum_v6_mode_enabled": True,
         },
     }
@@ -1902,6 +1906,74 @@ def test_continuum_v6_pressure_requires_selected_priority_queue(
     snapshot = scheduler._continuum_v6_snapshot()
     assert snapshot["continuum_v6_pressure_checks"] == 1
     assert snapshot["continuum_v6_pressure_events"] == 0
+    assert snapshot["continuum_v6_pressure_victims"] == 0
+    assert scheduler.take_continuum_v6_pressure_actions() == ()
+
+
+def test_continuum_v6_unresolved_pressure_defers_to_allocator(monkeypatch):
+    pool = BlockPool(
+        num_gpu_blocks=4,
+        enable_caching=True,
+        hash_block_size=16,
+    )
+    adapter = CurrentVLLMContinuumAdapter()
+    scheduler = _bare_scheduler(pool)
+    _use_priority_queues(scheduler)
+    scheduler.running = []
+    scheduler.is_encoder_decoder = False
+    scheduler.use_eagle = False
+    scheduler.num_lookahead_tokens = 0
+    scheduler.lora_config = None
+    scheduler.fork_fanout_reserved_blocks = []
+    scheduler._continuum_schedule_decision_time = time.monotonic()
+    params = adapter.build_kv_params(
+        program_id="waiting-program",
+        program_order=0,
+        turn_index=0,
+        total_turns=2,
+        tool_name="search",
+        ttl_ms=1000.0,
+        mode="continuum_v6",
+        prompt_tokens=16,
+        arrival_claim_enabled=True,
+        arrival_claim_max_ms=600000.0,
+        continuum_v6_mode_enabled=True,
+    )
+    candidate = _request("waiting-candidate", params, num_blocks=1)
+    scheduler.requests = {candidate.request_id: candidate}
+    scheduler.waiting.add_request(candidate)
+    monkeypatch.setattr(
+        scheduler,
+        "_continuum_v6_required_free_blocks",
+        lambda **_: 2,
+    )
+    monkeypatch.setattr(
+        scheduler,
+        "_continuum_v6_free_capacity",
+        lambda **_: ({0, 1}, (), 1),
+    )
+
+    probe = scheduler._before_waiting_kv_allocation(
+        request=candidate,
+        request_queue=scheduler.waiting,
+        new_computed_blocks=KVCacheBlocks(([],)),
+        num_new_local_computed_tokens=0,
+        num_new_tokens=1,
+        effective_lookahead_tokens=0,
+        num_external_computed_tokens=0,
+        num_encoder_tokens=0,
+        load_kv_async=False,
+        full_sequence_must_fit=False,
+        reserved_blocks=0,
+        has_scheduled_reqs=False,
+        token_budget=64,
+    )
+
+    assert probe is None
+    snapshot = scheduler._continuum_v6_snapshot()
+    assert snapshot["continuum_v6_pressure_checks"] == 1
+    assert snapshot["continuum_v6_pressure_events"] == 1
+    assert snapshot["continuum_v6_pressure_unresolved_events"] == 1
     assert snapshot["continuum_v6_pressure_victims"] == 0
     assert scheduler.take_continuum_v6_pressure_actions() == ()
 

@@ -27,3 +27,14 @@ based on `https://github.com/Hanchenli/vllm-continuum.git` at commit
 `316a58794a6ff86b216e579b74fd56ed0c5a911f`. It retains the upstream Apache
 License 2.0. ACCL's executable baseline implementation is maintained separately
 under `offload`.
+
+## DeepResearch Bench
+
+`datasets/deepresearchbench/query.jsonl` is the public query artifact from
+DeepResearch Bench at commit
+`469cce54ea7f6a63c163d3d9fec879cf289ec484`. The upstream project is
+Apache-2.0 licensed; the license is retained in
+`datasets/deepresearchbench/LICENSE`. Its repository is
+`https://github.com/Ayanami0730/deep_research_bench`; the vendored artifact has
+SHA-256
+`62b197a264a027fd4e2e795ff322a82dd6d566f5e350596ccc7572539ec987d1`.

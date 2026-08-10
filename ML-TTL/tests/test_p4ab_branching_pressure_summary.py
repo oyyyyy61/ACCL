@@ -336,3 +336,18 @@ def test_cli_writes_summary(tmp_path: Path) -> None:
     value = json.loads(output.read_text(encoding="utf-8"))
     assert value["schema_version"] == summary.SCHEMA_VERSION
     assert len(value["cell_inclusion_audit"]) == 16
+
+
+def test_gpu_sample_path_accepts_arm_key_named_logs(tmp_path: Path) -> None:
+    expected = {
+        "repeat_block_id": "Q1",
+        "arm_position": 2,
+        "mode": "accl-v5-adaptive-headroom-c768",
+        "arm_key": "accl_v5_adaptive_headroom_c768",
+    }
+    arm_key_path = (
+        tmp_path / "Q1_p2_accl_v5_adaptive_headroom_c768_gpu_samples.csv"
+    )
+    arm_key_path.write_text("sample\n", encoding="utf-8")
+
+    assert summary._gpu_sample_path_for_cell(tmp_path, expected) == arm_key_path

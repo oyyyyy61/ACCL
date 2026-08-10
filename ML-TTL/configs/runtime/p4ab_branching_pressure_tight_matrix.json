@@ -5,6 +5,8 @@
     "max_extra_leases_per_action": 1,
     "max_extra_reclaimable_blocks_per_action": 128
   },
+  "arm_role_order": null,
+  "arm_roles": null,
   "arrival_trace_sha256": "166eb1bb0c1e162346b3a686e4591a5e4b79ec5b48a70ad9ffdda4a42f3610be",
   "baseline_arm_keys": [
     "accl_v5_adaptive_headroom_criticality_blind_c768",
@@ -171,6 +173,7 @@
     "ttl_strategy": "per-request ECDF expected-net-benefit selection"
   },
   "continuum_queue_claim_ms": 600000.0,
+  "criticality_treatment_role": null,
   "exposure_requirements": [
     "at least two feasible release subsets close the same admission deficit",
     "the aware and blind selectors choose different victim identities when exposed",
@@ -244,15 +247,16 @@
     "ML-TTL/src/ml_ttl/p4v_odr_accl_canary.py": "752d5977acdba6a33483f926d1f333cf9fc3c9f2a77b00d62c46a3d0b76556b0",
     "ML-TTL/src/ml_ttl/p4w_odr_accl_multiworkflow.py": "f2addfdfa3dc86761e6defe30fdc8417f23bf2b235ceb203af20352ef6c6363f",
     "ML-TTL/src/ml_ttl/p4y_physical_online_selector_canary.py": "8c57b76b3b7bced81918d157aaaa6a6031e47d7d4686a760858b822b4708d9dc",
-    "ML-TTL/src/ml_ttl/p4z_odr_topk_online_value.py": "745888166245411d6ea9928fc8e09d84dcea97c759c49df99d3c0e04c2736eed",
+    "ML-TTL/src/ml_ttl/p4z_odr_topk_online_value.py": "fa695c317c706e4c74781c1efadc0ac60cffa30a58fe9d29454fd0dd33e6e83d",
     "ML-TTL/src/ml_ttl/p4z_workflow_metrics.py": "3ed5cda4308b39d39422a7700ad4f183002421deac9a7e7d4d0a6a713765bd30",
     "ML-TTL/tools/p4ab_frozen_mcp.py": "dab31ebefe3da77aa6259cf4eeeb32d49e485b3c1bd716f2b89dba083b973467",
-    "offload/integrations/vllm_current_continuum.py": "a0c839cdeca8859c98b737e86f090e12ab500c0dac2381d8003109af9fe0e444",
+    "offload/integrations/vllm_current_continuum.py": "9753378a3ded4f2fe24475388328a152e099ab30bea6d1693b51620003359173",
     "third_party/open_deep_research/src/open_deep_research/deep_researcher.py": "af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0",
     "third_party/vllm/vllm/entrypoints/openai/chat_completion/serving.py": "1c59d20e61b2f643b47ba6bee3bd48d8262cab0e3636044b9bae0ef047ba8e5e",
     "third_party/vllm/vllm/v1/core/block_pool.py": "14107afa7dd503a5c451afa9b2f616b5cdfca62ef89c0ea5bba91b8ef9328196",
     "third_party/vllm/vllm/v1/request.py": "95bac51b5ec041908a7e537dcc4ff23da82798443e77bcf4f104b5080f90d5a0"
   },
+  "summary_schema_version": null,
   "supervisor_orchestration_contract": {
     "applies_identically_to_all_arms": true,
     "fanout_turn": [
@@ -274,6 +278,7 @@
     "accl_hard_v5_identity": "distinct_applied_lease_generation",
     "continuum_soft_v6_identity": "distinct_action_id_and_released_owner_request_generation",
     "fixed_hard_observe_identity": "zero_applied_release",
+    "no_lease_vllm_equivalent_identity": "zero_retention_zero_applied_release",
     "physical_generation_victim_count": "global_distinct_runtime_physical_generation_triple_count",
     "physical_protection_generation_edge_count": "owner_action_scoped_physical_protection_generation_edge_count",
     "primary_actual_victim_count_unit": "retained_owner_victim_generation",

@@ -12,7 +12,6 @@ import math
 import re
 import shlex
 import socket
-import subprocess
 import sys
 import time
 import traceback
@@ -66,7 +65,15 @@ DEFAULT_REPEAT_BLOCK_ID = "canary"
 ACCL_HARD_V5 = "accl_hard_v5"
 FIXED_HARD_OBSERVE = "fixed_hard_observe"
 CONTINUUM_SOFT_V6 = "continuum_soft_v6"
-RETENTION_CONTRACTS = frozenset({ACCL_HARD_V5, FIXED_HARD_OBSERVE, CONTINUUM_SOFT_V6})
+NO_LEASE_VLLM_EQUIVALENT = "no_lease_vllm_equivalent"
+RETENTION_CONTRACTS = frozenset(
+    {
+        ACCL_HARD_V5,
+        FIXED_HARD_OBSERVE,
+        CONTINUUM_SOFT_V6,
+        NO_LEASE_VLLM_EQUIVALENT,
+    }
+)
 BASELINE_MATRIX_SCHEMA = "ml_ttl_p4z_baseline_matrix_v4"
 BASELINE_MATRIX_ID = "p4z_three_arm_c768_b1_b6_v4"
 DEVELOPMENT_BLOCK_SCHEMA = "ml_ttl_p4z_development_block_v1"
@@ -193,6 +200,9 @@ CONTINUUM_ADAPTIVE_CALIBRATION_PATH: Path | None = None
 BASELINE_SLO_REQUIRES_ARRIVAL_TRACE_MATCH = True
 BASELINE_MATRIX_CLAIM_BOUNDARY: str | None = None
 BASELINE_EXPOSURE_REQUIREMENTS: tuple[str, ...] = ()
+BASELINE_ARM_ROLES: dict[str, str] | None = None
+BASELINE_CRITICALITY_TREATMENT_ROLE: str | None = None
+BASELINE_SUMMARY_SCHEMA_VERSION: str | None = None
 BASELINE_CANDIDATE_ARM_KEY = "accl_v5_action_c768"
 BASELINE_BASELINE_ARM_KEYS = ("fixed_observe_c768", "continuum_v6_c768")
 BASELINE_COMPUTED_TOKEN_SUCCESS_DIRECTION = "lower"
@@ -212,6 +222,7 @@ BASELINE_VICTIM_ACCOUNTING = {
     "primary_actual_victim_count_unit": "retained_owner_victim_generation",
     "accl_hard_v5_identity": "distinct_applied_lease_generation",
     "fixed_hard_observe_identity": "zero_applied_release",
+    "no_lease_vllm_equivalent_identity": "zero_retention_zero_applied_release",
     "continuum_soft_v6_identity": (
         "distinct_action_id_and_released_owner_request_generation"
     ),
@@ -319,6 +330,7 @@ class ExperimentMode:
     adaptive_headroom_max_extra_leases: int = 0
     adaptive_headroom_max_extra_blocks: int = 0
     continuum_ttl_strategy: str = "frozen_topology"
+    criticality_source: str = "online"
 
     def __post_init__(self) -> None:
         if self.retention_contract not in RETENTION_CONTRACTS:
@@ -330,6 +342,7 @@ class ExperimentMode:
             in {
                 FIXED_HARD_OBSERVE,
                 CONTINUUM_SOFT_V6,
+                NO_LEASE_VLLM_EQUIVALENT,
             }
             and self.policy != "observe_only"
         ):
@@ -367,6 +380,18 @@ class ExperimentMode:
             and self.retention_contract != CONTINUUM_SOFT_V6
         ):
             raise ValueError("adaptive Continuum TTL requires the soft-v6 contract")
+        if self.criticality_source not in {"online", "static_dag", "none"}:
+            raise ValueError("unsupported criticality source")
+        if (
+            self.criticality_source == "static_dag"
+            and self.retention_contract != ACCL_HARD_V5
+        ):
+            raise ValueError("static-DAG criticality requires the ACCL hard contract")
+        if (
+            self.retention_contract != ACCL_HARD_V5
+            and self.criticality_source != "none"
+        ):
+            object.__setattr__(self, "criticality_source", "none")
 
     @property
     def action_enabled(self) -> bool:
@@ -395,15 +420,35 @@ class ExperimentMode:
             "fixed-observe-c768": "fixed_observe_c768",
             "continuum-v6-c768": "continuum_v6_c768",
             "continuum-v6-adaptive-c768": "continuum_v6_adaptive_c768",
+            "accl-v5-static-dag-c768": "accl_v5_static_dag_c768",
+            "leases-off-vllm-equivalent": "leases_off_vllm_equivalent",
         }.get(self.name, self.name)
 
     @property
     def hard_retention_enabled(self) -> bool:
-        return self.retention_contract != CONTINUUM_SOFT_V6
+        return self.retention_contract in {ACCL_HARD_V5, FIXED_HARD_OBSERVE}
+
+    @property
+    def program_priority_enabled(self) -> bool:
+        return self.matrix_arm and self.retention_contract != NO_LEASE_VLLM_EQUIVALENT
 
     @property
     def online_value_enabled(self) -> bool:
-        return self.retention_contract == ACCL_HARD_V5
+        return (
+            self.retention_contract == ACCL_HARD_V5
+            and self.criticality_source == "online"
+        )
+
+    @property
+    def static_dag_criticality_enabled(self) -> bool:
+        return (
+            self.retention_contract == ACCL_HARD_V5
+            and self.criticality_source == "static_dag"
+        )
+
+    @property
+    def criticality_enabled(self) -> bool:
+        return self.online_value_enabled or self.static_dag_criticality_enabled
 
     @property
     def adaptive_continuum_enabled(self) -> bool:
@@ -495,6 +540,18 @@ EXPERIMENT_MODES = {
         adaptive_headroom_max_extra_leases=ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
         adaptive_headroom_max_extra_blocks=ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
     ),
+    "accl-v5-static-dag-c768": ExperimentMode(
+        name="accl-v5-static-dag-c768",
+        run_id="p4ae_placeholder_accl_static_dag_c768_v1",
+        phase="p4ae-placeholder-accl-static-dag-c768-v1",
+        policy="selective_episode_v5_adaptive_headroom",
+        action_fence_attempts=1,
+        compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
+        retention_contract=ACCL_HARD_V5,
+        adaptive_headroom_max_extra_leases=ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
+        adaptive_headroom_max_extra_blocks=ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
+        criticality_source="static_dag",
+    ),
     CAPACITY_MATCHED_MODE: ExperimentMode(
         name=CAPACITY_MATCHED_MODE,
         run_id="p4ac_placeholder_accl_capacity_matched_c768_v1",
@@ -533,6 +590,16 @@ EXPERIMENT_MODES = {
         compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
         retention_contract=CONTINUUM_SOFT_V6,
         continuum_ttl_strategy="paper_adaptive_ecdf",
+    ),
+    "leases-off-vllm-equivalent": ExperimentMode(
+        name="leases-off-vllm-equivalent",
+        run_id="p4ae_placeholder_leases_off_vllm_equivalent_v1",
+        phase="p4ae-placeholder-leases-off-vllm-equivalent-v1",
+        policy="observe_only",
+        action_fence_attempts=ACTION_FENCE_ATTEMPTS,
+        compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
+        retention_contract=NO_LEASE_VLLM_EQUIVALENT,
+        criticality_source="none",
     ),
 }
 
@@ -605,9 +672,11 @@ def configure_workload_profile(profile: str) -> None:
 
     global ARRIVAL_TRACE_PATH
     global BASELINE_ARRIVAL_TRACE_SHA256
+    global BASELINE_ARM_ROLES
     global BASELINE_BASELINE_ARM_KEYS
     global BASELINE_BOOTSTRAP_SEED
     global BASELINE_CANDIDATE_ARM_KEY
+    global BASELINE_CRITICALITY_TREATMENT_ROLE
     global BASELINE_COMPUTED_TOKEN_SUCCESS_DIRECTION
     global BASELINE_EXPOSURE_REQUIREMENTS
     global BASELINE_MATRIX_CLAIM_BOUNDARY
@@ -619,6 +688,8 @@ def configure_workload_profile(profile: str) -> None:
     global BASELINE_RUNTIME_USABLE_BLOCKS
     global BASELINE_SERVER_LAUNCH_CONTRACT
     global BASELINE_SERVER_NUM_GPU_BLOCKS_OVERRIDE
+    global BASELINE_SUMMARY_SCHEMA_VERSION
+    global BARRIER_TIMEOUT_S
     global BASELINE_SLO_REQUIRES_ARRIVAL_TRACE_MATCH
     global BRANCHES_PER_WORKFLOW
     global CONTINUUM_ADAPTIVE_CALIBRATION_PATH
@@ -655,6 +726,9 @@ def configure_workload_profile(profile: str) -> None:
         BASELINE_SLO_REQUIRES_ARRIVAL_TRACE_MATCH = False
         BASELINE_MATRIX_CLAIM_BOUNDARY = p4aa.CLAIM_BOUNDARY
         BASELINE_EXPOSURE_REQUIREMENTS = tuple(p4aa.EXPOSURE_REQUIREMENTS)
+        BASELINE_ARM_ROLES = None
+        BASELINE_CRITICALITY_TREATMENT_ROLE = None
+        BASELINE_SUMMARY_SCHEMA_VERSION = None
         BASELINE_CANDIDATE_ARM_KEY = "accl_v5_adaptive_headroom_c768"
         BASELINE_BASELINE_ARM_KEYS = ("fixed_observe_c768", "continuum_v6_c768")
         BASELINE_COMPUTED_TOKEN_SUCCESS_DIRECTION = None
@@ -665,6 +739,7 @@ def configure_workload_profile(profile: str) -> None:
             "num_gpu_blocks_override": 512,
         }
         PRESSURE_TIMEOUT_S = 90.0
+        BARRIER_TIMEOUT_S = 60.0
         FROZEN_MCP_SCRIPT_PATH = p4v.FROZEN_MCP_PATH
         FROZEN_MCP_SNAPSHOT_ID = "odr-canary-20260803-v2"
         FROZEN_MCP_SEARCH_SCORER_VERSION = "field_coverage_lexical_v1"
@@ -704,8 +779,13 @@ def configure_workload_profile(profile: str) -> None:
 
     from ml_ttl import p4ab_branching_pressure_workload as p4ab_workload
     from ml_ttl import p4ad_branching_exposure_workload as p4ad_workload
+    from ml_ttl import p4ae_five_arm_workload as p4ae_workload
 
-    if profile in p4ad_workload.PROFILE_IDS.values():
+    if profile in p4ae_workload.PROFILE_IDS.values():
+        p4ab = p4ae_workload
+        run_family = "p4ae"
+        run_date = "20260809"
+    elif profile in p4ad_workload.PROFILE_IDS.values():
         p4ab = p4ad_workload
         run_family = "p4ad"
         run_date = "20260809"
@@ -733,11 +813,24 @@ def configure_workload_profile(profile: str) -> None:
     BASELINE_SLO_REQUIRES_ARRIVAL_TRACE_MATCH = False
     BASELINE_MATRIX_CLAIM_BOUNDARY = p4ab.CLAIM_BOUNDARY
     BASELINE_EXPOSURE_REQUIREMENTS = tuple(p4ab.EXPOSURE_REQUIREMENTS)
+    BASELINE_ARM_ROLES = (
+        dict(p4ab.ARM_ROLES) if hasattr(p4ab, "ARM_ROLES") else None
+    )
+    BASELINE_CRITICALITY_TREATMENT_ROLE = getattr(
+        p4ab, "CRITICALITY_TREATMENT_ROLE", None
+    )
+    BASELINE_SUMMARY_SCHEMA_VERSION = getattr(
+        p4ab, "SUMMARY_SCHEMA_VERSION", None
+    )
     BASELINE_CANDIDATE_ARM_KEY = "accl_v5_adaptive_headroom_c768"
     BASELINE_BASELINE_ARM_KEYS = (
-        "accl_v5_adaptive_headroom_criticality_blind_c768",
-        "fixed_observe_c768",
-        "continuum_v6_adaptive_c768",
+        tuple(BASELINE_ARM_ROLES.values())[1:]
+        if BASELINE_ARM_ROLES is not None
+        else (
+            "accl_v5_adaptive_headroom_criticality_blind_c768",
+            "fixed_observe_c768",
+            "continuum_v6_adaptive_c768",
+        )
     )
     BASELINE_COMPUTED_TOKEN_SUCCESS_DIRECTION = None
     BASELINE_SERVER_NUM_GPU_BLOCKS_OVERRIDE = capacity
@@ -747,6 +840,9 @@ def configure_workload_profile(profile: str) -> None:
         "num_gpu_blocks_override": capacity,
     }
     PRESSURE_TIMEOUT_S = p4ab.WORKFLOW_DEADLINE_S
+    BARRIER_TIMEOUT_S = (
+        p4ab.WORKFLOW_DEADLINE_S if run_family == "p4ae" else 60.0
+    )
     FROZEN_MCP_SCRIPT_PATH = p4ab.FROZEN_MCP_SCRIPT_PATH
     FROZEN_MCP_SNAPSHOT_ID = p4ab.FROZEN_MCP_SNAPSHOT_ID
     FROZEN_MCP_SEARCH_SCORER_VERSION = p4ab.FROZEN_MCP_SEARCH_SCORER_VERSION
@@ -763,6 +859,64 @@ def configure_workload_profile(profile: str) -> None:
         "adaptive_headroom_max_extra_leases": ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
         "adaptive_headroom_max_extra_blocks": ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
     }
+    if run_family == "p4ae":
+        DEVELOPMENT_ONLY_MODE_NAMES = frozenset()
+        EXPERIMENT_MODES[p4ab.AWARE_MODE] = ExperimentMode(
+            name=p4ab.AWARE_MODE,
+            run_id=f"p4ae_{run_date}_qwen3_8b_accl_online_{capacity_label}_v1",
+            phase=f"p4ae-accl-online-{capacity_label}-v1",
+            policy="selective_episode_v5_adaptive_headroom",
+            criticality_source="online",
+            **common_accl,
+        )
+        EXPERIMENT_MODES[p4ab.STATIC_DAG_MODE] = ExperimentMode(
+            name=p4ab.STATIC_DAG_MODE,
+            run_id=f"p4ae_{run_date}_qwen3_8b_static_dag_{capacity_label}_v1",
+            phase=f"p4ae-static-dag-{capacity_label}-v1",
+            policy="selective_episode_v5_adaptive_headroom",
+            criticality_source="static_dag",
+            **common_accl,
+        )
+        EXPERIMENT_MODES[p4ab.BLIND_MODE] = ExperimentMode(
+            name=p4ab.BLIND_MODE,
+            run_id=(
+                f"p4ae_{run_date}_qwen3_8b_capacity_matched_blind_"
+                f"{capacity_label}_v1"
+            ),
+            phase=f"p4ae-capacity-matched-blind-{capacity_label}-v1",
+            policy=CAPACITY_MATCHED_POLICY,
+            criticality_source="online",
+            **common_accl,
+        )
+        EXPERIMENT_MODES[p4ab.CONTINUUM_MODE] = ExperimentMode(
+            name=p4ab.CONTINUUM_MODE,
+            run_id=(
+                f"p4ae_{run_date}_qwen3_8b_continuum_adaptive_"
+                f"{capacity_label}_v1"
+            ),
+            phase=f"p4ae-continuum-adaptive-{capacity_label}-v1",
+            policy="observe_only",
+            action_fence_attempts=ACTION_FENCE_ATTEMPTS,
+            compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
+            retention_contract=CONTINUUM_SOFT_V6,
+            continuum_ttl_strategy="paper_adaptive_ecdf",
+            criticality_source="none",
+        )
+        EXPERIMENT_MODES[p4ab.LEASES_OFF_MODE] = ExperimentMode(
+            name=p4ab.LEASES_OFF_MODE,
+            run_id=(
+                f"p4ae_{run_date}_qwen3_8b_leases_off_"
+                f"{capacity_label}_v1"
+            ),
+            phase=f"p4ae-leases-off-{capacity_label}-v1",
+            policy="observe_only",
+            action_fence_attempts=ACTION_FENCE_ATTEMPTS,
+            compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
+            retention_contract=NO_LEASE_VLLM_EQUIVALENT,
+            criticality_source="none",
+        )
+        return
+
     EXPERIMENT_MODES[p4ab.AWARE_MODE] = ExperimentMode(
         name=p4ab.AWARE_MODE,
         run_id=(
@@ -1443,17 +1597,22 @@ def build_topk_kv_params(
         in {
             FIXED_HARD_OBSERVE,
             CONTINUUM_SOFT_V6,
+            NO_LEASE_VLLM_EQUIVALENT,
         }
         and policy != "observe_only"
     ):
         raise ValueError(f"{retention_contract} requires the observe_only policy")
+    effective_program_order = (
+        0 if retention_contract == NO_LEASE_VLLM_EQUIVALENT else program_order
+    )
+    effective_ttl_ms = 0.0 if retention_contract == NO_LEASE_VLLM_EQUIVALENT else ttl_ms
     params = p4v.build_online_kv_params(
         program_id=program_id,
-        program_order=program_order,
+        program_order=effective_program_order,
         turn_index=turn_index if continuing else 0,
         continuing=continuing,
         node=node,
-        ttl_ms=ttl_ms,
+        ttl_ms=effective_ttl_ms,
         prompt_tokens=prompt_tokens,
         trace_file=trace_file,
         run_id=run_id,
@@ -1490,6 +1649,8 @@ def build_topk_kv_params(
                     if retention_contract == ACCL_HARD_V5
                     else "p4z_frozen_topology_fixed_hard_observe"
                     if retention_contract == FIXED_HARD_OBSERVE
+                    else "p4ae_leases_off_vllm_equivalent"
+                    if retention_contract == NO_LEASE_VLLM_EQUIVALENT
                     else str(
                         (ttl_decision or {}).get(
                             "source",
@@ -1550,6 +1711,41 @@ def build_topk_kv_params(
             if intent.get("action") == "keep_gpu_hard_leased":
                 intent["action"] = "keep_gpu_protected"
         params["offload_trace_id"] = f"continuum:p4z-v6:{program_id}:turn-{turn_index}"
+    elif retention_contract == NO_LEASE_VLLM_EQUIVALENT:
+        params.update(
+            {
+                "continuum_mode": "p4ae_leases_off_vllm_equivalent",
+                "continuum_program_order": 0,
+                "continuum_ttl_ms": 0.0,
+                "continuum_arrival_claim_enabled": False,
+                "continuum_v6_mode_enabled": False,
+                "continuum_program_priority_enabled": False,
+                "continuum_hard_lease_enabled": False,
+                "continuum_hard_lease_logical_ttl_ms": None,
+                "continuum_hard_lease_event_time_enabled": False,
+                "continuum_hard_lease_initial_continuation_state": "unresolved",
+                "continuum_hard_lease_initial_continuation_latched": False,
+                "continuum_hard_lease_critical_path_weight": 0.0,
+                "continuum_hard_lease_dependency_wait_class": None,
+                "continuum_hard_lease_dependency_wait_deadline_mono": None,
+                "continuum_hard_admission_enabled": False,
+                "continuum_hard_admission_policy": "observe_only",
+                "continuum_hard_lease_scope": None,
+                "kv_policy_scope": "ttl_only",
+                "kv_policy_intents": [],
+            }
+        )
+        for segment in params.get("kv_segments") or ():
+            segment.update(
+                {
+                    "task_tier": "l1",
+                    "ttl_state": "ttl_invalid",
+                    "ttl_duration": 0.0,
+                }
+            )
+        params["offload_trace_id"] = (
+            f"continuum:p4ae-leases-off:{program_id}:turn-{turn_index}"
+        )
     return params
 
 
@@ -1790,7 +1986,35 @@ class TopKLeaseTracker(p4v.LeaseTracker):
             probability = float(online_signal["critical_probability_proxy"])
             critical_weight = probability * benefit_ms
             initial_latched = False
-        if not self.mode.online_value_enabled:
+        elif (
+            node == "researcher"
+            and turn_index == 2
+            and self.mode.static_dag_criticality_enabled
+        ):
+            probability = float(self.coordinator.top_k) / float(
+                self.coordinator.expected_branches
+            )
+            static_spec = {
+                "version": "p4ae_static_dag_frontier_uniform_v1",
+                "expected_branches": self.coordinator.expected_branches,
+                "top_k": self.coordinator.top_k,
+                "runtime_outcomes_used": False,
+            }
+            branch = self.coordinator.branches.get(program_id) or {}
+            online_signal = {
+                "source": "static_dag_frontier_uniform",
+                "scorer_version": static_spec["version"],
+                "scorer_sha256": _sha256_json(static_spec),
+                "planner_rank": int(branch.get("planner_rank", -1)),
+                "search_top_score": None,
+                "search_margin": None,
+                "topic_objective_overlap": None,
+                "critical_probability_proxy": probability,
+                "signal_frozen_mono": self.coordinator.start_mono,
+            }
+            critical_weight = probability * benefit_ms
+            initial_latched = False
+        if not self.mode.criticality_enabled:
             critical_weight = 0.0
             initial_latched = False
         if online_signal is not None:
@@ -1829,7 +2053,7 @@ class TopKLeaseTracker(p4v.LeaseTracker):
             policy=self.mode.policy,
             action_fence_attempts=self.mode.action_fence_attempts,
             retention_contract=self.mode.retention_contract,
-            program_priority_enabled=self.mode.matrix_arm,
+            program_priority_enabled=self.mode.program_priority_enabled,
             adaptive_headroom_max_extra_leases=(
                 self.mode.adaptive_headroom_max_extra_leases
             ),
@@ -3209,11 +3433,16 @@ def hard_action_accounting_complete(target: dict[str, Any]) -> bool:
         and float(acknowledgement["ack_mono"]) >= decision_time
         for acknowledgement in acknowledgements.values()
     )
+    release_identity_complete = selected == revoked or (
+        release_reason == "admission_episode_progress_fallback"
+        and not selected
+        and bool(revoked)
+    )
     return (
-        bool(selected)
+        bool(revoked)
         and len(selected_values) == len(selected)
         and len(revoked_values) == len(revoked)
-        and selected == revoked
+        and release_identity_complete
         and len(terminal_values) == len(set(terminal_values))
         and set(terminal_values) == revoked
         and release_reason in ACTION_RELEASE_REASONS
@@ -5122,7 +5351,10 @@ def baseline_victim_accounting(
     reclaimed_by_action: dict[str, int] = {}
     row_shapes_valid = True
 
-    if mode.retention_contract == FIXED_HARD_OBSERVE:
+    if mode.retention_contract in {
+        FIXED_HARD_OBSERVE,
+        NO_LEASE_VLLM_EQUIVALENT,
+    }:
         row_shapes_valid = not action_rows
     elif mode.retention_contract == ACCL_HARD_V5:
         for row in action_rows:
@@ -5172,7 +5404,7 @@ def baseline_victim_accounting(
                     )
                 except (KeyError, TypeError, ValueError):
                     row_shapes_valid = False
-    else:
+    elif mode.retention_contract == CONTINUUM_SOFT_V6:
         action_groups: dict[str, list[dict[str, Any]]] = {}
         for row in action_rows:
             action_id = str(row.get("action_id") or "")
@@ -5503,6 +5735,27 @@ def evaluate_baseline_run(
                 ),
             }
         )
+    elif mode.retention_contract == NO_LEASE_VLLM_EQUIVALENT:
+        checks.update(
+            {
+                "policy_contract_exact": mode.policy == "observe_only"
+                and not mode.action_enabled,
+                "victim_accounting_valid": victim_accounting["passed"],
+                "no_applied_release": int(telemetry["revocations_applied"]) == 0,
+                "hard_lease_events_absent": not bool(
+                    final_snapshot.get("continuum_hard_lease_events")
+                ),
+                "hard_admission_observations_absent": not bool(
+                    final_snapshot.get("continuum_hard_admission_observations")
+                ),
+                "continuum_v6_actions_absent": not bool(
+                    final_snapshot.get("continuum_v6_pressure_actions")
+                ),
+                "hard_state_posts_absent": all(
+                    row.get("control_posted") is not True for row in state_events
+                ),
+            }
+        )
     else:
         checks.update(
             {
@@ -5768,6 +6021,20 @@ def baseline_matrix_manifest() -> dict[str, Any]:
                 "task_specs_sha256": _sha256_json(list(TASK_SPECS)),
                 "candidate_arm_key": BASELINE_CANDIDATE_ARM_KEY,
                 "baseline_arm_keys": list(BASELINE_BASELINE_ARM_KEYS),
+                "arm_roles": (
+                    None
+                    if BASELINE_ARM_ROLES is None
+                    else dict(BASELINE_ARM_ROLES)
+                ),
+                "arm_role_order": (
+                    None
+                    if BASELINE_ARM_ROLES is None
+                    else list(BASELINE_ARM_ROLES)
+                ),
+                "criticality_treatment_role": (
+                    BASELINE_CRITICALITY_TREATMENT_ROLE
+                ),
+                "summary_schema_version": BASELINE_SUMMARY_SCHEMA_VERSION,
                 "selector_score_frozen": True,
                 "adaptive_headroom_budget": {
                     "max_extra_leases_per_action": (ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES),
@@ -6817,6 +7084,7 @@ async def run_canary(
                     mode.adaptive_headroom_max_extra_blocks
                 ),
                 "continuum_ttl_strategy": mode.continuum_ttl_strategy,
+                "criticality_source": mode.criticality_source,
                 "continuum_adaptive_calibration_sha256": (
                     continuum_calibration.get("sha256")
                     if mode.adaptive_continuum_enabled
@@ -6828,7 +7096,7 @@ async def run_canary(
                     and continuum_controller is not None
                     else None
                 ),
-                "program_priority_enabled": mode.matrix_arm,
+                "program_priority_enabled": mode.program_priority_enabled,
                 "arm_key": session_identity["arm_key"],
                 "repeat_block_id": session_identity["repeat_block_id"],
                 **{
@@ -6934,6 +7202,7 @@ def _experiment_config(
         "adaptive_headroom_max_extra_leases": (mode.adaptive_headroom_max_extra_leases),
         "adaptive_headroom_max_extra_blocks": (mode.adaptive_headroom_max_extra_blocks),
         "continuum_ttl_strategy": mode.continuum_ttl_strategy,
+        "criticality_source": mode.criticality_source,
         "continuum_adaptive_calibration": (
             None
             if not mode.adaptive_continuum_enabled
@@ -6946,7 +7215,7 @@ def _experiment_config(
         "hard_lease_enabled": mode.hard_retention_enabled,
         "hard_admission_enabled": mode.hard_retention_enabled,
         "continuum_v6_mode_enabled": (mode.retention_contract == CONTINUUM_SOFT_V6),
-        "program_priority_enabled": mode.matrix_arm,
+        "program_priority_enabled": mode.program_priority_enabled,
         "continuum_queue_claim_ms": (
             CONTINUUM_QUEUE_CLAIM_MS
             if mode.retention_contract == CONTINUUM_SOFT_V6
@@ -9241,6 +9510,7 @@ def main() -> None:
             "p4ab-heldout-branching-pressure-v1-c480",
             "p4ad-heldout-four-way-branching-exposure-v1-c512",
             "p4ad-heldout-four-way-branching-exposure-v1-c480",
+            "p4ae-heldout-six-workflow-five-arm-v1-c512",
         ),
         default="p4z-two-workflow-v4",
     )
@@ -9259,7 +9529,7 @@ def main() -> None:
     )
     parser.add_argument("--matrix-manifest-input", type=Path)
     parser.add_argument("--matrix-id")
-    parser.add_argument("--arm-position", type=int, choices=(1, 2, 3, 4))
+    parser.add_argument("--arm-position", type=int, choices=(1, 2, 3, 4, 5))
     parser.add_argument("--order-id")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--execute", action="store_true")

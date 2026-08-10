@@ -14,6 +14,9 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$repo_root" \
   tests/test_p4ab_branching_pressure_summary.py \
   tests/test_p4ab_branching_pressure_workload.py \
   tests/test_p4ab_continuum_calibration.py \
+  tests/test_p4ae_five_arm_summary.py \
+  tests/test_p4ae_five_arm_workload.py \
+  tests/test_deepresearchbench_odr_workload.py \
   tests/test_p4ac_capacity_matched_summary.py \
   tests/test_p4ad_branching_exposure_workload.py \
   tests/test_p4ad_capacity_matched_summary.py \

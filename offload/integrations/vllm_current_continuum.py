@@ -3157,9 +3157,10 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 return
 
         self.continuum_stats["continuum_v6_pressure_unresolved_events"] += 1
-        raise RuntimeError(
-            "Continuum v6 could not resolve pin-induced admission pressure"
-        )
+        # Let the normal allocator decide whether its fallback can admit the
+        # request now or leave it queued. An unresolved soft-TTL release is an
+        # admission outcome, not an engine-fatal invariant violation.
+        return
 
     def _before_waiting_kv_allocation(
         self,

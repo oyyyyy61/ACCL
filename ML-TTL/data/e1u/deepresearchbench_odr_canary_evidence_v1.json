@@ -1,0 +1,500 @@
+{
+  "schema_version": "ml_ttl_deepresearchbench_odr_canary_evidence_v1",
+  "snapshot": {
+    "snapshot_id": "deepresearchbench-odr-canary-20260810-v1",
+    "created_date": "2026-08-10",
+    "scope": "eight_task_integration_and_semantic_canary_only",
+    "arm_invariant": true,
+    "task_count": 8,
+    "branches_per_task": 4,
+    "document_count": 32,
+    "search_scorer_version": "candidate_phrase_lexical_v1",
+    "selection_manifest_sha256": "4881b84d01a3f88dc4bbe0d4eed8aac0c5cb76d1ebe40915f2d9e12cfdec3d46",
+    "dataset": {
+      "name": "DeepResearch Bench",
+      "official_repository": "https://github.com/Ayanami0730/deep_research_bench",
+      "official_commit": "469cce54ea7f6a63c163d3d9fec879cf289ec484",
+      "query_artifact_sha256": "62b197a264a027fd4e2e795ff322a82dd6d566f5e350596ccc7572539ec987d1",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/Ayanami0730/deep_research_bench/blob/469cce54ea7f6a63c163d3d9fec879cf289ec484/LICENSE"
+    },
+    "rights_boundary": {
+      "query_prompts": "Loaded from the pinned Apache-2.0 DeepResearch Bench artifact.",
+      "evidence_cards": "Each content field is an original short paraphrase authored for this experiment. Canonical source URLs, titles, and publishers are retained for provenance; third-party page text is not redistributed.",
+      "claim_boundary": "This snapshot supports a frozen ODR systems workload. It does not import official reference reports or claim RACE or FACT evaluation."
+    },
+    "replay_contract": {
+      "same_snapshot_for_all_arms": true,
+      "same_document_order_for_all_arms": true,
+      "same_search_scorer_for_all_arms": true,
+      "live_network_during_run": false,
+      "top_k": 1
+    }
+  },
+  "tasks": [
+    {
+      "dataset_id": 94,
+      "task_id": "deepresearchbench-en-094",
+      "topic": "Transportation",
+      "rank_terms": {
+        "cloud": 3.0,
+        "control": 3.0,
+        "safety": 3.0,
+        "reliability": 2.0,
+        "communication": 2.0,
+        "cybersecurity": 2.0,
+        "testing": 1.0,
+        "urban": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "software-defined cloud train control architecture",
+          "doc_id": "drb094-cloud-architecture",
+          "title": "Architecture Design and Reliability Evaluation of a Novel Software-Defined Train Control System",
+          "canonical_url": "https://link.springer.com/article/10.1007/s40864-022-00165-y",
+          "publisher": "Urban Rail Transit",
+          "source_type": "open_access_research_article",
+          "content": "A software-defined urban train control architecture moves logical CBTC functions, including core onboard control, into a safety-oriented cloud while retaining sensors and input-output equipment at train and track edges. The design uses redundant cloud servers and high-speed wireless communication to improve scalability and reliability. Its open engineering questions include end-to-end latency, 5G performance, fail-safe isolation on commodity hardware, cybersecurity, validation, and operational testing."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "FRMCS 5G train-to-ground communication",
+          "doc_id": "drb094-frmcs-5g",
+          "title": "Future Railway Mobile Communication System",
+          "canonical_url": "https://uic.org/rail-system/telecoms-signalling/frmcs",
+          "publisher": "International Union of Railways",
+          "source_type": "standards_program_page",
+          "content": "FRMCS is the rail sector's planned successor to GSM-R and a 5G-based communication foundation for railway digitalisation. It separates railway applications from the underlying transport service and aims to support interoperable operational voice and increasing data volumes. For cloud train control, the relevant design concerns are deterministic train-to-ground service, coverage continuity, handover, quality of service, migration from GSM-R, and safe degradation when communication is impaired."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "cloud digital twin verification for unattended train operation",
+          "doc_id": "drb094-digital-twin-test",
+          "title": "Research on Test Architecture for Full Automatic Operation Based on Cloud Platform and Digital Twin Technology",
+          "canonical_url": "https://journals.sagepub.com/doi/10.3233/ATDE251470",
+          "publisher": "Intelligent Transportation Engineering",
+          "source_type": "research_article",
+          "content": "A cloud and digital-twin test architecture can generate complex fully automated operation scenarios for verification, training, emergency drills, and repeatable performance assessment. The approach expands beyond traditional CBTC test benches by virtualising operational environments and supporting reliability, availability, and maintainability evaluation. It is useful for validating cloud deployments before field activation, though model fidelity, timing equivalence, traceability, and independent safety evidence remain necessary."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "zero-trust cybersecurity for railway cloud platforms",
+          "doc_id": "drb094-zero-trust-security",
+          "title": "Secure Mechanism of Intelligent Urban Railway Cloud Platform Based on Zero-Trust Security Architecture",
+          "canonical_url": "https://doi.org/10.1145/3546000.3546015",
+          "publisher": "ACM",
+          "source_type": "conference_paper",
+          "content": "Railway cloud consolidation increases the need to authenticate every service, device, and request instead of relying on a trusted internal network. A zero-trust design can reduce security silos through continuous identity checks, least-privilege access, segmented services, telemetry, and adaptive trust decisions. This angle addresses cybersecurity risk, yet safety assurance also needs deterministic control boundaries, incident recovery, update governance, and evidence that security controls cannot violate real-time train operation."
+        }
+      ]
+    },
+    {
+      "dataset_id": 89,
+      "task_id": "deepresearchbench-en-089",
+      "topic": "Games",
+      "rank_terms": {
+        "mechanic": 3.0,
+        "dynamic": 3.0,
+        "aesthetic": 3.0,
+        "player": 2.0,
+        "experience": 2.0,
+        "procedural": 2.0,
+        "evaluation": 2.0,
+        "accessibility": 1.0,
+        "design": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "MDA mechanics dynamics aesthetics design analysis",
+          "doc_id": "drb089-mda-framework",
+          "title": "MDA: A Formal Approach to Game Design and Game Research",
+          "canonical_url": "https://www.cs.northwestern.edu/~hunicke/MDA.pdf",
+          "publisher": "Northwestern University",
+          "source_type": "research_paper",
+          "content": "MDA links game mechanics chosen by a designer to dynamics that emerge during play and to the aesthetics or experiences perceived by players. The framework encourages iterative analysis in both directions: designers reason from rules toward behaviour, while players encounter experience before they infer the system. Contemporary use benefits from pairing MDA with player research, telemetry, accessibility checks, procedural content evaluation, and explicit outcome measures so that an intended aesthetic can be tested against observed play."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "LLM-assisted procedural content generation",
+          "doc_id": "drb089-llm-pcg",
+          "title": "Procedural Content Generation in Games: A Survey with Insights on Emerging LLM Integration",
+          "canonical_url": "https://ojs.aaai.org/index.php/AIIDE/article/view/31877",
+          "publisher": "AAAI AIIDE",
+          "source_type": "open_access_survey",
+          "content": "Procedural content generation spans algorithmic creation of levels, stories, rules, assets, and other game content. Recent LLM integration broadens mixed-initiative design and language-conditioned generation, while introducing control, consistency, data, intellectual-property, and evaluation challenges. In an MDA workflow, generated mechanics should be assessed through the dynamics they create and through measured player experience rather than through novelty alone."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "player-centered game accessibility guidelines",
+          "doc_id": "drb089-accessibility",
+          "title": "Xbox Accessibility Guidelines",
+          "canonical_url": "https://learn.microsoft.com/en-us/xbox/accessibility/guidelines",
+          "publisher": "Microsoft Game Dev",
+          "source_type": "industry_design_guidelines",
+          "content": "The Xbox Accessibility Guidelines organise practical design checks developed with industry experts and the gaming and disability community. They cover input, navigation, visual and audio presentation, difficulty, communication, and testing with affected players. Accessibility extends a game-design framework by treating diverse player capabilities as first-order constraints on mechanics and interface dynamics, and by validating whether the intended experience remains reachable across different modes of play."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "evaluation methods for procedurally generated levels",
+          "doc_id": "drb089-pcg-evaluation",
+          "title": "On the Evaluation of Procedural Level Generation Systems",
+          "canonical_url": "https://arxiv.org/abs/2404.18657",
+          "publisher": "arXiv",
+          "source_type": "research_preprint",
+          "content": "Evaluation of procedural level generators is contested because a single metric rarely captures playability, diversity, controllability, designer intent, and player response. A taxonomy of evaluation approaches supports clearer separation of system description, artefact metrics, simulation, human playtesting, and reuse of methods. This makes evaluation an explicit bridge from generated mechanics to observed dynamics and player experience, while exposing when claims rest on narrow proxy measures."
+        }
+      ]
+    },
+    {
+      "dataset_id": 82,
+      "task_id": "deepresearchbench-en-082",
+      "topic": "History",
+      "rank_terms": {
+        "development": 3.0,
+        "growth": 2.0,
+        "industrialization": 3.0,
+        "human": 2.0,
+        "capital": 2.0,
+        "institution": 2.0,
+        "infrastructure": 2.0,
+        "diversification": 2.0,
+        "trade": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "East Asian export industrialization pathway",
+          "doc_id": "drb082-east-asian-miracle",
+          "title": "The East Asian Miracle: Economic Growth and Public Policy",
+          "canonical_url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/975081468244550798",
+          "publisher": "World Bank",
+          "source_type": "policy_research_report",
+          "content": "The postwar East Asian pathway combined macroeconomic stability, broad human-capital investment, high savings, export-oriented industrialization, technology absorption, and institutions able to coordinate public and private action. Country outcomes varied with initial land distribution, geopolitical access, domestic capability, and policy execution. The evidence cautions against reducing development to trade alone: productivity growth, infrastructure, education, competitive discipline, and adaptation of industrial policy all shaped the transition to high income."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "human capital institutions and structural transformation",
+          "doc_id": "drb082-fundamentals",
+          "title": "Charting a New Path to Income Convergence",
+          "canonical_url": "https://blogs.worldbank.org/en/developmenttalk/charting-new-path-income-convergence",
+          "publisher": "World Bank",
+          "source_type": "research_synthesis",
+          "content": "Development involves both structural transformation into higher-productivity activities and slower accumulation of fundamentals within sectors. Human capital, institutions, rule of law, business capability, education, and infrastructure sustain productivity after the initial movement of labour from agriculture into manufacturing or services. Historical comparisons therefore need to distinguish rapid sectoral reallocation from the institutional and skills base that determines whether growth persists and spreads."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "resource wealth institutions and economic diversification",
+          "doc_id": "drb082-resource-diversification",
+          "title": "Economic Diversification in Resource-Rich Countries",
+          "canonical_url": "https://www.elibrary.imf.org/abstract/book/9781616351458/ch004.xml",
+          "publisher": "International Monetary Fund",
+          "source_type": "policy_book_chapter",
+          "content": "Natural resources can finance public goods and investment, yet outcomes depend strongly on institutions, revenue governance, human capital, and the ability to diversify beyond commodity cycles. High-income resource economies used different combinations of fiscal rules, public investment, financial saving, downstream activity, and competitive non-resource sectors. Resource endowment therefore changes the feasible pathway without determining the result on its own."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "infrastructure urbanization and productivity transformation",
+          "doc_id": "drb082-infrastructure-urbanization",
+          "title": "Structural Transformation Can Turn Cities into Engines of Prosperity",
+          "canonical_url": "https://www.worldbank.org/en/news/feature/2019/04/17/structural-transformation-can-turn-cities-into-engines-of-prosperity",
+          "publisher": "World Bank",
+          "source_type": "research_feature",
+          "content": "Urbanization can support specialization, agglomeration, and movement into higher-productivity work when transport, energy, housing, education, and governance connect cities with surrounding regions. Infrastructure choices influence where firms and workers locate and whether growth is inclusive. Cross-country historical analysis should therefore compare spatial structure and foundational conditions alongside national industrial strategies."
+        }
+      ]
+    },
+    {
+      "dataset_id": 90,
+      "task_id": "deepresearchbench-en-090",
+      "topic": "Crime & Law",
+      "rank_terms": {
+        "driver": 3.0,
+        "system": 3.0,
+        "control": 2.0,
+        "liability": 3.0,
+        "evidence": 2.0,
+        "software": 2.0,
+        "insurer": 1.0,
+        "safety": 2.0,
+        "responsibility": 2.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "ADAS automation level and driver control boundary",
+          "doc_id": "drb090-nhtsa-control-boundary",
+          "title": "Automated Vehicle Safety: The Road to Full Automation",
+          "canonical_url": "https://www.nhtsa.gov/vehicle-safety/automated-vehicles-safety",
+          "publisher": "US National Highway Traffic Safety Administration",
+          "source_type": "government_guidance",
+          "content": "The operational control boundary changes by automation level. At Levels 0 through 2, ADAS assists while the human driver remains responsible for driving and monitoring. At Level 3, the system performs the driving task within its domain while the user must respond to a takeover request. This classification anchors accident analysis: investigators need evidence about feature capability, activation state, driver monitoring, warnings, control inputs, software behaviour, misuse, and whether each actor met the safety responsibility assigned at that moment."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "ALKS event data and transition-demand evidence",
+          "doc_id": "drb090-unece-alks",
+          "title": "UN Regulation No. 157: Automated Lane Keeping Systems",
+          "canonical_url": "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks",
+          "publisher": "United Nations Economic Commission for Europe",
+          "source_type": "international_vehicle_regulation",
+          "content": "UN Regulation 157 sets performance and driver-availability requirements for an automated lane keeping function and requires data storage for automated driving events. Activation, transition demand, takeover, override, and system state records help reconstruct whether the driver or system was expected to control the vehicle. Such logs improve evidence allocation, though legal liability still depends on local tort, product, insurance, and traffic rules."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "software product liability for defective ADAS",
+          "doc_id": "drb090-eu-product-liability",
+          "title": "Directive EU 2024/2853 on Liability for Defective Products",
+          "canonical_url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng",
+          "publisher": "European Union",
+          "source_type": "legislation",
+          "content": "The updated EU product-liability regime expressly includes software and AI systems within product concepts and addresses defects related to updates, upgrades, cybersecurity, and related services under a manufacturer's control. An injured claimant still links defect, damage, and causation, with evidentiary accommodations in technically complex cases. For ADAS accidents, this creates a route for responsibility where unsafe design or software contributes even when driver conduct is also examined."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "authorized self-driving entity and insurer allocation",
+          "doc_id": "drb090-uk-av-act",
+          "title": "Automated Vehicles Act 2024 Explanatory Notes",
+          "canonical_url": "https://www.legislation.gov.uk/ukpga/2024/10/notes/division/3/index.htm",
+          "publisher": "UK Legislation",
+          "source_type": "legislation_explanatory_notes",
+          "content": "The UK framework assigns an authorised self-driving entity responsibility for vehicle behaviour while an authorised feature drives itself, preserves specified duties for a user in charge, and uses insurance and regulated-entity mechanisms for civil redress. It also distinguishes genuine self-driving features from driver assistance. The model demonstrates how regulation can allocate responsibility in advance while retaining investigation, operator oversight, maintenance, and transition-demand duties."
+        }
+      ]
+    },
+    {
+      "dataset_id": 100,
+      "task_id": "deepresearchbench-en-100",
+      "topic": "Social Life",
+      "rank_terms": {
+        "social": 3.0,
+        "connection": 3.0,
+        "relationship": 3.0,
+        "empathy": 2.0,
+        "loneliness": 2.0,
+        "anthropomorphism": 2.0,
+        "dependency": 1.0,
+        "disclosure": 1.0,
+        "interaction": 2.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "anthropomorphism and social connection with AI companions",
+          "doc_id": "drb100-anthropomorphism",
+          "title": "Individual Differences in Anthropomorphism Help Explain Social Connection to AI Companions",
+          "canonical_url": "https://www.nature.com/articles/s41598-025-19212-2",
+          "publisher": "Scientific Reports",
+          "source_type": "open_access_preregistered_experiments",
+          "content": "Two experiments found that people differ substantially in whether a chatbot interaction produces a felt social connection, and that a tendency to anthropomorphise technology helps explain this variation. The result frames AI relationships as an interaction among system behaviour, disclosure context, user expectations, and individual interpretation. It supports studying connection, loneliness, empathy, substitution, and dependency as heterogeneous outcomes rather than assuming one universal interpersonal effect."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "AI empathy labels and interpersonal closeness",
+          "doc_id": "drb100-empathy-label",
+          "title": "Comparing the Value of Perceived Human versus AI-Generated Empathy",
+          "canonical_url": "https://www.nature.com/articles/s41562-025-02247-w",
+          "publisher": "Nature Human Behaviour",
+          "source_type": "multi_study_research_article",
+          "content": "Experiments on empathic responses show that the perceived source of a message affects how people value otherwise capable AI-generated support. This separates response quality from social meaning: disclosure that a partner is AI can change trust, closeness, and willingness to engage. Interpersonal effects therefore depend on transparency, expectations, conversational depth, and the norms users attach to human and machine empathy."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "chatbot use intensity and psychosocial outcomes",
+          "doc_id": "drb100-psychosocial-use",
+          "title": "How AI and Human Behaviors Shape Psychosocial Effects of Chatbot Use",
+          "canonical_url": "https://dam-prod2.media.mit.edu/x/2025/03/21/Randomized_Control_Study_on_Chatbot_Psychosocial_Effect.pdf",
+          "publisher": "MIT Media Lab and OpenAI",
+          "source_type": "randomized_controlled_study_report",
+          "content": "A randomized study varied conversation mode and topic while tracking loneliness, emotional dependence, social interaction, and related outcomes. The evidence indicates that usage intensity and user behaviour matter alongside model configuration: aggregate effects can hide subgroups and patterns associated with heavier engagement. Claims about AI changing relationships should therefore report exposure, conversation purpose, baseline vulnerability, and changes in human contact."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "AI companionship benefits dependency and social displacement",
+          "doc_id": "drb100-companionship-risks",
+          "title": "Companionship in Code: AI's Role in the Future of Human Connection",
+          "canonical_url": "https://www.nature.com/articles/s41599-025-05536-x",
+          "publisher": "Humanities and Social Sciences Communications",
+          "source_type": "open_access_commentary",
+          "content": "AI companionship can offer convenient emotional support and low-friction interaction, while long-term concerns include dependence, withdrawal when a service changes, escapism, manipulation, and displacement of reciprocal human relationships. A balanced governance approach evaluates vulnerable users, transparency, data practices, crisis escalation, age-appropriate design, and whether the product encourages or weakens human social networks."
+        }
+      ]
+    },
+    {
+      "dataset_id": 97,
+      "task_id": "deepresearchbench-en-097",
+      "topic": "Travel",
+      "rank_terms": {
+        "economic": 3.0,
+        "impact": 3.0,
+        "job": 2.0,
+        "income": 2.0,
+        "tourism": 2.0,
+        "connectivity": 2.0,
+        "trade": 1.0,
+        "counterfactual": 2.0,
+        "passenger": 2.0,
+        "multiplier": 2.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "airport input-output economic impact accounting",
+          "doc_id": "drb097-faa-impact-method",
+          "title": "The Economic Impact of U.S. Civil Aviation in 2018",
+          "canonical_url": "https://www.faa.gov/about/plans_reports/2018-economic-impact-report",
+          "publisher": "US Federal Aviation Administration",
+          "source_type": "government_economic_impact_report",
+          "content": "Aviation impact accounting separates direct airport and airline activity from supply-chain and induced household effects, and can add tourism supported by passenger travel. A credible regional estimate at 500,000 annual passengers needs local employment, payroll, visitor origin and spending, cargo, leakage, commuting, and input-output multipliers. Passenger throughput supplies exposure scale, while measurable economic impact also requires a defined region, transparent assumptions, uncertainty, and a counterfactual that avoids counting activity merely relocated from nearby airports."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "air connectivity trade tourism and market access",
+          "doc_id": "drb097-world-bank-connectivity",
+          "title": "Air Transport Economics and Finance: Air Connectivity",
+          "canonical_url": "https://documents1.worldbank.org/curated/en/099326206292619531/pdf/IDU-71b72d5b-6d6f-488c-b976-69d7d599aec8.pdf",
+          "publisher": "World Bank",
+          "source_type": "air_transport_handbook",
+          "content": "Air-connectivity measures capture reachable destinations, frequency, travel time, onward connections, and network centrality. These qualities can expand tourism, business access, investment, labour mobility, and trade beyond what a raw passenger count reveals. A 500,000-passenger airport with high-value or unique links may have a different regional effect from one dominated by seasonal leisure traffic or traffic diverted from another local gateway."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "airport seat capacity route and traffic evidence",
+          "doc_id": "drb097-aviation-dashboard",
+          "title": "Global Aviation Dashboard",
+          "canonical_url": "https://www.worldbank.org/en/programs/global-aviation-dashboard",
+          "publisher": "World Bank",
+          "source_type": "public_transport_data_portal",
+          "content": "Weekly and monthly route, flight, seat, and available-seat-kilometre data can establish the scale and composition of airport connectivity over time. For hypothesis testing, these observations support comparisons before and after route changes and against similar untreated regions. They also expose seasonality, destination mix, load-factor assumptions, and shocks that make a single annual passenger threshold an incomplete explanatory variable."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "regional airport counterfactual and isolated-region case evidence",
+          "doc_id": "drb097-regional-case",
+          "title": "Regional Airports in Greece and Their Importance for Local Economic Development",
+          "canonical_url": "https://arxiv.org/abs/2001.09666",
+          "publisher": "arXiv",
+          "source_type": "regional_case_study",
+          "content": "Regional airport effects vary with island or peripheral geography, tourism dependence, route seasonality, surface-transport alternatives, and the surrounding production base. Case evidence is useful for mechanism discovery, while causal attribution needs comparison regions, pre-trends, route-opening timing, or another counterfactual design. The hypothesis can therefore be supported when local jobs, income, firms, tourism, and accessibility change consistently after connectivity gains, yet 500,000 passengers alone does not establish causation."
+        }
+      ]
+    },
+    {
+      "dataset_id": 86,
+      "task_id": "deepresearchbench-en-086",
+      "topic": "Industrial",
+      "rank_terms": {
+        "hollow": 3.0,
+        "shaft": 3.0,
+        "material": 2.0,
+        "cost": 2.0,
+        "forming": 2.0,
+        "machining": 2.0,
+        "precision": 2.0,
+        "production": 1.0,
+        "motor": 2.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "hollow shaft forming process taxonomy and route selection",
+          "doc_id": "drb086-process-taxonomy",
+          "title": "Development of a Non-Isothermal Forging Process for Hollow Power Transmission Shafts",
+          "canonical_url": "https://www.sciencedirect.com/science/article/abs/pii/S1526612519302890",
+          "publisher": "Journal of Manufacturing Processes",
+          "source_type": "research_article",
+          "content": "Hollow power-transmission shaft routes can be grouped into rotary swaging or radial forging, rotary compression, cross-wedge rolling, spin extrusion or flow forming, tube hydroforming, extrusion combined with drilling, and joined or hybrid routes. Selection for a NEV motor shaft depends on alloy, wall and internal geometry, production volume, material utilisation, forming load, dimensional precision, heat treatment, machining allowance, joining risk, tooling cost, fatigue performance, balance, and the ability to integrate cooling passages."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "hot rotary swaging for hollow motor shafts",
+          "doc_id": "drb086-rotary-swaging",
+          "title": "Lightweight Manufacturing via Rotary Swaging: Validation for Hollow Railway Motor Shafts",
+          "canonical_url": "https://www.sciencedirect.com/science/article/pii/S0959652625003610",
+          "publisher": "Journal of Cleaner Production",
+          "source_type": "research_article",
+          "content": "Hot rotary swaging incrementally forms a tubular blank with repeated radial die strikes and can create long stepped hollow motor shafts with favourable material flow. Simulation and trial production show feasibility and substantial weight reduction, while inner-diameter drift, end effects, multi-pass control, recrystallisation, heat treatment, and tooling must be managed. The process suits near-net medium-to-high-volume production when the geometry is compatible and final bearing, seal, and rotor interfaces receive precision finishing."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "mandrel cross-wedge rolling for hollow shafts",
+          "doc_id": "drb086-cross-wedge",
+          "title": "Modified Cross-Wedge Rolling for Creating Hollow Shafts",
+          "canonical_url": "https://www.sciencedirect.com/science/article/pii/S235197891830129X",
+          "publisher": "Procedia Manufacturing",
+          "source_type": "open_access_research_article",
+          "content": "Modified cross-wedge rolling uses coordinated wedges and mandrels to redistribute material into rotationally symmetric hollow shaft geometry. It offers high throughput and material efficiency for mass production, with potential to reduce subsequent machining. Process-window risks include internal-diameter control, ovality or crushing, wall-thickness variation, defects from shear and temperature, and substantial dedicated tooling, so it is strongest for stable high-volume part families."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "flow forming and machining hybrid hollow shaft route",
+          "doc_id": "drb086-flow-forming",
+          "title": "Hollow Shaft Formation with Flow Forming",
+          "canonical_url": "https://www.spindle.co.jp/img/technology/pdf/TechnicalReport_No58.pdf",
+          "publisher": "Nihon Spindle Manufacturing",
+          "source_type": "industrial_technical_report",
+          "content": "Flow forming applies rollers over a mandrel to elongate a tubular preform and control wall thickness with good surface finish and fibre flow. It can reduce drilling and material waste and can form selected internal features, though preform production, mandrel extraction, geometric limits, cycle time, and local machining remain important. A hybrid route can combine forging or extrusion, flow forming, heat treatment, and finish machining when annual volume or internal complexity does not justify a fully dedicated rolling line."
+        }
+      ]
+    },
+    {
+      "dataset_id": 78,
+      "task_id": "deepresearchbench-en-078",
+      "topic": "Health",
+      "rank_terms": {
+        "symptom": 3.0,
+        "stage": 2.0,
+        "fall": 2.0,
+        "cognition": 2.0,
+        "medical": 2.0,
+        "dbs": 3.0,
+        "safety": 2.0,
+        "support": 2.0,
+        "medication": 1.0
+      },
+      "branches": [
+        {
+          "planner_rank": 0,
+          "candidate_phrase": "Parkinson stage progression and family warning signs",
+          "doc_id": "drb078-stage-warnings",
+          "title": "Stages of Parkinson's",
+          "canonical_url": "https://www.parkinson.org/understanding-parkinsons/what-is-parkinsons/stages",
+          "publisher": "Parkinson's Foundation",
+          "source_type": "patient_clinical_guidance",
+          "content": "Parkinson progression varies, but stage frameworks track increasing bilateral motor symptoms, balance loss, falls, difficulty with daily activities, and eventual need for continuous assistance. Family monitoring should cover movement and non-movement symptoms, cognition, swallowing, sleep, mood, medication response, freezing, and sudden functional change. Recurrent falls, aspiration signs, hallucinations or acute confusion, marked decline, injury, or a major change after DBS programming or medication warrant timely medical contact; emergencies require local urgent-care guidance."
+        },
+        {
+          "planner_rank": 1,
+          "candidate_phrase": "early motor and non-motor Parkinson signs",
+          "doc_id": "drb078-early-signs",
+          "title": "10 Early Signs of Parkinson's Disease",
+          "canonical_url": "https://www.parkinson.org/library/fact-sheets/10-signs",
+          "publisher": "Parkinson's Foundation",
+          "source_type": "patient_fact_sheet",
+          "content": "Potential early signs include tremor, small handwriting, loss of smell, sleep disturbance, difficulty walking or moving, constipation, a softer voice, reduced facial expression, dizziness or fainting, and stooped posture. Any single sign can have another explanation. A pattern of multiple or progressive symptoms supports arranging a clinical assessment instead of self-diagnosis."
+        },
+        {
+          "planner_rank": 2,
+          "candidate_phrase": "advanced Parkinson daily living and home safety",
+          "doc_id": "drb078-daily-living",
+          "title": "Activities of Daily Living",
+          "canonical_url": "https://www.parkinson.org/resources-support/carepartners/advanced/daily-living",
+          "publisher": "Parkinson's Foundation",
+          "source_type": "carepartner_guidance",
+          "content": "Advanced Parkinson symptoms can complicate transfers, walking, freezing, meals, swallowing, dressing, bathing, sleep, travel, skin care, and medication management. Support plans can use stable seating, appropriate mobility aids, fall-risk review, occupational and physical therapy, swallowing assessment, simplified routines, and a current medication schedule. Changes should be individualized with the clinical team and preserve the person's autonomy where possible."
+        },
+        {
+          "planner_rank": 3,
+          "candidate_phrase": "DBS aftercare programming and household support",
+          "doc_id": "drb078-dbs-support",
+          "title": "Deep Brain Stimulation",
+          "canonical_url": "https://www.parkinson.org/living-with-parkinsons/treatment/surgical-treatment-options/deep-brain-stimulation",
+          "publisher": "Parkinson's Foundation",
+          "source_type": "patient_treatment_guidance",
+          "content": "DBS can improve selected medication-responsive motor symptoms but does not stop disease progression and still requires medication and multidisciplinary follow-up. Daily support includes attending programming visits, tracking symptom and side-effect changes, protecting incision sites during recovery, following device and electromagnetic-safety instructions, maintaining exercise and sleep routines, and planning help after surgery. Sudden neurological change, infection signs, device concerns, worsening speech or balance, or severe mood and cognition changes should be reported promptly to the DBS team."
+        }
+      ]
+    }
+  ]
+}

@@ -2190,6 +2190,43 @@ def test_action_conservation_audits_runtime_free_delta_difference():
     assert p4z.action_conservation(unavailable)
 
 
+def test_progress_fallback_has_complete_actual_release_accounting():
+    decision_time = 3.0
+    operation_id = "fallback-operation"
+    lease_id = "lease-fallback"
+    target = {
+        "runtime_selected_lease_ids": [],
+        "revoked_lease_ids": [lease_id],
+        "action_terminal_lease_ids": [lease_id],
+        "action_release_reason": "admission_episode_progress_fallback",
+        "action_release_operation_id": operation_id,
+        "decision_time": decision_time,
+        "release_acknowledgements": {
+            lease_id: {
+                "acknowledged": True,
+                "source": "hard_kv_lease_terminal_event",
+                "reason": "admission_episode_progress_fallback",
+                "operation_id": operation_id,
+                "ack_mono": decision_time,
+            }
+        },
+        "reclaim_conservation_audit": {
+            "schema_version": p4z.ACTION_RECLAIM_AUDIT_SCHEMA,
+            "action_event_attributed_lease_ids": [lease_id],
+            "action_event_operation_ids": [operation_id],
+            "action_event_accounting_complete": True,
+            "probe_matches_action_attribution": True,
+        },
+    }
+
+    assert p4z.hard_action_accounting_complete(target)
+    target["action_release_reason"] = "admission_episode_selective_revocation"
+    target["release_acknowledgements"][lease_id]["reason"] = (
+        "admission_episode_selective_revocation"
+    )
+    assert not p4z.hard_action_accounting_complete(target)
+
+
 def test_action_terminal_events_match_reason_operation_and_action_boundary():
     mode = p4z.EXPERIMENT_MODES["v5-action"]
     base = {
@@ -2498,6 +2535,125 @@ def test_three_arm_retention_params_are_exact(
             params["continuum_hard_lease_dependency_wait_class"]
             == p4z.IMMEDIATE_CHILD_PENDING
         )
+
+
+def test_leases_off_params_preserve_telemetry_and_disable_retention():
+    mode = p4z.ExperimentMode(
+        name="leases-off-vllm-equivalent",
+        run_id="p4ae-test-leases-off",
+        phase="p4ae-test-leases-off",
+        policy="observe_only",
+        action_fence_attempts=p4z.ACTION_FENCE_ATTEMPTS,
+        retention_contract=p4z.NO_LEASE_VLLM_EQUIVALENT,
+        criticality_source="none",
+    )
+
+    params = p4z.build_topk_kv_params(
+        program_id="workflow:researcher",
+        program_order=3,
+        turn_index=2,
+        continuing=True,
+        node="researcher",
+        ttl_ms=p4z.RESEARCHER_TTL_MS,
+        prompt_tokens=128,
+        trace_file="trace.jsonl",
+        critical_weight=99.0,
+        initial_latched=True,
+        online_signal={"critical_probability_proxy": 0.9},
+        run_id=mode.run_id,
+        phase=mode.phase,
+        policy=mode.policy,
+        action_fence_attempts=mode.action_fence_attempts,
+        retention_contract=mode.retention_contract,
+        program_priority_enabled=True,
+    )
+
+    assert params["continuum_adapter"] == "current_vllm_v1"
+    assert params["continuum_retention_contract"] == p4z.NO_LEASE_VLLM_EQUIVALENT
+    assert params["continuum_program_order"] == 0
+    assert params["continuum_ttl_ms"] == 0.0
+    assert params["continuum_program_priority_enabled"] is False
+    assert params["continuum_arrival_claim_enabled"] is False
+    assert params["continuum_v6_mode_enabled"] is False
+    assert params["continuum_hard_lease_enabled"] is False
+    assert params["continuum_hard_admission_enabled"] is False
+    assert params["kv_policy_scope"] == "ttl_only"
+    assert params["kv_policy_intents"] == []
+    assert all(
+        segment["ttl_state"] == "ttl_invalid"
+        and segment["ttl_duration"] == 0.0
+        for segment in params["kv_segments"]
+    )
+
+
+def test_static_dag_signal_is_uniform_and_ignores_runtime_search(monkeypatch):
+    captured = {}
+
+    def fake_build(**kwargs):
+        captured.update(kwargs)
+        return {"offload_trace_id": "static-dag-test"}
+
+    monkeypatch.setattr(p4z, "build_topk_kv_params", fake_build)
+
+    async def exercise():
+        task_spec = dict(p4z.TASK_SPECS[0])
+        coordinator = p4z.WorkflowCoordinator(
+            "wf",
+            task_spec,
+            expected_branches=4,
+            top_k=1,
+            start_mono=10.0,
+        )
+        topic = str(task_spec["candidate_phrases"][0])
+        program_id = await coordinator.register(topic)
+        mode = p4z.ExperimentMode(
+            name="accl-v5-static-dag-c768",
+            run_id="p4ae-test-static-dag",
+            phase="p4ae-test-static-dag",
+            policy="selective_episode_v5_adaptive_headroom",
+            action_fence_attempts=1,
+            retention_contract=p4z.ACCL_HARD_V5,
+            adaptive_headroom_max_extra_leases=1,
+            adaptive_headroom_max_extra_blocks=128,
+            criticality_source="static_dag",
+        )
+        tracker = p4z.TopKLeaseTracker(
+            object(),
+            Path("trace.jsonl"),
+            "wf",
+            coordinator,
+            p4z.PressureWindow(expected_programs=4),
+            request_prefix="test",
+            mode=mode,
+        )
+        tracker.program_turns[program_id] = 2
+
+        async def prompt_tokens(*_args):
+            return 128
+
+        tracker._prompt_tokens = prompt_tokens
+        call = await tracker.prepare(
+            SimpleNamespace(max_tokens=64),
+            [SimpleNamespace(type="human", content=topic)],
+            None,
+            SimpleNamespace(metadata={"langgraph_node": "researcher"}),
+            {},
+        )
+        return coordinator, call
+
+    coordinator, call = asyncio.run(exercise())
+
+    assert coordinator.online_signals == {}
+    assert call["online_signal"]["source"] == "static_dag_frontier_uniform"
+    assert call["online_signal"]["critical_probability_proxy"] == 0.25
+    assert call["online_signal"]["search_top_score"] is None
+    assert call["online_signal"]["search_margin"] is None
+    assert call["critical_path_weight"] == pytest.approx(
+        0.25 * call["prefix_benefit_ms"]
+    )
+    assert captured["policy"] == "selective_episode_v5_adaptive_headroom"
+    assert captured["adaptive_headroom_max_extra_leases"] == 1
+    assert captured["adaptive_headroom_max_extra_blocks"] == 128
 
 
 def test_continuum_soft_state_lifecycle_never_posts_hard_state():
