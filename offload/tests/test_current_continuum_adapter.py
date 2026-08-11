@@ -49,6 +49,7 @@ def _hard_params(
     overlimit_policy: str = HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
     adaptive_headroom_max_extra_leases: int = 1,
     adaptive_headroom_max_extra_blocks: int = 128,
+    adaptive_headroom_off_critical_non_confirmed_only: bool = False,
 ):
     return CurrentVLLMContinuumAdapter(block_size=16).build_kv_params(
         program_id=program_id,
@@ -79,6 +80,9 @@ def _hard_params(
         ),
         hard_admission_adaptive_headroom_max_extra_blocks=(
             adaptive_headroom_max_extra_blocks
+        ),
+        hard_admission_adaptive_headroom_off_critical_non_confirmed_only=(
+            adaptive_headroom_off_critical_non_confirmed_only
         ),
         run_id="p0b1-run",
         phase="p0b1",
@@ -331,6 +335,28 @@ def test_current_adapter_accepts_online_expected_loss_policy():
     assert params["continuum_hard_admission_policy"] == "selective_episode_v5"
     assert params["continuum_hard_lease_critical_path_weight"] == 123.5
     assert params["continuum_hard_admission_subset_limit"] == 6
+    assert (
+        params[
+            "continuum_hard_admission_adaptive_headroom_"
+            "off_critical_non_confirmed_only"
+        ]
+        is False
+    )
+
+
+def test_current_adapter_enables_bounded_headroom_extra_eligibility():
+    params = _hard_params(
+        admission_policy="selective_episode_v5_adaptive_headroom",
+        adaptive_headroom_off_critical_non_confirmed_only=True,
+    )
+
+    assert (
+        params[
+            "continuum_hard_admission_adaptive_headroom_"
+            "off_critical_non_confirmed_only"
+        ]
+        is True
+    )
 
 
 def test_current_adapter_accepts_budget_matched_criticality_blind_policy():
@@ -716,6 +742,51 @@ def test_adaptive_headroom_allows_confirmed_but_rejects_arrived_and_over_budget(
     )
 
     assert selected is confirmed
+
+
+def test_adaptive_headroom_eligibility_only_adds_off_critical_unconfirmed_extra():
+    def subset(lease_ids, *, reclaim, confirmed=0, critical=0, weight=0.0):
+        return SimpleNamespace(
+            lease_ids=lease_ids,
+            arrived_lease_count=0,
+            confirmed_pending_lease_count=confirmed,
+            critical_pending_lease_count=critical,
+            critical_path_weight=weight,
+            retained_tokens=16,
+            logical_ttl_token_ms=16.0,
+            remaining_horizon_token_ms=8.0,
+            counterfactual=SimpleNamespace(
+                marginal_reclaimable_blocks=reclaim,
+                kv_admission_flip=True,
+            ),
+        )
+
+    base = subset(("base",), reclaim=8)
+    confirmed = subset(("base", "confirmed"), reclaim=16, confirmed=1)
+    critical = subset(("base", "critical"), reclaim=16, critical=1)
+    off_critical = subset(("base", "off-critical"), reclaim=16)
+
+    only_ineligible = (
+        CurrentVLLMContinuumScheduler._hard_admission_select_adaptive_headroom_subset(
+            [base, confirmed, critical],
+            base,
+            max_extra_leases=1,
+            max_extra_blocks=128,
+            off_critical_non_confirmed_extra_only=True,
+        )
+    )
+    eligible = (
+        CurrentVLLMContinuumScheduler._hard_admission_select_adaptive_headroom_subset(
+            [base, confirmed, critical, off_critical],
+            base,
+            max_extra_leases=1,
+            max_extra_blocks=128,
+            off_critical_non_confirmed_extra_only=True,
+        )
+    )
+
+    assert only_ineligible is base
+    assert eligible is off_critical
 
 
 def test_criticality_blind_selector_matches_aware_budget_and_uses_only_cost():

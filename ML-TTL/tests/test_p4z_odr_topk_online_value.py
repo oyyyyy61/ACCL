@@ -2,6 +2,8 @@ import asyncio
 import copy
 import json
 import runpy
+import time
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -1648,6 +1650,102 @@ def test_nonterminal_supervisor_confirms_next_continuation():
     assert tracker.rows[-1]["state_event"] == tracker.state_events[0]
 
 
+def test_dependency_lifecycle_mode_changes_only_the_lifecycle_flag():
+    current = p4z.EXPERIMENT_MODES["accl-v5-adaptive-headroom-c768"]
+    lifecycle = p4z.EXPERIMENT_MODES[p4z.DEPENDENCY_LIFECYCLE_MODE]
+
+    assert lifecycle.dependency_lifecycle_enabled is True
+    assert current.dependency_lifecycle_enabled is False
+    assert replace(
+        lifecycle,
+        name=current.name,
+        run_id=current.run_id,
+        phase=current.phase,
+        dependency_lifecycle_enabled=False,
+    ) == current
+
+
+def test_dependency_lifecycle_defers_then_promotes_fanout_lease():
+    class FakeControl:
+        def __init__(self):
+            self.calls = []
+
+        async def post(self, path, payload=None):
+            self.calls.append((path, payload))
+            return {"status": "updated"}
+
+    async def exercise():
+        control = FakeControl()
+        coordinator = p4z.WorkflowCoordinator(
+            "wf",
+            dict(p4z.TASK_SPECS[0]),
+            expected_branches=4,
+            top_k=1,
+        )
+        tracker = p4z.TopKLeaseTracker(
+            control,
+            Path("trace.jsonl"),
+            "wf",
+            coordinator,
+            p4z.PressureWindow(expected_programs=4),
+            request_prefix="test",
+            mode=p4z.EXPERIMENT_MODES[p4z.DEPENDENCY_LIFECYCLE_MODE],
+        )
+        result = SimpleNamespace(
+            generations=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        tool_calls=[
+                            {"name": "ConductResearch"} for _ in range(4)
+                        ],
+                        usage_metadata={},
+                    ),
+                    generation_info={"finish_reason": "tool_calls"},
+                )
+            ]
+        )
+        parent_call = {
+            "node": "supervisor",
+            "turn_index": 1,
+            "program_id": "wf:supervisor",
+            "prefix_benefit_ms": 123.0,
+            "submit_mono": time.monotonic(),
+            "continuing": True,
+            "dependency_wait_class": p4z.FANOUT_JOIN_PENDING,
+            "dependency_wait_deadline_mono": coordinator.barrier_deadline_mono,
+        }
+        await tracker.finish(parent_call, result)
+
+        tracker.program_turns["wf:supervisor"] = 2
+
+        async def prompt_tokens(*_args):
+            return 128
+
+        tracker._prompt_tokens = prompt_tokens
+        child_call = await tracker.prepare(
+            SimpleNamespace(max_tokens=64),
+            [],
+            None,
+            SimpleNamespace(metadata={"langgraph_node": "supervisor"}),
+            {},
+        )
+        return control, tracker, child_call
+
+    control, tracker, child_call = asyncio.run(exercise())
+
+    assert [payload["state"] for _path, payload in control.calls] == [
+        "critical_pending",
+        "confirmed_pending",
+    ]
+    deferred, promoted = tracker.state_events
+    assert deferred["source"] == "supervisor_fanout_deferred"
+    assert promoted["source"] == "fanout_join_ready"
+    assert promoted["cause"] == "fanout_join_closed"
+    assert child_call["dependency_lifecycle_event"] == promoted
+    assert promoted["ack_mono"] <= child_call["submit_mono"]
+    assert tracker.pending_dependencies[("wf:supervisor", 2)] == promoted
+
+
 def test_scheduler_drain_snapshots_are_merged_without_duplicate_events():
     first = {
         "used_blocks": 100,
@@ -2731,6 +2829,7 @@ def test_turn2_source_lease_is_locally_tracked_until_cleanup():
     [
         ("accl-v5-action-c768", True, False, False),
         ("accl-v5-adaptive-headroom-c768", True, False, False),
+        (p4z.BOUNDED_REPAIR_MODE, True, False, False),
         (p4z.RANKED_FALLBACK_MODE, True, False, False),
         ("fixed-observe-c768", True, False, False),
         ("continuum-v6-c768", False, True, True),
@@ -2761,6 +2860,9 @@ def test_three_arm_retention_params_are_exact(
         program_priority_enabled=True,
         adaptive_headroom_max_extra_leases=(mode.adaptive_headroom_max_extra_leases),
         adaptive_headroom_max_extra_blocks=(mode.adaptive_headroom_max_extra_blocks),
+        adaptive_headroom_off_critical_non_confirmed_only=(
+            mode.adaptive_headroom_off_critical_non_confirmed_only
+        ),
         hard_admission_overlimit_policy=(mode.hard_admission_overlimit_policy),
     )
 
@@ -2773,15 +2875,27 @@ def test_three_arm_retention_params_are_exact(
     assert params["continuum_hard_admission_adaptive_headroom_max_extra_leases"] == (
         1
         if mode_name
-        in {"accl-v5-adaptive-headroom-c768", p4z.RANKED_FALLBACK_MODE}
+        in {
+            "accl-v5-adaptive-headroom-c768",
+            p4z.BOUNDED_REPAIR_MODE,
+            p4z.RANKED_FALLBACK_MODE,
+        }
         else 0
     )
     assert params["continuum_hard_admission_adaptive_headroom_max_extra_blocks"] == (
         128
         if mode_name
-        in {"accl-v5-adaptive-headroom-c768", p4z.RANKED_FALLBACK_MODE}
+        in {
+            "accl-v5-adaptive-headroom-c768",
+            p4z.BOUNDED_REPAIR_MODE,
+            p4z.RANKED_FALLBACK_MODE,
+        }
         else 0
     )
+    assert params[
+        "continuum_hard_admission_adaptive_headroom_"
+        "off_critical_non_confirmed_only"
+    ] == (mode_name == p4z.BOUNDED_REPAIR_MODE)
     assert params["continuum_hard_admission_overlimit_policy"] == (
         p4z.HARD_ADMISSION_OVERLIMIT_V5_RANKED_PREFIX
         if mode_name == p4z.RANKED_FALLBACK_MODE

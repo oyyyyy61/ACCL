@@ -139,7 +139,19 @@ DEVELOPMENT_MATRIX_IDS = frozenset(
         DEVELOPMENT_P4AD_CAPACITY_MATCHED_C512_E4_MATRIX_ID,
     }
 )
-DEVELOPMENT_ONLY_MODE_NAMES = frozenset({"accl-v5-adaptive-headroom-c768"})
+BOUNDED_REPAIR_MODE = (
+    "accl-v5-adaptive-headroom-off-critical-non-confirmed-c768"
+)
+DEPENDENCY_LIFECYCLE_MODE = (
+    "accl-v5-adaptive-headroom-dependency-lifecycle-c768"
+)
+DEVELOPMENT_ONLY_MODE_NAMES = frozenset(
+    {
+        "accl-v5-adaptive-headroom-c768",
+        BOUNDED_REPAIR_MODE,
+        DEPENDENCY_LIFECYCLE_MODE,
+    }
+)
 ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES = 1
 ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS = 128
 HARD_ADMISSION_OVERLIMIT_RELEASE_ALL = "release_all"
@@ -351,6 +363,8 @@ class ExperimentMode:
     retention_contract: str = ACCL_HARD_V5
     adaptive_headroom_max_extra_leases: int = 0
     adaptive_headroom_max_extra_blocks: int = 0
+    adaptive_headroom_off_critical_non_confirmed_only: bool = False
+    dependency_lifecycle_enabled: bool = False
     hard_admission_overlimit_policy: str = HARD_ADMISSION_OVERLIMIT_RELEASE_ALL
     continuum_ttl_strategy: str = "frozen_topology"
     criticality_source: str = "online"
@@ -393,6 +407,25 @@ class ExperimentMode:
             or self.adaptive_headroom_max_extra_blocks != 0
         ):
             raise ValueError("adaptive headroom budget requires the adaptive policy")
+        if not isinstance(
+            self.adaptive_headroom_off_critical_non_confirmed_only,
+            bool,
+        ):
+            raise ValueError("adaptive headroom extra eligibility flag must be boolean")
+        if self.adaptive_headroom_off_critical_non_confirmed_only and (
+            self.policy != "selective_episode_v5_adaptive_headroom"
+            or self.retention_contract != ACCL_HARD_V5
+        ):
+            raise ValueError(
+                "adaptive headroom extra eligibility requires adaptive ACCL v5"
+            )
+        if not isinstance(self.dependency_lifecycle_enabled, bool):
+            raise ValueError("dependency lifecycle flag must be boolean")
+        if self.dependency_lifecycle_enabled and (
+            self.policy != "selective_episode_v5_adaptive_headroom"
+            or self.retention_contract != ACCL_HARD_V5
+        ):
+            raise ValueError("dependency lifecycle requires adaptive ACCL v5")
         if self.hard_admission_overlimit_policy not in (
             HARD_ADMISSION_OVERLIMIT_POLICIES
         ):
@@ -449,6 +482,12 @@ class ExperimentMode:
         return {
             "accl-v5-action-c768": "accl_v5_action_c768",
             "accl-v5-adaptive-headroom-c768": ("accl_v5_adaptive_headroom_c768"),
+            BOUNDED_REPAIR_MODE: (
+                "accl_v5_adaptive_headroom_off_critical_non_confirmed_c768"
+            ),
+            DEPENDENCY_LIFECYCLE_MODE: (
+                "accl_v5_adaptive_headroom_dependency_lifecycle_c768"
+            ),
             RANKED_FALLBACK_MODE: (
                 "accl_v5_adaptive_headroom_ranked_fallback_c768"
             ),
@@ -569,6 +608,30 @@ EXPERIMENT_MODES = {
         retention_contract=ACCL_HARD_V5,
         adaptive_headroom_max_extra_leases=ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
         adaptive_headroom_max_extra_blocks=ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
+    ),
+    BOUNDED_REPAIR_MODE: ExperimentMode(
+        name=BOUNDED_REPAIR_MODE,
+        run_id="accl_bounded_headroom_repair_c768_v1",
+        phase="accl-bounded-headroom-repair-c768-v1",
+        policy="selective_episode_v5_adaptive_headroom",
+        action_fence_attempts=1,
+        compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
+        retention_contract=ACCL_HARD_V5,
+        adaptive_headroom_max_extra_leases=ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
+        adaptive_headroom_max_extra_blocks=ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
+        adaptive_headroom_off_critical_non_confirmed_only=True,
+    ),
+    DEPENDENCY_LIFECYCLE_MODE: ExperimentMode(
+        name=DEPENDENCY_LIFECYCLE_MODE,
+        run_id="accl_dependency_lifecycle_c768_m1_v1",
+        phase="accl-dependency-lifecycle-c768-m1-v1",
+        policy="selective_episode_v5_adaptive_headroom",
+        action_fence_attempts=1,
+        compression_max_tokens=REMEDIATION_COMPRESSION_MAX_TOKENS,
+        retention_contract=ACCL_HARD_V5,
+        adaptive_headroom_max_extra_leases=ADAPTIVE_HEADROOM_MAX_EXTRA_LEASES,
+        adaptive_headroom_max_extra_blocks=ADAPTIVE_HEADROOM_MAX_EXTRA_BLOCKS,
+        dependency_lifecycle_enabled=True,
     ),
     RANKED_FALLBACK_MODE: ExperimentMode(
         name=RANKED_FALLBACK_MODE,
@@ -1643,6 +1706,7 @@ def build_topk_kv_params(
     program_priority_enabled: bool = False,
     adaptive_headroom_max_extra_leases: int = 0,
     adaptive_headroom_max_extra_blocks: int = 0,
+    adaptive_headroom_off_critical_non_confirmed_only: bool = False,
     hard_admission_overlimit_policy: str = HARD_ADMISSION_OVERLIMIT_RELEASE_ALL,
 ) -> dict[str, Any]:
     if retention_contract not in RETENTION_CONTRACTS:
@@ -1698,6 +1762,10 @@ def build_topk_kv_params(
             "continuum_hard_admission_adaptive_headroom_max_extra_blocks": (
                 adaptive_headroom_max_extra_blocks
             ),
+            (
+                "continuum_hard_admission_adaptive_headroom_"
+                "off_critical_non_confirmed_only"
+            ): bool(adaptive_headroom_off_critical_non_confirmed_only),
             "offload_run_id": run_id,
             "offload_phase": phase,
             "offload_trace_id": (f"continuum:p4z:{program_id}:turn-{turn_index}"),
@@ -1969,11 +2037,14 @@ class TopKLeaseTracker(p4v.LeaseTracker):
                 if (program_id, turn_index) in self.pending_dependencies
                 else None
             )
-            consumed_dependency_wait_class = (
-                self.pending_dependencies[consumes_dependency_key].get(
-                    "dependency_wait_class"
-                )
+            consumed_dependency = (
+                dict(self.pending_dependencies[consumes_dependency_key])
                 if consumes_dependency_key is not None
+                else None
+            )
+            consumed_dependency_wait_class = (
+                consumed_dependency.get("dependency_wait_class")
+                if consumed_dependency is not None
                 else None
             )
         prompt_kwargs = dict(kwargs)
@@ -2081,6 +2152,11 @@ class TopKLeaseTracker(p4v.LeaseTracker):
                 "prefix_benefit_ms": benefit_ms,
                 "expected_critical_loss_ms": critical_weight,
             }
+        dependency_lifecycle_event = await self._promote_fanout_dependency(
+            program_id=program_id,
+            turn_index=turn_index,
+            dependency=consumed_dependency,
+        )
         submit_mono = time.monotonic()
         dependency_wait_class, dependency_wait_deadline_mono = (
             dependency_wait_contract(
@@ -2118,6 +2194,9 @@ class TopKLeaseTracker(p4v.LeaseTracker):
             adaptive_headroom_max_extra_blocks=(
                 self.mode.adaptive_headroom_max_extra_blocks
             ),
+            adaptive_headroom_off_critical_non_confirmed_only=(
+                self.mode.adaptive_headroom_off_critical_non_confirmed_only
+            ),
             hard_admission_overlimit_policy=(
                 self.mode.hard_admission_overlimit_policy
             ),
@@ -2141,6 +2220,7 @@ class TopKLeaseTracker(p4v.LeaseTracker):
             "produced_dependency_wait_class": dependency_wait_class,
             "consumed_dependency_wait_class": consumed_dependency_wait_class,
             "wait_class": consumed_dependency_wait_class,
+            "dependency_lifecycle_event": dependency_lifecycle_event,
             "dependency_wait_deadline_mono": dependency_wait_deadline_mono,
             "ttl_ms": ttl_ms,
             "ttl_decision": ttl_decision,
@@ -2170,6 +2250,33 @@ class TopKLeaseTracker(p4v.LeaseTracker):
             "kv_transfer_params": params,
             "_consumes_dependency_key": consumes_dependency_key,
         }
+
+    async def _promote_fanout_dependency(
+        self,
+        *,
+        program_id: str,
+        turn_index: int,
+        dependency: dict[str, Any] | None,
+    ) -> dict[str, Any] | None:
+        if (
+            not self.mode.dependency_lifecycle_enabled
+            or dependency is None
+            or dependency.get("state") != "critical_pending"
+            or dependency.get("dependency_wait_class") != FANOUT_JOIN_PENDING
+        ):
+            return None
+        return await self._state_update(
+            program_id=program_id,
+            expected_child_turn_index=turn_index,
+            state="confirmed_pending",
+            critical_path_weight=float(dependency["critical_path_weight"]),
+            source="fanout_join_ready",
+            cause="fanout_join_closed",
+            dependency_wait_class=FANOUT_JOIN_PENDING,
+            dependency_wait_deadline_mono=dependency.get(
+                "dependency_wait_deadline_mono"
+            ),
+        )
 
     async def _state_update(
         self,
@@ -2524,12 +2631,22 @@ class TopKLeaseTracker(p4v.LeaseTracker):
                     ),
                 )
             else:
+                deferred_fanout = (
+                    self.mode.dependency_lifecycle_enabled
+                    and expected_wait_class == FANOUT_JOIN_PENDING
+                )
                 state_event = await self._state_update(
                     program_id=str(call["program_id"]),
                     expected_child_turn_index=turn_index + 1,
-                    state="confirmed_pending",
+                    state=(
+                        "critical_pending" if deferred_fanout else "confirmed_pending"
+                    ),
                     critical_path_weight=float(call["prefix_benefit_ms"]),
-                    source="supervisor_continuation",
+                    source=(
+                        "supervisor_fanout_deferred"
+                        if deferred_fanout
+                        else "supervisor_continuation"
+                    ),
                     cause=(
                         "fanout_join_pending"
                         if expected_wait_class == FANOUT_JOIN_PENDING
@@ -7370,6 +7487,12 @@ async def run_canary(
                 "adaptive_headroom_max_extra_blocks": (
                     mode.adaptive_headroom_max_extra_blocks
                 ),
+                "adaptive_headroom_off_critical_non_confirmed_only": (
+                    mode.adaptive_headroom_off_critical_non_confirmed_only
+                ),
+                "dependency_lifecycle_enabled": (
+                    mode.dependency_lifecycle_enabled
+                ),
                 "hard_admission_overlimit_policy": (
                     mode.hard_admission_overlimit_policy
                 ),
@@ -7491,6 +7614,10 @@ def _experiment_config(
         "retention_contract": mode.retention_contract,
         "adaptive_headroom_max_extra_leases": (mode.adaptive_headroom_max_extra_leases),
         "adaptive_headroom_max_extra_blocks": (mode.adaptive_headroom_max_extra_blocks),
+        "adaptive_headroom_off_critical_non_confirmed_only": (
+            mode.adaptive_headroom_off_critical_non_confirmed_only
+        ),
+        "dependency_lifecycle_enabled": mode.dependency_lifecycle_enabled,
         "hard_admission_overlimit_policy": mode.hard_admission_overlimit_policy,
         "continuum_ttl_strategy": mode.continuum_ttl_strategy,
         "criticality_source": mode.criticality_source,

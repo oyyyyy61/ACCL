@@ -1,6 +1,6 @@
 # ML-TTL / ACCL 实验层
 
-更新时间：2026-08-10
+更新时间：2026-08-11
 
 `ML-TTL` 是 ACCL 的 workload、实验编排、结果汇总与证据管理层。目录名保留了项目早期
 “条件任务属性驱动 TTL”阶段的名称；当前主线已经推进到过载、多 workflow 场景下的
@@ -64,6 +64,9 @@ ML-TTL/
 | DRB F1 | ranked-overlimit controller development | 负向开发结果，未进入正式性能主张 |
 | DRB D2 | 修复共同 workflow 协议后的 3-arm development | 单重复点估计中 ACCL 相对 blind/Continuum 改善 JCT，同时展示计算成本转移；无运行间 CI |
 | DRB H1 v2 | 24 个 disjoint tasks、4-arm prospective block | 四个 cell 均有效；ACCL 对 blind/Continuum 未获得端到端优势，是当前 policy 的正式外部有效性负向边界 |
+| DRB H2 | 同一 24-task trace 的 blind-to-aware order reversal | H1 的 throughput 缺口在反序后消失，mean JCT 仍高 5.32%；揭示顺序敏感性和残余服务成本 |
+| DRB L1 | guarded optional-headroom development | 限制 optional extra 后完成数和吞吐下降；单重复负向开发结果，不进入 frozen v5 |
+| DRB M1 | dependency-lifecycle AB/BA development | 处理路径充分暴露，两个反序 block 的 JCT、throughput、goodput 均退化；该 lifecycle 处理已否决 |
 
 P4ae 中，ACCL 相对 capacity-matched blind 的 mean JCT 降低 2.77%、SLO goodput 提高
 21.68%，两个 95% CI 均跨 0；相对 adaptive Continuum 的 mean JCT 高 21.15%、throughput
@@ -72,17 +75,27 @@ P4ae 中，ACCL 相对 capacity-matched blind 的 mean JCT 降低 2.77%、SLO go
 10.66%。这些开发点估计没有运行间 CI。
 
 H1 中，ACCL 相对 blind 的 mean JCT 高 14.02%、throughput 低 35.21%；相对 adaptive
-Continuum 的 mean JCT 高 0.25%、throughput 低 15.52%。ACCL 发生 106 次 action、释放
-12,909 blocks，blind 为 83 次和 10,296 blocks。当前下一诊断点是 action frequency 与
-release overshoot，不能继续在已揭盲的 H1 tasks 上调 selector。
+Continuum 的 mean JCT 高 0.25%、throughput 低 15.52%。H2 反转 aware/blind 顺序后，
+ACCL 相对 blind 的 mean JCT 仍高 5.32%，throughput 转为高 5.26%，SLO goodput 持平。
+这组结果将 H1 的强吞吐负向结论降为顺序敏感性边界，同时保留 mean-JCT 方向持续不利的事实。
+
+L1 将 optional headroom extra 限制到 off-critical、non-confirmed lease，完成数从 current
+v5 的 19/24 降至 15/24，mean JCT 高 4.00%，throughput 低 20.67%。M1 将 supervisor
+fanout 的 `confirmed_pending` promotion 延迟到 fan-in 闭合；两个 AB/BA block 合并后 mean
+JCT 高 8.40%、throughput 低 9.32%、SLO goodput 低 62.83%。这两项开发处理均已完成且未被
+采用，frozen v5 ranking 与 release budget 保持为当前参考。
+
+下一步先对现有压力事件做 consumer-set census 和离线 replay，只寻找因 terminal、cancel、
+failure 或 consumer-set 归零而真正失去未来消费者的 lease。只有 replay 同时显示 stale
+retained block-ms 下降、fan-in hit 不下降、critical recompute 不增加，才进入新 GPU AB/BA。
 
 完整数值、置信强度和限制见根目录 README 的
 [Provenance and evidence boundary](../README.md#provenance-and-evidence-boundary)，以及
 [DeepResearchBench 结果记录](docs/e1/DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md)。
 
-H1 只有一个 repeat block。summary 中退化到点估计的 bootstrap 分位数不代表运行间
-95% CI。H1 的 token telemetry 也存在 terminal-request 缺失，因此 token 差异只能作描述性
-观测。
+H1、H2 和 L1 各只有一个 repeat block。summary 中退化到点估计的 bootstrap 分位数不代表
+运行间 95% CI。M1 只有两个反序 block，其区间只描述这两个 block。各组 token telemetry
+均存在 terminal-request 缺失，因此 token 差异只能作描述性观测。
 
 DeepResearchBench query 来自仓库中固定版本的真实公开输入。H1 使用的 96 张 evidence card
 是本地编写并冻结的 systems fixture，所以该实验只支持系统服务行为结论，不支持官方 RACE、
@@ -119,7 +132,7 @@ set +a
 ```
 
 `test_mainline.sh` 是无空闲 GPU 时也可运行的 source/conformance gate。当前提交的干净克隆
-应通过 201 项聚焦测试，并重新验证 formal evidence snapshot。`preflight.sh` 额外检查 GPU、
+应通过 216 项聚焦测试，并重新验证 formal evidence snapshot。`preflight.sh` 额外检查 GPU、
 Qwen3-8B、Torch/CUDA、定制 vLLM extension、hard-lease API 和全部 runtime manifest。
 
 模型权重仍需单独准备。冻结环境使用 Qwen3-8B、单张 24 GB RTX 4090、Python 3.12、
@@ -128,8 +141,8 @@ PyTorch `2.11.0+cu130` 和 CUDA runtime `13.0`。换用其他 GPU、CUDA、模�
 
 ## 6. 当前 runner
 
-下列命令用于复现已完成矩阵或执行明确批准的新重复。H1 已经完成，直接重跑 H1 不属于当前
-默认研究动作。每个 runner 都从仓库根目录启动 fresh vLLM server，并将新结果写入
+下列命令用于复现已完成矩阵或执行明确批准的新重复。H1、H2、L1 和 M1 均已完成，直接追加
+重复不属于当前默认研究动作。每个 runner 都从仓库根目录启动 fresh vLLM server，并将新结果写入
 `runs/`：
 
 ```bash
@@ -146,17 +159,21 @@ PyTorch `2.11.0+cu130` 和 CUDA runtime `13.0`。换用其他 GPU、CUDA、模�
 ./ML-TTL/tools/deepresearchbench_run_ranked_fallback_development_20260810.sh
 ./ML-TTL/tools/deepresearchbench_run_mainline_validation_20260810.sh
 ./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh
+./ML-TTL/tools/deepresearchbench_run_formal_h2_reverse_20260810.sh
+./ML-TTL/tools/deepresearchbench_run_guarded_headroom_l1_20260810.sh
+./ML-TTL/tools/deepresearchbench_run_dependency_lifecycle_m1_20260811.sh
 ```
 
 所有正式矩阵支持按 cell 区间恢复。示例：
 
 ```bash
-./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh 1 2
-./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh 3 4
+./ML-TTL/tools/deepresearchbench_run_dependency_lifecycle_m1_20260811.sh 1 2
+./ML-TTL/tools/deepresearchbench_run_dependency_lifecycle_m1_20260811.sh 3 4
 ```
 
 同一矩阵的非重叠分段使用同一个 output root。独立重复需要设置新的 `P4*_OUTPUT_ROOT`、
-`DRB_CANARY_OUTPUT_ROOT` 或 `DRB_FORMAL_OUTPUT_ROOT`。不要让两个 runner 共享同一 GPU、
+`DRB_CANARY_OUTPUT_ROOT`、`DRB_FORMAL_OUTPUT_ROOT` 或对应的 `DRB_H2/L1/M1_OUTPUT_ROOT`。
+不要让两个 runner 共享同一 GPU、
 vLLM 端口或 MCP 端口。
 
 详细 cell 数、output variables、summary 命令和故障处理见根目录
@@ -167,7 +184,7 @@ vLLM 端口或 MCP 端口。
 - workload progress 不能依赖某个策略专属的 probe；policy telemetry 只做旁路观测。
 - selector、controller、workload、deadline、output cap 和 capacity 中任一项改变后，都要生成
   新 manifest 和新实验 ID。
-- H1 formal tasks 已经揭盲，后续调参不能继续把 H1 当作 holdout。
+- H1/H2/L1/M1 使用的 formal tasks 已经揭盲，后续调参不能继续把它们当作 holdout。
 - 单重复点估计不能写成运行间置信区间。
 - computed tokens 是成本和机制指标；端到端收益仍由 JCT、throughput、goodput 与失败状态判断。
 - development、canary、formal result 和失败诊断必须在 summary 中保留各自角色。
@@ -183,19 +200,20 @@ vLLM 端口或 MCP 端口。
    将它作为早期主线和证据边界；再用 2026-08-09/10 的结果文档补齐后续状态。
 3. 阅读 [P4AA/P4AB paper results](docs/e1/P4AA_P4AB_PAPER_RESULTS_20260809.md)、
    [P4ad diagnosis](docs/e1/P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md) 和
-   [DeepResearchBench results](docs/e1/DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md)。
+   [DeepResearchBench H1/H2 results](docs/e1/DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md)，
+   随后阅读 [M1 lifecycle result](docs/e1/DEEPRESEARCHBENCH_ODR_DEPENDENCY_LIFECYCLE_M1_RESULTS_20260811.md)。
 4. 执行 `git status --short --branch`、`git log --oneline -5` 和
    `./scripts/test_mainline.sh`。
 5. 有可用 GPU 后执行 `./scripts/preflight.sh`，随后只运行预先选定的 bounded matrix。
 
 旧 handoff 中的 `Current Execution Gate` 和“下一 gate”记录停留在 P4aa checkpoint。P4ae
-与 H1 已经推进并覆盖这部分状态；理论术语与早期证据仍以 handoff 为准，当前执行决策以本文
-和 2026-08-09/10 结果记录为准。
+与 H1-M1 已经推进并覆盖这部分状态；理论术语与早期证据仍以 handoff 为准，当前执行决策以
+本文和 2026-08-09 至 11 日结果记录为准。
 
 当前科学状态可以概括为：ACCL 的 hard-lease/action 机制、压力释放和 criticality 选择路径已经
-具备可审计实现；限定 workload 存在正向系统结果；P4ae 和 H1 显示当前在线 policy 尚未在更强
-基线与更广任务集上稳定转化为端到端收益。下一轮工作需要先解释 D2 到 H1 的扩展差距，再在
-独立 development workload 上形成有预算上限的修改，最后使用新的 prospective tasks 验证。
+具备可审计实现；限定 workload 存在正向系统结果；P4ae 与 H1/H2 显示当前在线 policy 尚未
+在更强基线与更广任务集上稳定转化为端到端收益。L1/M1 已排除两项直观修补。下一轮工作先用
+consumer-set census/replay 验证真正 stale lease 是否自然存在，再决定是否值得形成新处理。
 
 ## 9. 历史阶段
 

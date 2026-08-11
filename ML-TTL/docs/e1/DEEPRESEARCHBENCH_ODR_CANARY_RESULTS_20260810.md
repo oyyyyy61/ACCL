@@ -323,52 +323,206 @@ H1 frozen artifacts:
 - Launcher:
   `tools/deepresearchbench_run_formal_h1_20260810.sh`
 
-## 14. H1 v2 formal result
+## 14. H1 prospective results
 
-The frozen H1 v2 matrix completed all four fresh-server cells. Every cell has
-`decision_status=BASELINE_CELL_VALID`, all required failure-inclusive artifacts
-are present, and all 24 submitted workflows per arm enter the aggregate.
+All four H1 v2 cells completed with `BASELINE_CELL_VALID`. Each arm submitted the
+same 24 workflows on the frozen three-wave trace. Failures and 180-second
+administrative timeouts remain in the endpoint denominators. Source, task,
+protocol, fresh-server, reset, and GPU-sampling checks passed; no event-buffer
+overflow, HTTP 500, OOM, or brief-length protocol error occurred. The excluded H1
+v1 diagnostic attempt contributes no endpoint observation.
 
-| Failure-inclusive endpoint | Current ACCL | Criticality-blind | Fixed retention | Adaptive-TTL Continuum |
+| Failure-inclusive endpoint | Current ACCL | Criticality-blind | Fixed retention | Adaptive-TTL Continuum reproduction |
 |---|---:|---:|---:|---:|
-| Valid completed workflows | 15 / 24 | 22 / 24 | 3 / 24 | 17 / 24 |
-| Timed out | 8 | 2 | 21 | 6 |
-| Truncated | 1 | 0 | 0 | 1 |
+| Completed workflows | 15 / 24 | 22 / 24 | 3 / 24 | 17 / 24 |
 | Mean JCT | 152.554 s | 133.790 s | 167.232 s | 152.175 s |
 | P95 JCT | 179.999 s | 178.607 s | 179.999 s | 179.999 s |
 | Throughput | 0.020217 wf/s | 0.031201 wf/s | 0.003974 wf/s | 0.023930 wf/s |
 | SLO-good workflows | 1 | 3 | 1 | 2 |
 | SLO goodput | 0.001348 wf/s | 0.004255 wf/s | 0.001325 wf/s | 0.002815 wf/s |
+| Admission-wait P95 | 22.156 s | 14.829 s | 64.690 s | 21.061 s |
 
-Current ACCL is 14.02% slower in mean JCT and 35.21% lower in throughput than
-the capacity-matched blind treatment. Against adaptive-TTL Continuum, mean JCT
-is 0.25% higher and throughput is 15.52% lower. ACCL improves mean JCT by
-8.78% and throughput by 408.79% over fixed retention, whose 21 timeouts leave
-only three completed workflows. P95 is saturated near the 180-second deadline
-for every arm and does not provide useful separation.
+Relative to fixed retention, ACCL lowers failure-inclusive mean JCT by 8.78%,
+raises throughput by 408.79%, and completes 15 workflows rather than three. This
+prospective result supplies strong systems evidence that active lease release
+prevents the severe admission and service-rate collapse seen under hard retention.
+The 75-second SLO has one good workflow in each of these two arms, so their 1.76%
+goodput difference is not treated as a substantive SLO effect.
 
-The mechanism audit records 106 ACCL actions and 83 blind actions. ACCL releases
-181 victim generations and 12,909 blocks, compared with 150 victims and 10,296
-blocks for blind. It has 8.90% lower retained block-ms, while
-eviction-conditioned recomputation is 33.72% higher. Observed total computed
-tokens are 4.18% higher, with incomplete terminal token telemetry in both arms.
-GPU-equivalent seconds per workflow are 30.088 for ACCL and 27.932 for blind;
-energy per workflow is 9.52 kJ and 8.81 kJ, respectively.
+The criticality treatment has a different H1 direction from D2. Relative to the
+capacity-matched blind arm, current ACCL has 14.02% higher mean JCT, 35.21% lower
+throughput, and seven fewer completions. Relative to the paper-derived adaptive-TTL
+Continuum reproduction, mean JCT is within 0.25%, while ACCL completes two fewer
+workflows and has 15.52% lower throughput. The 180-second administrative deadline
+saturates P95 for ACCL, fixed retention, and Continuum; their nearly equal P95
+values therefore carry little treatment-resolution by themselves.
 
-The blind action audit contains six natural victim-identity contrasts with more
-than one matched candidate; the aware shadow has lower aggregate critical-path
-weight in three. This confirms limited selector exposure. The endpoint loss is
-accompanied by more actions, more release overshoot, more recomputation, and
-higher GPU cost, so D2's positive development result does not generalize to the
-larger three-wave H1 load under the current controller.
+## 15. H1 mechanism interpretation
 
-H1 contains one matched repeat block. Its bootstrap quantiles collapse to the
-observed point estimate and do not measure run-to-run uncertainty. The formal
-result supports a negative boundary for the current policy and motivates a
-bounded diagnosis of action frequency and release overshoot before another
-formal performance matrix.
+| Mechanism or service metric | Current ACCL | Criticality-blind | Fixed retention | Adaptive-TTL Continuum reproduction |
+|---|---:|---:|---:|---:|
+| Actual victim generations | 181 | 150 | 0 | 54 |
+| Reclaimed blocks | 12,909 | 10,296 | 0 | 4,823 |
+| Admission release actions | 106 | 83 | 0 | N/A* |
+| Eviction-conditioned recompute tokens | 140,366 | 104,968 | 0 | 53,123 |
+| Critical eviction recompute tokens | 95,452 | 73,628 | 0 | 36,128 |
+| Off-critical eviction recompute tokens | 44,914 | 31,340 | 0 | 16,995 |
+| Retained block-ms | 51.46 M | 56.48 M | 251.28 M | 17.79 M |
+| Mean TTFT | 5.487 s | 4.492 s | 12.047 s | 5.049 s |
+| Weighted TPOT | 33.69 ms | 30.82 ms | 30.27 ms | 32.25 ms |
+| Active-sequence occupancy | 0.737 | 0.705 | 0.222 | 0.734 |
+| GPU-equivalent seconds/workflow | 30.09 | 27.93 | 24.39 | 28.54 |
 
-H1 v2 compact result:
-`results/e1u/deepresearchbench_odr_formal_result_c512_h1_v2_20260810.json`
-(SHA-256
-`a30cefb3045169107dd65e4aee948064abfe92581877d2a8613ba7b9c3f381e3`).
+\* Continuum pressure checks use a different action-evidence unit. Its comparable
+release evidence is the 54 victim generations and 4,823 reclaimed blocks.
+
+ACCL retains 8.90% fewer block-ms than blind, while it executes 27.7% more release
+actions and 33.7% more eviction-conditioned recomputation. Admission-wait P95 rises
+49.4%, mean TTFT rises 22.2%, and GPU-equivalent seconds per workflow rise 7.7%.
+The main separation begins in wave 2: ACCL records 41 release actions versus 28,
+more KV-blocked episodes, and substantially more critical and off-critical
+recomputation. This is consistent with a release/reacquisition feedback loop that
+converts lower retention into extra churn before fan-in completes.
+
+Natural criticality exposure is limited in H1. Of 83 blind-arm actions with a
+comparable aware shadow, 80 match victim count and reclaimed capacity within two
+blocks. Six actions change victim identity, and only three select a lower
+critical-path-weight tuple under the aware ordering. Aggregate aware shadow
+critical-path weight is 0.31% lower than blind. Thus H1 strongly evaluates active
+release against fixed retention, while it gives the aware ranking few opportunities
+to produce a distinct victim intervention.
+
+Observed request-token telemetry is missing for 8, 2, 21, and 6 failed or timed-out
+requests in ACCL, blind, fixed, and Continuum, respectively. Workflow outcomes,
+failure-inclusive JCT, throughput, and goodput remain complete. Computed-token,
+compute-amplification, and fine-grained request-timing comparisons remain
+descriptive under this coverage.
+
+H1 contains one frozen arm order (`aware -> blind -> fixed -> Continuum`) and one
+repeat. The summary therefore reports point estimates and labels repeat-block
+confidence intervals `unavailable_single_repeat`. The next bounded experiment is
+H2, containing only the two treatment arms in reversed order (`blind -> aware`). It
+reuses the same 24 tasks, arrival trace, c512 pressure, model, deadlines, workflow
+protocol, selector, release controller, and fresh-server contract.
+
+H2 has one direct decision rule. If aware again enters the higher-action,
+higher-recompute, longer-admission state and loses endpoint utility, subsequent
+development targets lease release/reacquisition and admission feedback while the
+selector score stays frozen. If the treatment direction materially narrows or
+reverses, the evidence points to order or run variance and the paper reports the
+counterbalanced pair before any mechanism change. Fixed retention and Continuum are
+not rerun in H2 because H1 already supplies valid reference cells and they do not
+answer this treatment-order question.
+
+H1 result artifacts:
+
+- Formal summary:
+  `results/e1u/deepresearchbench_odr_formal_result_c512_h1_v2_20260810.json`
+- Raw cell artifacts:
+  `results/e1u_deepresearchbench_odr_formal_c512_h1_v2_20260810/`
+- Excluded v1 diagnostic marker:
+  `results/e1u/deepresearchbench_odr_formal_h1_v1_attempt0_hold_20260810.json`
+
+## 16. H2 reversed-order treatment result
+
+H2 executed the same frozen 24-task trace with the cell order reversed to
+`blind -> aware`. Both cells are `BASELINE_CELL_VALID`; each contains 456 requests,
+624 tool events, and the complete 24-workflow topology. Their source hashes,
+arrival offsets, model and GPU geometry, workflow protocol, selector, and release
+controller match. Lease-event counts exceed the old 65,536-event limit in both
+cells without buffer overflow. Each server log contains one non-blocking Hermes
+JSON parsing warning; both requests returned HTTP 200 and neither workflow topology
+lost an event. Request telemetry is missing only for the four timed-out workflows
+in each arm.
+
+| Failure-inclusive endpoint | Current ACCL | Criticality-blind | ACCL delta |
+|---|---:|---:|---:|
+| Completed workflows | 20 / 24 | 19 / 24 | +1 workflow |
+| Mean JCT | 151.539 s | 143.885 s | +5.32% |
+| P95 JCT | 179.999 s | 179.999 s | Saturated tie |
+| Throughput | 0.026490 wf/s | 0.025166 wf/s | +5.26% |
+| SLO-good workflows | 2 | 2 | 0 |
+| SLO goodput | 0.002649 wf/s | 0.002649 wf/s | 0% |
+| Admission-wait P95 | 20.648 s | 22.603 s | -8.65% |
+
+Reversing cell order removes the H1 completion and throughput deficit: ACCL moves
+from seven fewer completions and 35.21% lower throughput in H1 to one more
+completion and 5.26% higher throughput in H2. SLO goodput converges from a threefold
+count difference to an exact tie. The mean-JCT gap narrows from 18.764 seconds to
+7.654 seconds, a 59.2% reduction, but remains unfavorable to ACCL. P95 remains
+administratively censored near 180 seconds.
+
+The two counterbalanced blocks reveal both order sensitivity and residual latency
+cost. ACCL mean JCT is stable across H1 and H2 (152.554 and 151.539 seconds), while
+blind changes from 133.790 to 143.885 seconds. A descriptive additive 2x2
+decomposition gives a 13.209-second average aware-minus-blind policy gap and a
+5.555-second first-position penalty per arm. This decomposition has only two blocks
+and is reported as diagnosis rather than inferential statistics. Across individual
+tasks, 9/24 treatment signs flip; 12 remain slower under ACCL in both blocks and
+three remain faster. In H2, wave 1 favors ACCL completion and mean JCT, while waves
+2 and 3 retain 13.36% and 12.80% mean-JCT penalties.
+
+The appropriate H1+H2 conclusion is endpoint convergence with a persistent service
+latency cost. The strong H1 statement that blind dominates every endpoint does not
+survive order reversal. The formal pair also does not yet establish an overall
+criticality-aware benefit because mean JCT remains higher in both blocks and the
+75-second SLO goodput is lower or tied.
+
+## 17. H2 mechanism diagnosis and bounded repair
+
+| Mechanism or service metric | Current ACCL | Criticality-blind | ACCL delta |
+|---|---:|---:|---:|
+| Admission release actions | 99 | 92 | +7.61% |
+| Actual victim generations | 164 | 158 | +3.80% |
+| Reclaimed blocks | 11,336 | 10,966 | +3.37% |
+| Retained block-ms | 52.29 M | 56.46 M | -7.38% |
+| Critical eviction recompute tokens | 84,894 | 78,542 | +8.09% |
+| Off-critical eviction recompute tokens | 54,402 | 42,565 | +27.81% |
+| Total eviction recompute tokens | 139,296 | 121,107 | +15.02% |
+| Mean admission wait | 4.072 s | 4.743 s | -14.14% |
+| Mean TTFT | 5.153 s | 5.452 s | -5.48% |
+| Mean TPOT | 35.61 ms | 32.48 ms | +9.64% |
+| GPU-equivalent seconds/workflow | 30.63 | 28.83 | +6.26% |
+
+H2 shows that more aggressive release improves admission, TTFT, occupancy,
+completion, and throughput, while recomputation and decode cost keep mean JCT
+higher. The same mechanism direction appears in H1: ACCL retains fewer block-ms but
+has higher critical recomputation, off-critical recomputation, TPOT, and GPU cost.
+
+The action-level ranking has a beneficial but sparse intervention surface. In H2,
+90/92 blind actions satisfy the count and reclaimed-capacity match; seven change
+victim identity and six give the aware shadow lower critical-path weight. Across H1
+and H2, only 13/175 comparable actions change identity and 9/175 lower critical
+weight. This supports keeping the v5 selector score frozen while addressing the
+release lifecycle around it.
+
+The concrete lifecycle error is in optional adaptive headroom. The basic subset is
+the smallest v5-ranked set that completes the current admission flip. An optional
+extra lease is then released to create bounded future headroom. Of these extras,
+22/45 in H1 and 22/52 in H2 are classified as critical. These leases are outside
+the immediate deficit-closing set, yet they can include winner, fan-in, or backbone
+continuations. Their release explains how admission improves while critical
+recompute and decode cost remain elevated.
+
+The next development change is therefore limited to optional-extra eligibility:
+the deficit-closing subset keeps the frozen v5 ordering and current behavior; an
+extra headroom lease may be selected only when it is off-critical and not
+confirmed-pending. If no eligible extra exists, release stops at the base subset.
+The first validation compares current ACCL with this guarded-headroom ACCL on the
+same formal trace and c512 pressure. Primary diagnosis uses critical recomputation,
+admission/TTFT, TPOT, failure-inclusive mean JCT, completion, throughput, and GPU
+cost. Computed-token direction remains descriptive and no selector-score change is
+introduced.
+
+H2 artifacts:
+
+- Formal result summary:
+  `results/e1u/deepresearchbench_odr_formal_reverse_ab_result_c512_h2_v1_20260810.json`
+  (SHA-256
+  `14fc130bb125411d86ebb1be89627383b6e3080f269a15d13a91126eaa3b4b83`)
+- Matrix manifest:
+  `results/e1u/deepresearchbench_odr_formal_reverse_ab_manifest_c512_h2_v1_20260810.json`
+  (SHA-256
+  `e0efe8c0d3c3fec035832321c5e43d020288bb046215a155f54ec459a644f969`)
+- Raw cell artifacts:
+  `results/e1u_deepresearchbench_odr_formal_reverse_ab_c512_h2_v1_20260810/`

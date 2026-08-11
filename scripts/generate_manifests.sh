@@ -90,5 +90,11 @@ generate_module_matrix ml_ttl.deepresearchbench_odr_mainline_validation \
   "$output_dir/deepresearchbench_odr_mainline_validation_c512_d2.json"
 generate_module_matrix ml_ttl.deepresearchbench_odr_formal \
   "$output_dir/deepresearchbench_odr_formal_c512_h1_v2.json"
+generate_module_matrix ml_ttl.deepresearchbench_odr_formal_h2_reverse \
+  "$output_dir/deepresearchbench_odr_formal_reverse_ab_c512_h2_v1.json"
+generate_module_matrix ml_ttl.deepresearchbench_odr_guarded_headroom_l1 \
+  "$output_dir/deepresearchbench_odr_guarded_headroom_c512_l1_v1.json"
+generate_module_matrix ml_ttl.deepresearchbench_odr_dependency_lifecycle_m1 \
+  "$output_dir/deepresearchbench_odr_dependency_lifecycle_c512_m1_v1.json"
 
 echo "portable manifests written to $output_dir"

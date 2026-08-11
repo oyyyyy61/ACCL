@@ -1,6 +1,6 @@
 # ACCL Scheduler 与 KV-Cache Runtime
 
-更新时间：2026-08-10
+更新时间：2026-08-11
 
 `offload` 保存 ACCL 当前 scheduler adapter、lease/action 协议、KV-cache runtime 组件和早期
 分层 offload benchmark。论文主线通过 `ML-TTL` 的 workflow runners 调用本目录中的
@@ -62,6 +62,13 @@ ML-TTL workflow / request metadata
 冻结 aware policy 的实现标识为 `selective_episode_v5_adaptive_headroom`。ranked-prefix
 over-limit fallback 只属于 F1 负向 controller development；H1 继续使用冻结的原 controller，
 没有吸收 F1 treatment。
+
+adapter 还实现了两个有边界的开发开关。L1 的
+`continuum_hard_admission_adaptive_headroom_off_critical_non_confirmed_only`
+限制 optional extra 不得增加 confirmed/critical lease 数或 critical-path weight；M1 的 workflow
+模式将 open-fanout continuation 暂存为 `critical_pending`，在 fan-in 闭合时提升为
+`confirmed_pending`。L1 与 M1 的 GPU 结果均不利，这两个开关只用于复现和消融，当前 frozen
+v5 主实验 arm 保持原有 headroom 与 lifecycle 行为。
 
 候选快照和 action 记录包含 selected lease IDs、victim request/program、reclaimable blocks、
 critical/pending counts、critical-path weight、release overshoot、ranked fallback、实际 free delta
@@ -158,7 +165,7 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
 PYTHONPATH="$repo_root:$project_root/src:$vllm_root" \
   "$vllm_python" -m pytest -q -p no:cacheprovider \
   offload/tests/test_current_continuum_adapter.py \
-  -k 'criticality_blind_policy_matches_budget_and_changes_victims or v5_ranked_overlimit_fallback_releases_bounded_low_loss_prefix'
+  -k 'criticality_blind_policy_matches_budget_and_changes_victims or v5_ranked_overlimit_fallback_releases_bounded_low_loss_prefix or current_adapter_enables_bounded_headroom_extra_eligibility or adaptive_headroom_eligibility_only_adds_off_critical_unconfirmed_extra'
 ```
 
 开发通用 runtime 或历史 benchmark 时可以运行完整组件测试：
@@ -212,8 +219,9 @@ bash offload/compat/vllm010/run_continuum_reproduction.sh
 - Fixed 是内部控制；Continuum 是本地 paper-derived reproduction，没有使用作者实现。
 - victim 数、reclaimed blocks 或 computed tokens 的改善不能单独推出 JCT 收益。
 - P4ab 的正式 aware/blind action 缺少 victim-identity contrast；P4ad 只建立了有界组件证据。
-- P4ae 与 DeepResearchBench H1 已记录当前 policy 的负向边界，后续 mechanism development
-  需要使用独立 development workload，并在新的 prospective tasks 上确认。
+- P4ae 与 DeepResearchBench H1/H2 已记录当前 policy 的外部有效性和顺序敏感性边界。
+- L1 的 guarded optional headroom 与 M1 的 delayed fanout promotion 均为负向开发消融，不能
+  作为当前默认策略；下一候选需要先经 consumer-set census 和离线 replay 证明自然 exposure。
 
 ## 9. 维护规则
 

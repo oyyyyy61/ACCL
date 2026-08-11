@@ -11,19 +11,22 @@ single-GPU server and continuing the current Qwen3-8B experiments.
 
 ## Current research checkpoint
 
-The repository state is current through the completed 2026-08-10
-DeepResearchBench H1 v2 block. H1 is a valid formal negative boundary for the
-current online policy: ACCL does not improve end-to-end performance over the
-capacity-matched blind or adaptive-Continuum arms at the 24-task, three-wave
-scale. The next research gate is a bounded diagnosis of action frequency and
-release overshoot on an independent development workload. Keep the H1 tasks,
-v5 victim ranking, and historical compact results frozen until that diagnosis
-defines a separately versioned treatment.
+The repository state is current through the completed 2026-08-11
+DeepResearchBench H2, L1, and M1 blocks. H2 shows that the large H1 throughput
+deficit is order-sensitive, while ACCL mean JCT remains higher in both orders.
+The guarded optional-headroom treatment in L1 and the delayed fanout-promotion
+treatment in M1 both reduced endpoint utility and are retained as negative
+development evidence. The frozen v5 victim ranking and release budget remain
+the reference policy. The next bounded gate is an offline consumer-set census
+and replay that looks for leases whose downstream consumer set has become empty
+after terminal, cancellation, or failure events; a new GPU treatment is
+eligible only after that replay establishes natural exposure without reducing
+fan-in hits or increasing critical recomputation.
 
 A new Codex conversation should read [the ML-TTL mainline guide](ML-TTL/README.md)
 and [the scheduler/runtime guide](offload/README.md) before changing code or
 launching GPU cells. The July 31 handoff remains the conceptual and early
-evidence record; its P4aa execution gate is superseded by the P4ae and H1
+evidence record; its P4aa execution gate is superseded by the P4ae and H1-M1
 results documented here and in the ML-TTL guide.
 
 ## Table of contents
@@ -175,10 +178,12 @@ Current P4 runners have their own output variables, including
 `P4AD_OUTPUT_ROOT`, `P4AE_OUTPUT_ROOT`, and `P4Z_OUTPUT_ROOT`. Their defaults
 are under `runs/`.
 
-The DeepResearchBench runners use `DRB_CANARY_OUTPUT_ROOT` for D1/F1/D2 and
-`DRB_FORMAL_OUTPUT_ROOT` for H1. Their manifest and summary locations can be
-overridden with the matching `DRB_*_MANIFEST` and `DRB_*_SUMMARY_OUTPUT`
-variables. Defaults use `ML-TTL/configs/runtime/` and `runs/`.
+The DeepResearchBench runners use `DRB_CANARY_OUTPUT_ROOT` for D1/F1/D2,
+`DRB_FORMAL_OUTPUT_ROOT` for H1, and `DRB_H2_OUTPUT_ROOT`,
+`DRB_L1_OUTPUT_ROOT`, or `DRB_M1_OUTPUT_ROOT` for the three later blocks.
+Their manifest and summary locations can be overridden with the matching
+`DRB_*_MANIFEST` and `DRB_*_SUMMARY_OUTPUT` variables. Defaults use
+`ML-TTL/configs/runtime/` and `runs/`.
 
 The pinned DeepResearch Bench `query.jsonl` is included at
 `datasets/deepresearchbench/query.jsonl`. Set
@@ -210,7 +215,7 @@ Run the CPU/source gate after installation:
 ./scripts/test_mainline.sh
 ```
 
-The packaging environment passes 201 focused tests covering the
+The packaging environment passes 216 focused tests covering the
 P4aa-P4ae/P4z paths, DeepResearchBench snapshots and matrices,
 ranked-overlimit scheduling, summary semantics, and frozen-evidence integrity.
 It is useful on a host without a free GPU.
@@ -341,7 +346,7 @@ This command reproduces the packaged E4 block. E4 found no alternative victim
 tuple inside the frozen capacity-matching contract, so another identical E4 run
 is an operational reproduction and does not resolve the next research question.
 
-The DeepResearchBench sequence has four clone-ready entry points:
+The DeepResearchBench sequence has seven clone-ready entry points:
 
 ```bash
 # Eight-task integration canary.
@@ -355,13 +360,23 @@ The DeepResearchBench sequence has four clone-ready entry points:
 
 # Frozen disjoint 24-task prospective block.
 ./ML-TTL/tools/deepresearchbench_run_formal_h1_20260810.sh
+
+# Reversed-order treatment validation.
+./ML-TTL/tools/deepresearchbench_run_formal_h2_reverse_20260810.sh
+
+# Negative optional-headroom development ablation.
+./ML-TTL/tools/deepresearchbench_run_guarded_headroom_l1_20260810.sh
+
+# Negative dependency-lifecycle AB/BA ablation.
+./ML-TTL/tools/deepresearchbench_run_dependency_lifecycle_m1_20260811.sh
 ```
 
-D1, F1, and D2 each run three fresh-server cells. H1 runs four. D1 and F1 are
-diagnostic; D2 is a positive single-repeat validation; H1 is the prospective
-external-validity block and remains marked `powered_comparison=false`. The H1
-runner waits for an idle GPU before starting and can be resumed with a closed
-cell interval.
+D1, F1, and D2 each run three fresh-server cells. H1 and M1 run four; H2 and L1
+run two. D1 and F1 are diagnostic; D2 is a positive single-repeat validation;
+H1/H2 form the prospective and order-reversal boundary. L1/M1 are completed
+negative development ablations and are provided for reproducibility, with no
+recommendation to add repetitions. These runners wait for an idle GPU and can
+be resumed with a closed cell interval.
 
 Available runner interfaces are:
 
@@ -381,6 +396,9 @@ Available runner interfaces are:
 | DRB F1 | `deepresearchbench_run_ranked_fallback_development_20260810.sh [start-cell [end-cell]]` | 3 | Ranked-overlimit negative controller diagnosis |
 | DRB D2 | `deepresearchbench_run_mainline_validation_20260810.sh [start-cell [end-cell]]` | 3 | Repaired common-protocol mainline validation |
 | DRB H1 | `deepresearchbench_run_formal_h1_20260810.sh [start-cell [end-cell]]` | 4 | Disjoint 24-task prospective formal block |
+| DRB H2 | `deepresearchbench_run_formal_h2_reverse_20260810.sh [start-cell [end-cell]]` | 2 | Blind-to-aware order-reversal validation |
+| DRB L1 | `deepresearchbench_run_guarded_headroom_l1_20260810.sh [start-cell [end-cell]]` | 2 | Guarded optional-headroom negative ablation |
+| DRB M1 | `deepresearchbench_run_dependency_lifecycle_m1_20260811.sh [start-cell [end-cell]]` | 4 | Fanout lifecycle AB/BA negative ablation |
 
 All paths in the table are under `ML-TTL/tools/`. P4ac/P4ad and P4z are bounded
 development experiments. Their point estimates do not replace the P4aa system
@@ -487,10 +505,12 @@ When an output variable changes the result root, pass that same root to the
 summary command.
 
 Each complete DeepResearchBench runner writes `summary.json` automatically.
-For a segmented D1/F1/D2/H1 execution, aggregate the completed cells with
+For a segmented D1/F1/D2/H1/H2/L1 execution, aggregate the completed cells with
 `ml_ttl.p4ab_branching_pressure_summary`, the matching runtime manifest, and
-the same result root. The runner performs this step when its full cell interval
-is selected.
+the same result root. M1 uses
+`ml_ttl.deepresearchbench_odr_dependency_lifecycle_summary` to preserve the
+current/lifecycle semantic roles. Each runner performs its summary step when
+the full cell interval is selected.
 
 ## Outputs and artifacts
 
@@ -650,6 +670,20 @@ The current evidence boundary is:
   block, so these are point estimates with no run-to-run confidence interval.
   H1 is a formal negative boundary for the current policy at this workload
   scale, while the excluded v1 attempt remains diagnostic provenance.
+- H2 reversed the treatment order to blind then aware with the same 24 tasks.
+  ACCL mean JCT remained 5.32% higher, while throughput changed to 5.26% higher
+  and SLO goodput tied. H1's large completion/throughput deficit therefore does
+  not survive order reversal; the persistent mean-JCT direction and one repeat
+  per order still provide no overall criticality-aware endpoint benefit.
+- L1 restricted optional adaptive-headroom extras to off-critical,
+  non-confirmed leases. It completed 15/24 workflows versus 19/24 for current
+  v5, with 4.00% higher mean JCT and 20.67% lower throughput. This single-repeat
+  development treatment is frozen as negative evidence.
+- M1 delayed fanout lease promotion from `critical_pending` to
+  `confirmed_pending` until fan-in closure. Across two AB/BA blocks it produced
+  8.40% higher mean JCT, 9.32% lower throughput, and 62.83% lower SLO goodput;
+  the lifecycle event was exposed, while fan-in eviction changed negligibly.
+  The treatment is rejected and the two-block intervals remain descriptive.
 
 Fixed is an internal hard-retention control. Both Continuum baselines are local,
 paper-derived reproductions; the Continuum authors' implementation was not used.
@@ -669,3 +703,4 @@ Start with these research records before changing the experiment design:
 - [`P4AA_P4AB_PAPER_RESULTS_20260809.md`](ML-TTL/docs/e1/P4AA_P4AB_PAPER_RESULTS_20260809.md)
 - [`P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md`](ML-TTL/docs/e1/P4AD_CAPACITY_MATCHED_DIAGNOSIS_20260809.md)
 - [`DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md`](ML-TTL/docs/e1/DEEPRESEARCHBENCH_ODR_CANARY_RESULTS_20260810.md)
+- [`DEEPRESEARCHBENCH_ODR_DEPENDENCY_LIFECYCLE_M1_RESULTS_20260811.md`](ML-TTL/docs/e1/DEEPRESEARCHBENCH_ODR_DEPENDENCY_LIFECYCLE_M1_RESULTS_20260811.md)

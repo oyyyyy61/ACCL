@@ -164,6 +164,9 @@ class CurrentVLLMContinuumAdapter:
         ),
         hard_admission_adaptive_headroom_max_extra_leases: int = 1,
         hard_admission_adaptive_headroom_max_extra_blocks: int = 128,
+        hard_admission_adaptive_headroom_off_critical_non_confirmed_only: bool = (
+            False
+        ),
         run_id: str | None = None,
         phase: str = "p0b1",
     ) -> dict[str, Any]:
@@ -275,6 +278,13 @@ class CurrentVLLMContinuumAdapter:
             ):
                 raise ValueError(
                     "adaptive headroom extra block limit must be non-negative"
+                )
+            if not isinstance(
+                hard_admission_adaptive_headroom_off_critical_non_confirmed_only,
+                bool,
+            ):
+                raise ValueError(
+                    "adaptive headroom extra eligibility flag must be boolean"
                 )
             if (
                 not isinstance(run_id, str)
@@ -432,6 +442,12 @@ class CurrentVLLMContinuumAdapter:
                 ),
                 "continuum_hard_admission_adaptive_headroom_max_extra_blocks": int(
                     hard_admission_adaptive_headroom_max_extra_blocks
+                ),
+                (
+                    "continuum_hard_admission_adaptive_headroom_"
+                    "off_critical_non_confirmed_only"
+                ): bool(
+                    hard_admission_adaptive_headroom_off_critical_non_confirmed_only
                 ),
                 "continuum_hard_lease_scope": (
                     "unitary_full_attention_decoder_v1"
@@ -1713,6 +1729,13 @@ class CurrentVLLMContinuumScheduler(Scheduler):
             or max_extra_blocks < 0
         ):
             raise ValueError("adaptive headroom extra block limit must be non-negative")
+        off_critical_non_confirmed_only = params.get(
+            "continuum_hard_admission_adaptive_headroom_"
+            "off_critical_non_confirmed_only",
+            False,
+        )
+        if not isinstance(off_critical_non_confirmed_only, bool):
+            raise ValueError("adaptive headroom extra eligibility flag must be boolean")
         self._required_hard_text(params, "offload_run_id")
         self._required_hard_text(params, "offload_phase")
         self._required_hard_text(params, "offload_trace_id")
@@ -2735,6 +2758,7 @@ class CurrentVLLMContinuumScheduler(Scheduler):
         *,
         max_extra_leases: int,
         max_extra_blocks: int,
+        off_critical_non_confirmed_extra_only: bool = False,
     ) -> ContinuumHardAdmissionSubset:
         """Extend v5 by a bounded, low-loss release budget."""
 
@@ -2755,6 +2779,21 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                 and 0 < extra_reclaim <= max_extra_blocks
                 and subset.arrived_lease_count == base_subset.arrived_lease_count
                 and subset.counterfactual.kv_admission_flip
+                and (
+                    not off_critical_non_confirmed_extra_only
+                    or (
+                        subset.confirmed_pending_lease_count
+                        == base_subset.confirmed_pending_lease_count
+                        and subset.critical_pending_lease_count
+                        == base_subset.critical_pending_lease_count
+                        and math.isclose(
+                            subset.critical_path_weight,
+                            base_subset.critical_path_weight,
+                            rel_tol=1e-12,
+                            abs_tol=1e-9,
+                        )
+                    )
+                )
             ):
                 candidates.append(subset)
         if not candidates:
@@ -2772,6 +2811,7 @@ class CurrentVLLMContinuumScheduler(Scheduler):
         full_counterfactual: HardKVAdmissionCounterfactual,
         max_extra_leases: int,
         max_extra_blocks: int,
+        off_critical_non_confirmed_extra_only: bool = False,
     ) -> tuple[
         ContinuumHardAdmissionSubset,
         ContinuumHardAdmissionSubset,
@@ -2895,6 +2935,9 @@ class CurrentVLLMContinuumScheduler(Scheduler):
             base_subset,
             max_extra_leases=max_extra_leases,
             max_extra_blocks=max_extra_blocks,
+            off_critical_non_confirmed_extra_only=(
+                off_critical_non_confirmed_extra_only
+            ),
         )
         return (
             base_subset,
@@ -3696,6 +3739,13 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                                     "max_extra_blocks"
                                 ]
                             ),
+                            off_critical_non_confirmed_extra_only=bool(
+                                params.get(
+                                    "continuum_hard_admission_adaptive_headroom_"
+                                    "off_critical_non_confirmed_only",
+                                    False,
+                                )
+                            ),
                         )
                     )
                 if (
@@ -3774,6 +3824,13 @@ class CurrentVLLMContinuumScheduler(Scheduler):
                             "continuum_hard_admission_adaptive_headroom_"
                             "max_extra_blocks"
                         ]
+                    ),
+                    off_critical_non_confirmed_extra_only=bool(
+                        params.get(
+                            "continuum_hard_admission_adaptive_headroom_"
+                            "off_critical_non_confirmed_only",
+                            False,
+                        )
                     ),
                 )
                 selected_subset = adaptive_headroom_selected_subset

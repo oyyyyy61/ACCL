@@ -23,6 +23,10 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$repo_root" \
   tests/test_deepresearchbench_odr_mainline_validation.py \
   tests/test_deepresearchbench_odr_formal_snapshot.py \
   tests/test_deepresearchbench_odr_formal.py \
+  tests/test_deepresearchbench_odr_formal_h2_reverse.py \
+  tests/test_deepresearchbench_odr_guarded_headroom_l1.py \
+  tests/test_deepresearchbench_odr_dependency_lifecycle_m1.py \
+  tests/test_deepresearchbench_odr_dependency_lifecycle_summary.py \
   tests/test_p4ac_capacity_matched_summary.py \
   tests/test_p4ad_branching_exposure_workload.py \
   tests/test_p4ad_capacity_matched_summary.py \
